@@ -1,8 +1,9 @@
 {
   "filePath": "src/graph/graphBuilder.ts",
   "language": "TypeScript",
-  "purpose": "Build dependency graph from file contexts and resolved import map.",
+  "purpose": "Build dependency graph and detect circular dependencies from file contexts.",
   "exports": [
+    "detectCycles",
     "buildDependencyGraph"
   ],
   "imports": [
@@ -10,6 +11,8 @@
     "../parser/dependencyMapper"
   ],
   "functions": [
+    "stronglyConnected",
+    "cycleThrough",
     "detectCycles",
     "moduleLabelForPath",
     "buildDependencyGraph"
@@ -19,9 +22,10 @@
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 164 lines",
+  "summary": "Implements buildDependencyGraph and detectCycles using iterative Tarjan's algorithm and BFS to construct nodes, edges, and warning lists. Processes data structures entirely in memory.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -31,9 +35,20 @@
     },
     {
       "specifier": "../parser/dependencyMapper",
-      "resolvedPath": null,
-      "isDynamic": false
+      "resolvedPath": "src/parser/dependencyMapper.ts",
+      "isDynamic": false,
+      "isTypeOnly": true
     }
   ],
-  "contentHash": "b44b7de2ea8807dc6a738a0a9d3d96d8d0416131db4874443fbaafbae54445e5"
+  "tags": [
+    "role:module",
+    "graph",
+    "algorithm",
+    "dependencies"
+  ],
+  "contentHash": "9561bfa58cc3ddc84edb17dce577e8316f199030a497740186f513d84af5de57",
+  "entrypoints": [
+    "detectCycles",
+    "buildDependencyGraph"
+  ]
 }

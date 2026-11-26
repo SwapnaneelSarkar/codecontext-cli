@@ -1,0 +1,40 @@
+{
+  "filePath": "src/parser/treeSitterExtract.test.ts",
+  "language": "TypeScript",
+  "purpose": "Contains unit tests verifying tree-sitter extraction logic for TypeScript and JavaScript files.",
+  "exports": [],
+  "imports": [
+    "vitest",
+    "./treeSitterExtract"
+  ],
+  "functions": [],
+  "dependencies": [
+    "vitest"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Uses Vitest to test extractTsJsTree with ES modules, CommonJS constructs, dynamic imports, and JSX components. It conditionally runs tests depending on treeSitterAvailable status.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "vitest",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "./treeSitterExtract",
+      "resolvedPath": "src/parser/treeSitterExtract.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:test",
+    "test",
+    "treesitter",
+    "parser"
+  ],
+  "contentHash": "fe0d5e8e726f2ee2561f92f4e8d05051fcf19587640368e711db80bcd84316d7"
+}

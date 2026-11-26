@@ -1,10 +1,14 @@
 {
   "src/bar.ts": {
     "contentHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061",
-    "summaryHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061"
+    "summaryHash": "ee15ef766164d76040cbf6346f48266649d1341645a58b0652128294141e72ad",
+    "mtimeMs": 1779079049672.7354,
+    "size": 50
   },
   "src/foo.ts": {
     "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd",
-    "summaryHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
+    "summaryHash": "172490cc84340ba377b0b8a22abbad51dac193ab048379e8df628a97bb51888a",
+    "mtimeMs": 1779079049749.7166,
+    "size": 80
   }
 }

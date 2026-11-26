@@ -66,11 +66,13 @@ Commands ([`packages/cli/src/index.ts`](packages/cli/src/index.ts)):
 | `prompt` | Print agent instruction block |
 | `test-llm` | Verify LLM provider connectivity |
 
-**Generate pipeline** ([`packages/cli/src/pipeline/runGenerate.ts`](packages/cli/src/pipeline/runGenerate.ts)): `scanFiles` → `parseFilesAST` → `mapDependencies` → `buildDependencyGraph` → optional `summarizeFiles` → `writeContext`.
+**Generate pipeline** ([`packages/cli/src/pipeline/runGenerate.ts`](packages/cli/src/pipeline/runGenerate.ts)): `scanProject` → `parseProjectFiles` (parse cache + worker threads) → `mapDependencies` → `buildDependencyGraph` → optional `summarizeFiles` → `writeContext`. Every phase is timed and reported.
 
-**Parsing**: Regex heuristics plus optional **Tree-sitter** (TypeScript, Python, Go). Ignores `node_modules`, `.git`, `dist`, `.ai-context`, etc.
+**Parsing**: **Tree-sitter** AST for TS/JS/TSX; comment/string-aware lexers for Python, Go and Dart; regex fallback when the native grammar can't load. Honors nested `.gitignore`, `.codecontextignore` and config `include`/`exclude`; skips files over `scan.maxFileSizeKb`.
 
-**Summarization**: Default **Ollama** (local, no API key); falls back to regex-only with `--skip-llm`. Also supports **Anthropic** and **OpenAI** via `.codecontextrc.json` and env keys.
+**Resolution**: imports are resolved against the scanned file set — tsconfig `paths`/`extends`, workspace packages and `.js`→`.ts` for TS/JS; package roots for Python; `go.mod` modules; Dart `package:` URIs. Resolved paths are stored per import.
+
+**Summarization**: **Gemini** (`gemini-3.5-flash-lite` by default when `GEMINI_API_KEY` is set), **Ollama** (local), **Anthropic** or **OpenAI**. Cloud requests are batched (several files per request), use minimal thinking, retry on 429/503 with server-provided delays and fail over to a fallback model; a circuit breaker stops after repeated provider errors. `--skip-llm` uses parser summaries.
 
 ## Output format
 
@@ -81,7 +83,7 @@ Documented in [`SPEC.md`](SPEC.md). Key artifacts under `.ai-context/`:
 - `manifest.json` — per-file hashes for incremental updates
 - `files/<slug>.json` — one `FileContext` per source file
 - `CONTEXT.md`, `CLAUDE.md`, `.cursorrules.fragment` — human/agent-readable snippets
-- Optional `cache/summaries.json` for LLM cache
+- `cache/parse.json` (parse cache) and `cache/summaries.json` (LLM cache)
 
 ## Dashboard
 
@@ -96,15 +98,15 @@ Reads `.ai-context/index.json` through `/api/context` when `CODECONTEXT_PROJECT_
 ## Tech stack
 
 - **Language**: TypeScript (Node 18+)
-- **CLI**: Commander, Chalk, Ora, Zod config
-- **LLM**: Ollama (default), Anthropic SDK, OpenAI SDK
-- **Parsing**: Tree-sitter + regex extractors
+- **CLI**: Commander, dependency-free terminal UI
+- **LLM**: Gemini REST API, Ollama, Anthropic SDK, OpenAI SDK (SDKs are loaded lazily)
+- **Parsing**: Tree-sitter (TS/JS) + lexer-based extractors (Python, Go, Dart)
 - **Dashboard**: Next.js 14, React 18, Tailwind, React Flow
 - **Build/test**: Turborepo, Vitest (CLI)
 
 ## Current maturity
 
-README labels some areas as **stubs/TODO**, but the repo already includes working scan/parse/graph/write paths, LLM integration (including Ollama reachability checks), integration tests, and a published-style CLI package layout. Treat v0.1.0 as an **early but functional** tool with room to deepen Tree-sitter coverage, graph accuracy, and dashboard live-reload.
+v0.1.0 is functional end to end: accurate multi-language extraction and import resolution, incremental runs, batched/cached LLM summaries with cost reporting, and unit + integration tests. Open areas: deeper Tree-sitter coverage for non-JS languages, dashboard live-reload, and per-symbol (rather than per-file) context.
 
 ## One-line pitch
 

@@ -1,0 +1,76 @@
+{
+  "filePath": "src/parser/treeSitterExtract.ts",
+  "language": "TypeScript",
+  "purpose": "Extracts TS/JS AST using tree-sitter bindings for optional structural analysis.",
+  "exports": [
+    "treeSitterAvailable",
+    "extractTsJsTree"
+  ],
+  "imports": [
+    "./regexExtract",
+    "tree-sitter",
+    "tree-sitter-typescript"
+  ],
+  "functions": [
+    "load",
+    "parserFor",
+    "queryFor",
+    "parse",
+    "blankComments",
+    "treeSitterAvailable",
+    "unquote",
+    "stripQuotes",
+    "hasError",
+    "field",
+    "isFunctionValue",
+    "classMembers",
+    "visitDeclaration",
+    "exportClauseNames",
+    "extractTsJsTree"
+  ],
+  "dependencies": [
+    "tree-sitter",
+    "tree-sitter-typescript"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "This module provides tree-sitter parsing capabilities for TypeScript and JavaScript files, including comment stripping, query matching, and AST-based extraction. It safely falls back to null if native bindings or grammars are missing, avoiding fatal runtime errors. Global state is used to cache loaded parsers and queries.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "./regexExtract",
+      "resolvedPath": "src/parser/regexExtract.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "tree-sitter",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "tree-sitter-typescript",
+      "resolvedPath": null,
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:module",
+    "typescript",
+    "parser",
+    "tree-sitter",
+    "ast",
+    "extraction"
+  ],
+  "contentHash": "7ad7ebffe69a118c066ad3cb4d26f681f66e0bd1df28351651d9434314484d47",
+  "risks": [
+    "Uses dynamic require statements for native modules which can fail depending on the environment.",
+    "Maintains mutable global parser and query caches."
+  ],
+  "entrypoints": [
+    "treeSitterAvailable",
+    "extractTsJsTree"
+  ]
+}

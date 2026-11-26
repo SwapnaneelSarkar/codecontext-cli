@@ -1,0 +1,40 @@
+{
+  "filePath": "src/graph/graphBuilder.test.ts",
+  "language": "TypeScript",
+  "purpose": "Test dependency graph cycle detection logic.",
+  "exports": [],
+  "imports": [
+    "vitest",
+    "./graphBuilder"
+  ],
+  "functions": [],
+  "dependencies": [
+    "vitest"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Contains unit tests using Vitest for the detectCycles function in graphBuilder, validating cycle detection correctness and handling of deep chains.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "vitest",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "./graphBuilder",
+      "resolvedPath": "src/graph/graphBuilder.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:test",
+    "test",
+    "vitest",
+    "graph"
+  ],
+  "contentHash": "d26a81f1d9451b5074c201013e6f6f9d23b57e2473540cf187fccb9a7c6530a2"
+}

@@ -1,34 +1,43 @@
 {
   "filePath": "src/pipeline/runGenerate.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
+  "purpose": "Orchestrates the end-to-end pipeline for scanning, parsing, analyzing, and summarizing a codebase.",
   "exports": [
+    "Phase",
+    "ProgressDetail",
+    "CostEstimate",
+    "RunGenerateOptions",
+    "GenerateResult",
     "runGenerate"
   ],
   "imports": [
     "fs",
     "path",
+    "@codecontext/core",
     "../parser/fileScanner",
     "../parser/astParser",
     "../parser/dependencyMapper",
     "../graph/graphBuilder",
     "../writer/contextWriter",
+    "../writer/contextMarkdown",
     "../config/loadConfig",
     "../summarizer/llmSummarizer"
   ],
   "functions": [
-    "runGenerate",
-    "readContent"
+    "countBy",
+    "runGenerate"
   ],
   "dependencies": [
+    "@codecontext/core",
     "fs",
     "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 86 lines",
+  "summary": "The runGenerate function coordinates project scanning, AST parsing, dependency mapping, graph construction, and LLM-based summarization. It manages state across phases, handles configuration loading, and writes the final context output to the filesystem. It interacts with the filesystem, network (for LLM APIs), and global cache state.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -42,40 +51,65 @@
       "isDynamic": false
     },
     {
-      "specifier": "../parser/fileScanner",
+      "specifier": "@codecontext/core",
       "resolvedPath": null,
+      "isDynamic": false,
+      "isTypeOnly": true
+    },
+    {
+      "specifier": "../parser/fileScanner",
+      "resolvedPath": "src/parser/fileScanner.ts",
       "isDynamic": false
     },
     {
       "specifier": "../parser/astParser",
-      "resolvedPath": null,
+      "resolvedPath": "src/parser/astParser.ts",
       "isDynamic": false
     },
     {
       "specifier": "../parser/dependencyMapper",
-      "resolvedPath": null,
+      "resolvedPath": "src/parser/dependencyMapper.ts",
       "isDynamic": false
     },
     {
       "specifier": "../graph/graphBuilder",
-      "resolvedPath": null,
+      "resolvedPath": "src/graph/graphBuilder.ts",
       "isDynamic": false
     },
     {
       "specifier": "../writer/contextWriter",
-      "resolvedPath": null,
+      "resolvedPath": "src/writer/contextWriter.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../writer/contextMarkdown",
+      "resolvedPath": "src/writer/contextMarkdown.ts",
       "isDynamic": false
     },
     {
       "specifier": "../config/loadConfig",
-      "resolvedPath": null,
+      "resolvedPath": "src/config/loadConfig.ts",
       "isDynamic": false
     },
     {
       "specifier": "../summarizer/llmSummarizer",
-      "resolvedPath": null,
+      "resolvedPath": "src/summarizer/llmSummarizer.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "b4626245ee93ff839be201d6a75a3edb39365b9c9cc79963fcfe5a5227e37155"
+  "tags": [
+    "role:module",
+    "pipeline",
+    "orchestration",
+    "llm",
+    "analysis"
+  ],
+  "contentHash": "e4cc4ac1842b61b02577ec4a0b95c30835e572dddc4008b50783b74b2a242a00",
+  "risks": [
+    "High risk of side effects due to filesystem writes and network API calls.",
+    "Concurrency management during LLM processing requires careful handling of rate limits and costs."
+  ],
+  "entrypoints": [
+    "runGenerate"
+  ]
 }

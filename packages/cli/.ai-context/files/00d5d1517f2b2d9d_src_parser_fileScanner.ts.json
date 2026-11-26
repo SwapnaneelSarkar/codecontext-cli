@@ -1,8 +1,13 @@
 {
   "filePath": "src/parser/fileScanner.ts",
   "language": "TypeScript",
-  "purpose": "Recursively scan directory and return source file paths (absolute).",
+  "purpose": "Recursively scan a project directory to discover valid source files and ignore patterns.",
   "exports": [
+    "ScanOptions",
+    "ScannedFile",
+    "ScanResult",
+    "shouldHardExclude",
+    "scanProject",
     "scanFiles"
   ],
   "imports": [
@@ -11,21 +16,24 @@
     "ignore"
   ],
   "functions": [
-    "loadGitignoreMatchers",
+    "shouldHardExclude",
+    "readIgnoreFile",
     "isSourceFile",
-    "scanFiles",
-    "walkDir"
+    "ignoredBy",
+    "scanProject",
+    "scanFiles"
   ],
   "dependencies": [
     "fs",
-    "path",
-    "ignore"
+    "ignore",
+    "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 101 lines",
+  "summary": "The module exports scanProject and scanFiles to traverse directory trees while respecting .gitignore, .codecontextignore, and custom inclusion/exclusion rules. It performs synchronous file system I/O using the node:fs and node:path modules and utilizes the ignore library.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -44,5 +52,20 @@
       "isDynamic": false
     }
   ],
-  "contentHash": "c71ad95dfd8846293dcb4db1477acf5848a62fcb2791b1e576ec2233e2c16165"
+  "tags": [
+    "role:module",
+    "scanner",
+    "filesystem",
+    "ignore",
+    "typescript"
+  ],
+  "contentHash": "2c22e50ff66a4ab4d62ad33ba8b0a2c7f36b99f4b64b8577bf9e9bed09a7ccaf",
+  "risks": [
+    "Synchronous file system operations may block the event loop on very large trees."
+  ],
+  "entrypoints": [
+    "shouldHardExclude",
+    "scanProject",
+    "scanFiles"
+  ]
 }

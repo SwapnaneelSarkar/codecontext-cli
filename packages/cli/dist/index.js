@@ -10,11 +10,12 @@ const stats_1 = require("./commands/stats");
 const dashboard_1 = require("./commands/dashboard");
 const prompt_1 = require("./commands/prompt");
 const testLlm_1 = require("./commands/testLlm");
+const cliVersion_1 = require("./utils/cliVersion");
 const program = new commander_1.Command();
 program
     .name('codecontext')
     .description('Generate AI-friendly context from your codebase')
-    .version('0.1.0');
+    .version((0, cliVersion_1.getCliVersion)());
 program.addCommand(init_1.initCommand);
 program.addCommand(generate_1.generateCommand);
 program.addCommand(update_1.updateCommand);

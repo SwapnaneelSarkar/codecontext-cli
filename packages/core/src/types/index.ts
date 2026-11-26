@@ -10,6 +10,10 @@ export interface ImportRecord {
   specifier: string;
   resolvedPath: string | null;
   isDynamic: boolean;
+  /** `import type` / `export type … from` — erased at runtime, ignored for cycle detection */
+  isTypeOnly?: boolean;
+  /** Imported names for Python `from x import a, b` (used to resolve submodules) */
+  names?: string[];
 }
 
 /**
@@ -41,11 +45,15 @@ export interface FileContext {
 }
 
 /**
- * Metadata attached to graph nodes; file nodes embed full FileContext
+ * Metadata attached to graph nodes
  */
 export interface GraphNodeMetadata {
-  /** When type is 'file', full context */
+  /**
+   * @deprecated No longer written (it duplicated `ProjectIndex.files`).
+   * Look the file up by `GraphNode.filePath` instead.
+   */
   file?: FileContext;
+  language?: string;
   /** Module aggregation */
   moduleName?: string;
   childFileIds?: string[];
@@ -100,6 +108,30 @@ export interface ProjectIndex {
   files: FileContext[];
   graph: ProjectGraph;
   warnings?: string[];
+  /** Extractor version that produced `files` (bumps invalidate the parse cache) */
+  parserVersion?: string;
+  stats?: IndexStats;
+}
+
+/**
+ * Quality / coverage numbers recorded at generate time
+ */
+export interface IndexStats {
+  /** Total bytes of scanned source */
+  sourceBytes: number;
+  /** Imports that point inside the project (relative, alias, workspace, own module) */
+  localImports: number;
+  /** Local imports resolved to a scanned file */
+  resolvedImports: number;
+  summaries?: {
+    llm: number;
+    cached: number;
+    heuristic: number;
+    failed: number;
+    provider?: string;
+    model?: string;
+  };
+  timingsMs?: Record<string, number>;
 }
 
 /**
@@ -109,6 +141,7 @@ export interface ManifestEntry {
   contentHash: string;
   summaryHash?: string;
   mtimeMs?: number;
+  size?: number;
 }
 
 export type ContextManifest = Record<string, ManifestEntry>;

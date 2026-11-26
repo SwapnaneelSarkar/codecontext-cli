@@ -9,7 +9,6 @@ exports.DEFAULT_CONFIG = {
         provider: 'ollama',
         model: 'codellama',
         temperature: 0.2,
-        maxConcurrency: 2,
         ollamaUrl: 'http://localhost:11434',
         skipOnError: true,
     },

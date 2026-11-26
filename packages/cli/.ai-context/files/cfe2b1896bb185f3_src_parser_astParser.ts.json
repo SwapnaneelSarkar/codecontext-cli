@@ -1,38 +1,65 @@
 {
   "filePath": "src/parser/astParser.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
+  "purpose": "Parses project source files into AST contexts, supporting caching and parallel worker threads.",
   "exports": [
+    "PARSER_VERSION",
+    "parseFileContent",
+    "clearParseCache",
+    "ParseResult",
+    "failedContext",
+    "parseProjectFiles",
     "parseFilesAST"
   ],
   "imports": [
     "fs",
+    "os",
     "path",
     "@codecontext/core",
     "../utils/hash",
     "./heuristics",
     "./regexExtract",
-    "./treeSitterOptional"
+    "./treeSitterExtract",
+    "./sourceText",
+    "./fileRole",
+    "./fileScanner",
+    "worker_threads"
   ],
   "functions": [
-    "firstCommentPurpose",
-    "buildImportRecords",
+    "commentStyle",
+    "extract",
+    "parseFileContent",
+    "parseCachePath",
+    "loadParseCache",
+    "clearParseCache",
+    "clone",
+    "failedContext",
+    "parseMany",
+    "parseProjectFiles",
     "parseFilesAST"
   ],
   "dependencies": [
+    "@codecontext/core",
     "fs",
+    "os",
     "path",
-    "@codecontext/core"
+    "worker_threads"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 142 lines",
+  "summary": "Implements functions like parseFileContent, parseProjectFiles, and clearParseCache to extract symbols, language info, and metadata from source files. Performs file I/O, utilizes a local file cache, and coordinates worker threads for parallel parsing.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
       "specifier": "fs",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "os",
       "resolvedPath": null,
       "isDynamic": false
     },
@@ -48,24 +75,64 @@
     },
     {
       "specifier": "../utils/hash",
-      "resolvedPath": null,
+      "resolvedPath": "src/utils/hash.ts",
       "isDynamic": false
     },
     {
       "specifier": "./heuristics",
-      "resolvedPath": null,
+      "resolvedPath": "src/parser/heuristics.ts",
       "isDynamic": false
     },
     {
       "specifier": "./regexExtract",
-      "resolvedPath": null,
+      "resolvedPath": "src/parser/regexExtract.ts",
       "isDynamic": false
     },
     {
-      "specifier": "./treeSitterOptional",
-      "resolvedPath": null,
+      "specifier": "./treeSitterExtract",
+      "resolvedPath": "src/parser/treeSitterExtract.ts",
       "isDynamic": false
+    },
+    {
+      "specifier": "./sourceText",
+      "resolvedPath": "src/parser/sourceText.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./fileRole",
+      "resolvedPath": "src/parser/fileRole.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./fileScanner",
+      "resolvedPath": "src/parser/fileScanner.ts",
+      "isDynamic": false,
+      "isTypeOnly": true
+    },
+    {
+      "specifier": "worker_threads",
+      "resolvedPath": null,
+      "isDynamic": true
     }
   ],
-  "contentHash": "47f1a0470ff23419e0ae77bcc4ce9a149371ce7b845a83198fa84d950fdea2cd"
+  "tags": [
+    "role:module",
+    "parser",
+    "ast",
+    "caching",
+    "workers"
+  ],
+  "contentHash": "2e2a89782f2d94a548b1d17037a853131c14ee9a6501bad9c832730dbdc9232e",
+  "risks": [
+    "Concurrent worker pool termination errors or thread synchronization failures",
+    "File system I/O race conditions during cache read/write"
+  ],
+  "entrypoints": [
+    "PARSER_VERSION",
+    "parseFileContent",
+    "clearParseCache",
+    "parseProjectFiles",
+    "parseFilesAST",
+    "failedContext"
+  ]
 }

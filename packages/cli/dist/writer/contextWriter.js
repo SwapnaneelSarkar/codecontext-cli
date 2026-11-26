@@ -40,12 +40,12 @@ const core_1 = require("@codecontext/core");
 const hash_1 = require("../utils/hash");
 const cliVersion_1 = require("../utils/cliVersion");
 const contextMarkdown_1 = require("./contextMarkdown");
+const astParser_1 = require("../parser/astParser");
 function buildCursorRulesFragment(projectName, files) {
     const topImports = new Map();
     for (const f of files) {
-        for (const i of f.imports) {
-            const pkg = i.startsWith('.') ? 'relative' : i.split('/')[0];
-            topImports.set(pkg, (topImports.get(pkg) ?? 0) + 1);
+        for (const d of new Set(f.dependencies)) {
+            topImports.set(d, (topImports.get(d) ?? 0) + 1);
         }
     }
     const sorted = [...topImports.entries()]
@@ -55,41 +55,63 @@ function buildCursorRulesFragment(projectName, files) {
     return [
         `# CodeContext — ${projectName}`,
         '',
-        'Before editing, read `.ai-context/index.json` for the full project index and file summaries.',
+        'Before editing, read `.ai-context/CLAUDE.md` (orientation) and `.ai-context/CONTEXT.md` (key files, modules).',
+        'Per-file detail lives in `.ai-context/files/*.json`; search with `codecontext query "<topic>"`.',
         '',
-        'Frequent import roots:',
+        'Frequent external dependencies:',
         ...sorted.map((s) => `- ${s}`),
         '',
     ].join('\n');
 }
+/** Write only when content changed (keeps mtimes stable for git / file watchers). */
+function writeIfChanged(file, content) {
+    try {
+        if (fs.readFileSync(file, 'utf-8') === content)
+            return false;
+    }
+    catch {
+        /* missing */
+    }
+    fs.writeFileSync(file, content);
+    return true;
+}
 /**
  * Write generated context to .ai-context/ folder
  */
-async function writeContext(fileContexts, projectGraph, baseDir, warnings = []) {
+async function writeContext(fileContexts, projectGraph, baseDir, warnings = [], stats, manifestExtra = {}) {
     const contextDir = path.join(baseDir, '.ai-context');
     const filesDir = path.join(contextDir, 'files');
-    const modulesDir = path.join(contextDir, 'modules');
-    const cacheDir = path.join(contextDir, 'cache');
     fs.mkdirSync(filesDir, { recursive: true });
-    fs.mkdirSync(modulesDir, { recursive: true });
-    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.mkdirSync(path.join(contextDir, 'cache'), { recursive: true });
     const manifest = {};
+    const keep = new Set();
+    let filesWritten = 0;
     for (const context of fileContexts) {
-        const slug = (0, hash_1.fileJsonSlug)(context.filePath);
-        const filePath = path.join(filesDir, `${slug}.json`);
-        fs.writeFileSync(filePath, JSON.stringify(context, null, 2));
+        const name = `${(0, hash_1.fileJsonSlug)(context.filePath)}.json`;
+        keep.add(name);
+        if (writeIfChanged(path.join(filesDir, name), JSON.stringify(context, null, 2)))
+            filesWritten++;
         manifest[context.filePath] = {
             contentHash: context.contentHash ?? (0, hash_1.sha256Hex)(context.summary),
-            summaryHash: context.contentHash,
+            summaryHash: (0, hash_1.sha256Hex)(`${context.purpose}\n${context.summary}`),
+            ...manifestExtra[context.filePath],
         };
     }
-    const graphPath = path.join(contextDir, 'graph.json');
-    fs.writeFileSync(graphPath, JSON.stringify(projectGraph, null, 2));
+    // Remove per-file JSON for files that were deleted or renamed since the last run.
+    let staleRemoved = 0;
+    for (const name of fs.readdirSync(filesDir)) {
+        if (name.endsWith('.json') && !keep.has(name)) {
+            fs.rmSync(path.join(filesDir, name), { force: true });
+            staleRemoved++;
+        }
+    }
+    writeIfChanged(path.join(contextDir, 'graph.json'), JSON.stringify(projectGraph, null, 2));
     const languages = Array.from(new Set(fileContexts.map((c) => c.language)));
-    const modules = Array.from(new Set(fileContexts.flatMap((c) => c.dependencies)));
+    const modules = Array.from(new Set(fileContexts.flatMap((c) => c.dependencies))).sort();
     const projectIndex = {
         schemaVersion: core_1.SCHEMA_VERSION,
         cliVersion: (0, cliVersion_1.getCliVersion)(),
+        parserVersion: astParser_1.PARSER_VERSION,
         projectName: path.basename(baseDir),
         generatedAt: projectGraph.generatedAt,
         totalFiles: fileContexts.length,
@@ -98,13 +120,23 @@ async function writeContext(fileContexts, projectGraph, baseDir, warnings = []) 
         files: fileContexts,
         graph: projectGraph,
         warnings,
+        ...(stats ? { stats } : {}),
     };
-    const indexPath = path.join(contextDir, 'index.json');
-    fs.writeFileSync(indexPath, JSON.stringify(projectIndex, null, 2));
-    const manifestPath = path.join(contextDir, 'manifest.json');
-    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
-    fs.writeFileSync(path.join(contextDir, 'CONTEXT.md'), (0, contextMarkdown_1.buildContextMd)(projectIndex.projectName, fileContexts, projectGraph));
-    fs.writeFileSync(path.join(contextDir, '.cursorrules.fragment'), buildCursorRulesFragment(projectIndex.projectName, fileContexts));
-    fs.writeFileSync(path.join(contextDir, 'CLAUDE.md'), (0, contextMarkdown_1.buildClaudeMemoryMd)(projectIndex.projectName, fileContexts, projectGraph));
+    const indexJson = JSON.stringify(projectIndex, null, 2);
+    fs.writeFileSync(path.join(contextDir, 'index.json'), indexJson);
+    writeIfChanged(path.join(contextDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+    const contextMd = (0, contextMarkdown_1.buildContextMd)(projectIndex.projectName, fileContexts, projectGraph);
+    const claudeMd = (0, contextMarkdown_1.buildClaudeMemoryMd)(projectIndex.projectName, fileContexts, projectGraph);
+    writeIfChanged(path.join(contextDir, 'CONTEXT.md'), contextMd);
+    writeIfChanged(path.join(contextDir, '.cursorrules.fragment'), buildCursorRulesFragment(projectIndex.projectName, fileContexts));
+    writeIfChanged(path.join(contextDir, 'CLAUDE.md'), claudeMd);
+    return {
+        contextDir,
+        indexBytes: Buffer.byteLength(indexJson),
+        contextMdBytes: Buffer.byteLength(contextMd),
+        claudeMdBytes: Buffer.byteLength(claudeMd),
+        filesWritten,
+        staleRemoved,
+    };
 }
 //# sourceMappingURL=contextWriter.js.map

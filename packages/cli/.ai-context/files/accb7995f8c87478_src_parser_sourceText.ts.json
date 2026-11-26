@@ -1,0 +1,51 @@
+{
+  "filePath": "src/parser/sourceText.ts",
+  "language": "TypeScript",
+  "purpose": "Provides lexer-lite helper functions to strip comments and handle brackets in source code text.",
+  "exports": [
+    "CommentStyle",
+    "StripOptions",
+    "stripComments",
+    "braceDepths",
+    "matchBracket",
+    "leadingDocComment"
+  ],
+  "imports": [],
+  "functions": [
+    "isIdentStart",
+    "isIdentPart",
+    "blankRun",
+    "regexAllowedAt",
+    "stripComments",
+    "braceDepths",
+    "matchBracket",
+    "cleanDoc",
+    "leadingDocComment",
+    "truncateSentence"
+  ],
+  "dependencies": [],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Implements functions such as stripComments, braceDepths, matchBracket, and leadingDocComment to analyze and clean various programming language source texts without external I/O.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [],
+  "tags": [
+    "role:module",
+    "parser",
+    "lexer",
+    "comments",
+    "ast"
+  ],
+  "contentHash": "64ae6919e618b99300fd380c65029c2969a39c7f1f1e428807806ccee9a6a4bf",
+  "entrypoints": [
+    "CommentStyle",
+    "StripOptions",
+    "stripComments",
+    "braceDepths",
+    "matchBracket",
+    "leadingDocComment"
+  ]
+}

@@ -32,48 +32,70 @@ var __importStar = (this && this.__importStar) || (function () {
         return result;
     };
 })();
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.queryCommand = void 0;
+exports.loadIndex = loadIndex;
 const commander_1 = require("commander");
-const chalk_1 = __importDefault(require("chalk"));
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
 const core_1 = require("@codecontext/core");
 const projectRoot_1 = require("../utils/projectRoot");
+const ui_1 = require("../utils/ui");
+function loadIndex(root) {
+    const indexPath = path.join(root, '.ai-context', 'index.json');
+    if (!fs.existsSync(indexPath)) {
+        console.error(ui_1.c.red(`No index at ${indexPath}. Run \`codecontext generate\` first.`));
+        process.exit(1);
+    }
+    try {
+        return JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
+    }
+    catch {
+        console.error(ui_1.c.red(`Failed to read ${indexPath} — re-run \`codecontext generate\`.`));
+        process.exit(1);
+    }
+}
 exports.queryCommand = new commander_1.Command('query')
-    .description('Search generated context (BM25 over summaries)')
+    .description('Search generated context (BM25 over paths, symbols, purposes and summaries)')
     .option('-d, --dir <path>', 'Project root (overrides second positional [path])')
     .option('-p, --path <path>', 'Project root (same as --dir)')
+    .option('-n, --limit <n>', 'Number of results', (v) => parseInt(v, 10), 10)
+    .option('--json', 'Print results as JSON (for scripts and agents)', false)
     .argument('<question>', 'Question or keywords about your codebase')
     .argument('[path]', 'Project directory (default: current directory)')
     .action((question, positionalPath, options) => {
     const root = (0, projectRoot_1.resolveProjectRoot)(positionalPath, (0, projectRoot_1.projectDirOption)(options));
-    const indexPath = path.join(root, '.ai-context', 'index.json');
-    if (!fs.existsSync(indexPath)) {
-        console.error(chalk_1.default.red(`No index at ${indexPath}. Run \`codecontext generate\` first.`));
-        process.exit(1);
-    }
-    let index;
-    try {
-        index = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
-    }
-    catch {
-        console.error(chalk_1.default.red('Failed to read index.json'));
-        process.exit(1);
-    }
-    const ranked = (0, core_1.rankFilesByQuery)(question, index.files, 15);
-    if (ranked.length === 0) {
-        console.log(chalk_1.default.yellow('No matches.'));
+    const index = loadIndex(root);
+    const ranked = (0, core_1.rankFilesByQuery)(question, index.files, options.limit || 10);
+    const byPath = new Map(index.files.map((f) => [f.filePath, f]));
+    if (options.json) {
+        console.log(JSON.stringify(ranked.map((r) => {
+            const f = byPath.get(r.filePath);
+            return {
+                filePath: r.filePath,
+                score: Number(r.score.toFixed(3)),
+                purpose: f?.purpose,
+                summary: f?.summary,
+                exports: f?.exports.slice(0, 20),
+            };
+        }), null, 2));
         return;
     }
-    console.log(chalk_1.default.cyan(`\nTop matches for: "${question}"\n`));
+    if (ranked.length === 0) {
+        console.log(ui_1.c.yellow(`No matches for "${question}".`));
+        return;
+    }
+    console.log(ui_1.c.cyan(`\nTop ${ranked.length} for: "${question}"\n`));
+    const top = ranked[0].score;
     for (const r of ranked) {
-        console.log(chalk_1.default.white.bold(r.filePath));
-        console.log(chalk_1.default.gray(`  score: ${r.score.toFixed(3)}`));
-        console.log(chalk_1.default.gray(`  ${r.snippet}\n`));
+        const f = byPath.get(r.filePath);
+        const rel = Math.round((r.score / top) * 100);
+        console.log(`${ui_1.c.bold(r.filePath)} ${ui_1.c.gray(`${rel}%`)}`);
+        if (f?.purpose)
+            console.log(`  ${f.purpose}`);
+        if (f?.summary && f.summary !== f.purpose)
+            console.log(ui_1.c.gray(`  ${f.summary.slice(0, 220)}${f.summary.length > 220 ? '…' : ''}`));
+        console.log('');
     }
 });
 //# sourceMappingURL=query.js.map

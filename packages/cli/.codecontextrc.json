@@ -5,10 +5,9 @@
   ],
   "exclude": [],
   "llm": {
-    "provider": "anthropic",
-    "model": "claude-sonnet-4-20250514",
-    "temperature": 0.2,
-    "maxConcurrency": 3
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.2
   },
   "scan": {
     "followSymlinks": false

@@ -32,18 +32,15 @@ var __importStar = (this && this.__importStar) || (function () {
         return result;
     };
 })();
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.dashboardCommand = void 0;
 const commander_1 = require("commander");
-const chalk_1 = __importDefault(require("chalk"));
 const child_process_1 = require("child_process");
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
 const child_process_2 = require("child_process");
 const projectRoot_1 = require("../utils/projectRoot");
+const ui_1 = require("../utils/ui");
 function findWorkspaceRoot(start) {
     let dir = path.resolve(start);
     while (dir !== path.dirname(dir)) {
@@ -90,9 +87,12 @@ exports.dashboardCommand = new commander_1.Command('dashboard')
     .argument('[path]', 'Project directory to browse')
     .action((positionalPath, options) => {
     const projectRoot = (0, projectRoot_1.resolveProjectRoot)(positionalPath, (0, projectRoot_1.projectDirOption)(options));
+    if (!fs.existsSync(path.join(projectRoot, '.ai-context', 'index.json'))) {
+        console.error(ui_1.c.yellow(`No .ai-context/index.json in ${projectRoot} yet — run \`codecontext generate\` first for data.`));
+    }
     const dashboardDir = resolveDashboardDir();
     if (!dashboardDir) {
-        console.error(chalk_1.default.red('Could not find packages/dashboard. Set CODECONTEXT_DASHBOARD_PATH or run from the CodeContext monorepo.'));
+        console.error(ui_1.c.red('Could not find packages/dashboard. Set CODECONTEXT_DASHBOARD_PATH or run from the CodeContext monorepo.'));
         process.exit(1);
     }
     const port = options.port || '3000';
@@ -106,7 +106,7 @@ exports.dashboardCommand = new commander_1.Command('dashboard')
         stdio: 'inherit',
         shell: process.platform === 'win32',
     });
-    console.log(chalk_1.default.cyan(`Dashboard starting… ${url}`), chalk_1.default.gray(`(CODECONTEXT_PROJECT_ROOT=${projectRoot})`));
+    console.log(ui_1.c.cyan(`Dashboard starting… ${url}`), ui_1.c.gray(`(CODECONTEXT_PROJECT_ROOT=${projectRoot})`));
     setTimeout(() => openUrl(url), 2000);
     child.on('exit', (code) => process.exit(code ?? 0));
 });

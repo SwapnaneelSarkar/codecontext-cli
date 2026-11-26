@@ -1,7 +1,7 @@
 {
   "filePath": "fixtures/minimal/src/foo.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
+  "purpose": "TypeScript module: `foo`",
   "exports": [
     "foo"
   ],
@@ -14,16 +14,20 @@
   "dependencies": [],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 6 lines",
+  "summary": "Exports `foo`.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:trivial"
   ],
   "importRecords": [
     {
       "specifier": "./bar",
-      "resolvedPath": null,
+      "resolvedPath": "fixtures/minimal/src/bar.ts",
       "isDynamic": false
     }
+  ],
+  "tags": [
+    "role:module"
   ],
   "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
 }

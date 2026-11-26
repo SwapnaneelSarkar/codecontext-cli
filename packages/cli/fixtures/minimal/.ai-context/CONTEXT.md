@@ -1,48 +1,46 @@
 # Project: minimal
 
-Generated: 2026-04-18T20:27:12.191Z | Files: 2 | Languages: TypeScript
+Generated: 2026-11-25T20:37:12.970Z | Files: 2 | Languages: TypeScript (2)
 
 ## Project Structure
 
-- `src/`
-  - *(source files at `src/` root, e.g. `main.dart`)*
+- `src/` (2)
+  - *(2 files directly in `src/`)*
 
 ## Modules
 
-### src/
-
-2 TypeScript file(s).
+- **src/** — 2 TypeScript files.
 
 ## Key Files
 
 ### `src/bar.ts`
 
-**Imported by ~1 other file(s)** · 1 functions · 1 exports
+imported by 1 file · 1 functions · 1 exports
 
-- **Classes / exports:** `bar`
-- **Functions:** `bar`
-- **What it does:** TypeScript file defining `bar`. Imports from local/relative paths only. Contains 1 functions (`bar`).
+- **Purpose:** TypeScript module: `bar`
+- **What it does:** Exports `bar`. Imported by 1 file.
+- **Exports:** `bar`
 
 ### `src/foo.ts`
 
-**Imported by ~0 other file(s)** · 1 functions · 1 exports
+imported by 0 files · 1 functions · 1 exports
 
-- **Classes / exports:** `foo`
-- **Functions:** `foo`
-- **What it does:** TypeScript file defining `foo`. Imports from local/relative paths only. Contains 1 functions (`foo`).
+- **Purpose:** TypeScript module: `foo`
+- **What it does:** Exports `foo`.
+- **Exports:** `foo`
 
 ## Dependencies & Relationships
 
 *(No cross-module import edges resolved, or single module.)*
 
-## State Management
+## Frameworks & Patterns
 
-*(No Provider/Riverpod/Bloc/GetX-style patterns detected in heuristics.)*
+*(No framework / routing / state-management signals detected.)*
 
-## API & External Services
+## External Dependencies
 
-*(No HTTP/Dio/routing heuristics or package dependencies extracted.)*
+*(No external package imports extracted.)*
 
 ## Database & Storage
 
-*(No database/storage heuristics matched in scanned files.)*
+*(No database/storage access detected.)*

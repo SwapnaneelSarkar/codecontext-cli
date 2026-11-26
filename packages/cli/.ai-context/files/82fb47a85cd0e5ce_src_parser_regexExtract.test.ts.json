@@ -1,27 +1,22 @@
 {
   "filePath": "src/parser/regexExtract.test.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
-  "exports": [
-    "hello"
-  ],
+  "purpose": "Tests regex-based extraction functions for JavaScript, TypeScript, Python, Go, and Dart files.",
+  "exports": [],
   "imports": [
     "vitest",
-    "./regexExtract",
-    "lodash"
+    "./regexExtract"
   ],
-  "functions": [
-    "hello"
-  ],
+  "functions": [],
   "dependencies": [
-    "vitest",
-    "lodash"
+    "vitest"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 15 lines",
+  "summary": "Contains Vitest test suites verifying extractJsTsLike, extractPython, extractGo, and extractDart against various mock source code snippets. Validates accurate collection of imports, exports, functions, and dependencies without side effects.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -31,14 +26,16 @@
     },
     {
       "specifier": "./regexExtract",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "lodash",
-      "resolvedPath": null,
+      "resolvedPath": "src/parser/regexExtract.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "dc68394e09c322d49a954d3f1856553a79e2f6f432c4ff247daae2f6d05276d6"
+  "tags": [
+    "role:test",
+    "test",
+    "regex",
+    "extraction",
+    "vitest"
+  ],
+  "contentHash": "217b058f885c31af3f99e1a14c5a6716e3df053f28ac970299e98799eb85c06d"
 }

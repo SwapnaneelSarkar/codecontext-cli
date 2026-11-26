@@ -1,27 +1,70 @@
 {
   "filePath": "src/parser/regexExtract.ts",
   "language": "TypeScript",
-  "purpose": "Portable extraction when Tree-sitter is unavailable or as supplement.",
+  "purpose": "Extracts imports, exports, functions, and metadata from source code using regular expressions.",
   "exports": [
-    "extractJsTsLike",
-    "extractPython",
-    "extractGo"
-  ],
-  "imports": [],
-  "functions": [
+    "ImportDetail",
+    "Extracted",
     "npmPackageName",
+    "pythonTopModule",
+    "goModuleKey",
+    "dartDependencyKey",
+    "finalizeExtracted",
     "extractJsTsLike",
     "extractPython",
     "extractGo",
-    "pushImp"
+    "extractDart"
+  ],
+  "imports": [
+    "./sourceText"
+  ],
+  "functions": [
+    "npmPackageName",
+    "pythonTopModule",
+    "goModuleKey",
+    "dartDependencyKey",
+    "dependencyOf",
+    "finalizeExtracted",
+    "views",
+    "allMatches",
+    "extractJsTsLike",
+    "clauseNames",
+    "extractPython",
+    "extractGo",
+    "extractDart"
   ],
   "dependencies": [],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 176 lines",
+  "summary": "This module provides regex-based lexing and extraction utilities for JavaScript, TypeScript, Python, Go, and Dart files. It uses helper functions like npmPackageName, pythonTopModule, goModuleKey, and dartDependencyKey to normalize dependencies, and extractJsTsLike, extractPython, extractGo, and extractDart to perform language-specific parsing on comment-stripped text.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
-  "importRecords": [],
-  "contentHash": "9a5fda9d24153fa84174b9c83642e2b896293ce3b63149dd3520ce544c0541ff"
+  "importRecords": [
+    {
+      "specifier": "./sourceText",
+      "resolvedPath": "src/parser/sourceText.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:module",
+    "parser",
+    "regex",
+    "ast",
+    "extraction",
+    "dependencies"
+  ],
+  "contentHash": "787992e0d22766da057be073bc1681c1697ca752c42c5e9182c573124338dc46",
+  "entrypoints": [
+    "npmPackageName",
+    "pythonTopModule",
+    "goModuleKey",
+    "dartDependencyKey",
+    "finalizeExtracted",
+    "extractJsTsLike",
+    "extractPython",
+    "extractGo"
+  ]
 }

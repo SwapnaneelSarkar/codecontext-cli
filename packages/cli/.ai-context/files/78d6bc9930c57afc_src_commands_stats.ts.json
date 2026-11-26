@@ -1,38 +1,36 @@
 {
   "filePath": "src/commands/stats.ts",
   "language": "TypeScript",
-  "purpose": "Source file (0 exports)",
-  "exports": [],
+  "purpose": "Show coverage and quality stats for generated .ai-context.",
+  "exports": [
+    "statsCommand"
+  ],
   "imports": [
     "commander",
-    "chalk",
     "fs",
     "path",
-    "@codecontext/core",
-    "../summarizer/llmSummarizer"
+    "../utils/projectRoot",
+    "../utils/ui",
+    "./query"
   ],
-  "functions": [],
+  "functions": [
+    "statsCommand"
+  ],
   "dependencies": [
     "commander",
-    "chalk",
     "fs",
-    "path",
-    "@codecontext/core"
+    "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 35 lines",
+  "summary": "Implements the statsCommand using Commander to calculate project metrics, read file sizes, and output either formatted text or JSON. Performs file system reads via fs and outputs to stdout.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
       "specifier": "commander",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "chalk",
       "resolvedPath": null,
       "isDynamic": false
     },
@@ -47,15 +45,29 @@
       "isDynamic": false
     },
     {
-      "specifier": "@codecontext/core",
-      "resolvedPath": null,
+      "specifier": "../utils/projectRoot",
+      "resolvedPath": "src/utils/projectRoot.ts",
       "isDynamic": false
     },
     {
-      "specifier": "../summarizer/llmSummarizer",
-      "resolvedPath": null,
+      "specifier": "../utils/ui",
+      "resolvedPath": "src/utils/ui.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./query",
+      "resolvedPath": "src/commands/query.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "fbb5158c28c55a7fe9970c96ffec5bb14ec8083c401626c3501a799ff65fcefb"
+  "tags": [
+    "role:cli",
+    "cli",
+    "stats",
+    "commander"
+  ],
+  "contentHash": "e07bf3c631760d663c8bb8e1e04f505d4d7435ec818bcb176abdd7b2c535ba8d",
+  "entrypoints": [
+    "statsCommand"
+  ]
 }

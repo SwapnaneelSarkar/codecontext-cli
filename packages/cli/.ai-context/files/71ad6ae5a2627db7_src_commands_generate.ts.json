@@ -1,26 +1,28 @@
 {
   "filePath": "src/commands/generate.ts",
   "language": "TypeScript",
-  "purpose": "Source file (0 exports)",
-  "exports": [],
+  "purpose": "Implements the generate CLI command to scan the codebase and create AI-friendly context files.",
+  "exports": [
+    "generateCommand"
+  ],
   "imports": [
     "commander",
-    "chalk",
-    "path",
-    "../utils/spinner",
-    "../pipeline/runGenerate"
+    "../utils/projectRoot",
+    "./generateUi"
   ],
-  "functions": [],
+  "functions": [
+    "intArg",
+    "generateCommand"
+  ],
   "dependencies": [
-    "commander",
-    "chalk",
-    "path"
+    "commander"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 65 lines",
+  "summary": "Defines the generateCommand using Commander with options for dry-running, skipping LLMs, limiting files, and specifying concurrency and API keys. Delegates execution to runGenerateWithUi after resolving the target project directory. Side effects include command option parsing and invoking the generation pipeline UI.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -29,25 +31,28 @@
       "isDynamic": false
     },
     {
-      "specifier": "chalk",
-      "resolvedPath": null,
+      "specifier": "../utils/projectRoot",
+      "resolvedPath": "src/utils/projectRoot.ts",
       "isDynamic": false
     },
     {
-      "specifier": "path",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "../utils/spinner",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "../pipeline/runGenerate",
-      "resolvedPath": null,
+      "specifier": "./generateUi",
+      "resolvedPath": "src/commands/generateUi.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "f9d5e8892b28d723cf4c7c4c7954e71310f78efed061ab61da3ef035357625c5"
+  "tags": [
+    "role:cli",
+    "cli",
+    "generate",
+    "commander",
+    "ai-context"
+  ],
+  "contentHash": "cafadfac3bfda3d9d1c2002b96eec07baab53398537a6bb42437258ae5986fb6",
+  "risks": [
+    "Exits process or throws on invalid integer arguments"
+  ],
+  "entrypoints": [
+    "generateCommand"
+  ]
 }

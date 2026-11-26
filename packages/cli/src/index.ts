@@ -9,13 +9,14 @@ import { statsCommand } from './commands/stats';
 import { dashboardCommand } from './commands/dashboard';
 import { promptCommand } from './commands/prompt';
 import { testLlmCommand } from './commands/testLlm';
+import { getCliVersion } from './utils/cliVersion';
 
 const program = new Command();
 
 program
   .name('codecontext')
   .description('Generate AI-friendly context from your codebase')
-  .version('0.1.0');
+  .version(getCliVersion());
 
 program.addCommand(initCommand);
 program.addCommand(generateCommand);

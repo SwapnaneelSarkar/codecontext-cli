@@ -1,41 +1,40 @@
 {
   "filePath": "src/commands/dashboard.ts",
   "language": "TypeScript",
-  "purpose": "ignore",
-  "exports": [],
+  "purpose": "Starts the Next.js dashboard for visualizing .ai-context project metadata.",
+  "exports": [
+    "dashboardCommand"
+  ],
   "imports": [
     "commander",
-    "chalk",
     "child_process",
     "fs",
-    "path"
+    "path",
+    "../utils/projectRoot",
+    "../utils/ui"
   ],
   "functions": [
     "findWorkspaceRoot",
     "resolveDashboardDir",
-    "openUrl"
+    "openUrl",
+    "dashboardCommand"
   ],
   "dependencies": [
-    "commander",
-    "chalk",
     "child_process",
+    "commander",
     "fs",
     "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 90 lines",
+  "summary": "Implements the dashboardCommand using Commander, resolving the dashboard directory from workspace roots or package paths and spawning the Next.js process with project environment variables. Side effects include spawning child processes, opening URLs in the browser via execSync, writing to console, and exiting the process.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
       "specifier": "commander",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "chalk",
       "resolvedPath": null,
       "isDynamic": false
     },
@@ -53,7 +52,31 @@
       "specifier": "path",
       "resolvedPath": null,
       "isDynamic": false
+    },
+    {
+      "specifier": "../utils/projectRoot",
+      "resolvedPath": "src/utils/projectRoot.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../utils/ui",
+      "resolvedPath": "src/utils/ui.ts",
+      "isDynamic": false
     }
   ],
-  "contentHash": "1f5db0ca22e85e1e7860bd00f6e1aa1cc8bb1fc50182b98c547dbe58fa26b7df"
+  "tags": [
+    "role:cli",
+    "cli",
+    "dashboard",
+    "commander",
+    "nextjs"
+  ],
+  "contentHash": "7de19dbab0a687fd2d29146ab706cd3b7b1ab0ecfb4708964c47822f9854ec4d",
+  "risks": [
+    "Uses process.exit directly",
+    "Spawns child processes using shell execution depending on the platform"
+  ],
+  "entrypoints": [
+    "dashboardCommand"
+  ]
 }

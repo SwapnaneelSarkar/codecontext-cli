@@ -1,60 +1,130 @@
 {
   "filePath": "src/summarizer/llmSummarizer.ts",
   "language": "TypeScript",
-  "purpose": "Rough USD estimate (order-of-magnitude; update with current pricing).",
+  "purpose": "Implements LLM-based file summarization using multiple providers and caching.",
   "exports": [
-    "estimateCostUsd",
+    "Provider",
+    "priceFor",
+    "SummarizeOptions",
+    "TokenUsage",
+    "SummarizeStats",
+    "mergeDiagnostics",
+    "clearSummaryCache",
+    "resolveProvider",
+    "resolveModel",
+    "apiKeyEnvVar",
+    "resolveApiKey",
+    "OllamaProbe",
+    "modelInstalled",
+    "probeOllama",
+    "checkOllamaReachable",
+    "buildExcerpt",
+    "buildPrompt",
+    "buildBatchPrompt",
+    "extractOllamaResponseText",
+    "stripJsonFences",
+    "ParsedSummary",
+    "parseSummaryJson",
+    "parseBatchJson",
+    "geminiThinkingConfig",
     "summarizeFileContext",
-    "summarizeFiles"
+    "isTrivialForLlm",
+    "planBatches",
+    "SummaryPlan",
+    "planSummaries",
+    "costOf",
+    "summarizeFiles",
+    "estimateCostUsd",
+    "estimateCostFromChars",
+    "testOllamaOnFirstFile"
   ],
   "imports": [
-    "@anthropic-ai/sdk",
-    "openai",
     "fs",
     "path",
-    "zod",
     "@codecontext/core",
-    "../utils/hash"
+    "../utils/hash",
+    "@anthropic-ai/sdk",
+    "openai",
+    "../parser/fileScanner",
+    "../parser/astParser"
   ],
   "functions": [
+    "priceFor",
+    "mergeDiagnostics",
+    "cachePath",
     "loadCache",
     "saveCache",
+    "clearSummaryCache",
+    "resolveProvider",
+    "resolveModel",
+    "apiKeyEnvVar",
+    "resolveApiKey",
     "cacheKey",
-    "estimateCostUsd",
+    "getJson",
+    "versionAtLeast",
+    "modelInstalled",
+    "probeOllama",
+    "checkOllamaReachable",
+    "buildExcerpt",
+    "listForPrompt",
+    "fileBlock",
+    "buildPrompt",
+    "buildBatchPrompt",
+    "extractOllamaResponseText",
+    "stripJsonFences",
+    "asStringArray",
+    "clean",
+    "looseJson",
+    "toSummary",
+    "parseSummaryJson",
+    "parseBatchJson",
+    "sleep",
+    "callOllama",
+    "sdkError",
     "callAnthropic",
     "callOpenAI",
-    "buildUserPayload",
-    "parseJsonLoose",
+    "geminiThinkingConfig",
+    "currentThinkingStep",
+    "stepDownThinking",
+    "retryDelayMs",
+    "callGemini",
+    "applySummary",
+    "track",
+    "callCloud",
+    "newUsage",
+    "contextFor",
+    "inputBudget",
+    "summarizeOne",
     "summarizeFileContext",
-    "summarizeFiles"
+    "mapWithConcurrency",
+    "isTrivialForLlm",
+    "planBatches",
+    "batchSettings",
+    "planSummaries",
+    "costOf",
+    "summarizeFiles",
+    "estimateCostUsd",
+    "estimateCostFromChars",
+    "testOllamaOnFirstFile"
   ],
   "dependencies": [
     "@anthropic-ai/sdk",
-    "openai",
+    "@codecontext/core",
     "fs",
-    "path",
-    "zod",
-    "@codecontext/core"
+    "openai",
+    "path"
   ],
-  "dbAccess": [
-    "raw_sql"
+  "dbAccess": [],
+  "apiUsage": [
+    "llm:anthropic",
+    "llm:openai"
   ],
-  "apiUsage": [],
-  "summary": "TypeScript file, 281 lines",
+  "summary": "This module provides configuration, caching, prompting, and invocation logic for summarizing codebases using Ollama, Anthropic, OpenAI, or Gemini. It handles token usage tracking, batch planning, failover mechanisms, and network calls to LLM APIs with local disk caching.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
-    {
-      "specifier": "@anthropic-ai/sdk",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "openai",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
     {
       "specifier": "fs",
       "resolvedPath": null,
@@ -66,20 +136,55 @@
       "isDynamic": false
     },
     {
-      "specifier": "zod",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
       "specifier": "@codecontext/core",
       "resolvedPath": null,
-      "isDynamic": false
+      "isDynamic": false,
+      "isTypeOnly": true
     },
     {
       "specifier": "../utils/hash",
-      "resolvedPath": null,
+      "resolvedPath": "src/utils/hash.ts",
       "isDynamic": false
+    },
+    {
+      "specifier": "@anthropic-ai/sdk",
+      "resolvedPath": null,
+      "isDynamic": true
+    },
+    {
+      "specifier": "openai",
+      "resolvedPath": null,
+      "isDynamic": true
+    },
+    {
+      "specifier": "../parser/fileScanner",
+      "resolvedPath": "src/parser/fileScanner.ts",
+      "isDynamic": true
+    },
+    {
+      "specifier": "../parser/astParser",
+      "resolvedPath": "src/parser/astParser.ts",
+      "isDynamic": true
     }
   ],
-  "contentHash": "da2cdfec406ea0feebae1c979f2b3e475070ff994345d309a0476dfca147ac34"
+  "tags": [
+    "role:module",
+    "llm",
+    "summarizer",
+    "cache",
+    "ai",
+    "provider"
+  ],
+  "contentHash": "485f84c2d622ba3ae5793589c6c91d2a39cd4fa05d5d962ec3d16ec14bcf17ea",
+  "risks": [
+    "Relies on external network APIs and local file system operations.",
+    "API keys may be exposed if improperly passed or environment variables are mishandled."
+  ],
+  "entrypoints": [
+    "summarizeFileContext",
+    "summarizeFiles",
+    "clearSummaryCache",
+    "resolveProvider",
+    "resolveModel"
+  ]
 }

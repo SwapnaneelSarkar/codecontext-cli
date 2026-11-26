@@ -1,0 +1,43 @@
+{
+  "filePath": "src/parser/heuristics.test.ts",
+  "language": "TypeScript",
+  "purpose": "Test suite verifying database access and API usage detection heuristics.",
+  "exports": [],
+  "imports": [
+    "vitest",
+    "./heuristics"
+  ],
+  "functions": [],
+  "dependencies": [
+    "vitest"
+  ],
+  "dbAccess": [
+    "raw_sql"
+  ],
+  "apiUsage": [],
+  "summary": "This test file uses Vitest to validate the behavior of detectDbAccess and detectApiUsage from the heuristics module. It runs assertions against various code snippets and import patterns across multiple languages to ensure robust detection without side effects.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "vitest",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "./heuristics",
+      "resolvedPath": "src/parser/heuristics.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:test",
+    "test",
+    "vitest",
+    "heuristics",
+    "parser"
+  ],
+  "contentHash": "846731dd218aa2df80dcf7dc924bfb0de9936f85d036ddf5a1d9b6444e236ed7"
+}

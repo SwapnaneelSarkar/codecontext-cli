@@ -1,26 +1,34 @@
 {
   "filePath": "test/integration/generate.test.ts",
   "language": "TypeScript",
-  "purpose": "Source file (0 exports)",
+  "purpose": "Integration tests for the codecontext CLI generate, update, and query commands.",
   "exports": [],
   "imports": [
     "vitest",
     "child_process",
     "fs",
-    "path"
+    "os",
+    "path",
+    "@codecontext/core"
   ],
-  "functions": [],
+  "functions": [
+    "cli",
+    "readIndex"
+  ],
   "dependencies": [
-    "vitest",
+    "@codecontext/core",
     "child_process",
     "fs",
-    "path"
+    "os",
+    "path",
+    "vitest"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 42 lines",
+  "summary": "Implements Vitest integration tests using helper functions cli and readIndex to execute CLI processes and read project index state. Performs extensive file system I/O including temporary directory creation, process execution via child_process, and JSON parsing of context files.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -39,10 +47,32 @@
       "isDynamic": false
     },
     {
+      "specifier": "os",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
       "specifier": "path",
       "resolvedPath": null,
       "isDynamic": false
+    },
+    {
+      "specifier": "@codecontext/core",
+      "resolvedPath": null,
+      "isDynamic": false,
+      "isTypeOnly": true
     }
   ],
-  "contentHash": "21a9f1463bea74c870bff217c1e17653bddda04cd773ac2c678180dc58a32dfb"
+  "tags": [
+    "role:test",
+    "testing",
+    "cli",
+    "integration",
+    "vitest"
+  ],
+  "contentHash": "f686673faf3434b311f793cfc60ccda78d032070ebcbdc5937c1d88232f92f3f",
+  "risks": [
+    "Executes synchronous child processes which can be slow and block the event loop.",
+    "Performs heavy filesystem I/O in temporary directories."
+  ]
 }

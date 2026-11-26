@@ -1,7 +1,7 @@
 {
   "filePath": "src/utils/cliVersion.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
+  "purpose": "Retrieves the current version of the CLI from the package.json file.",
   "exports": [
     "getCliVersion"
   ],
@@ -17,12 +17,11 @@
     "path"
   ],
   "dbAccess": [],
-  "apiUsage": [
-    "next_route"
-  ],
-  "summary": "TypeScript file, 13 lines",
+  "apiUsage": [],
+  "summary": "The getCliVersion function reads and parses the project's package.json to extract the version string. It caches the result after the first successful read to avoid redundant I/O.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -36,5 +35,16 @@
       "isDynamic": false
     }
   ],
-  "contentHash": "515eca47f4fe21a10185b6b1b4900ab3accd4b3de63e894daa1fd49a443813a3"
+  "tags": [
+    "role:util",
+    "util",
+    "versioning"
+  ],
+  "contentHash": "510cf6ae23722f4ad7a819659e9399c33300425cf159d4ec7bb17a2f9c074ec4",
+  "risks": [
+    "Assumes a specific directory structure relative to the source files."
+  ],
+  "entrypoints": [
+    "getCliVersion"
+  ]
 }

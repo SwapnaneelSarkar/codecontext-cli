@@ -1,16 +1,13 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.testLlmCommand = void 0;
 const commander_1 = require("commander");
-const chalk_1 = __importDefault(require("chalk"));
 const loadConfig_1 = require("../config/loadConfig");
 const llmSummarizer_1 = require("../summarizer/llmSummarizer");
 const projectRoot_1 = require("../utils/projectRoot");
+const ui_1 = require("../utils/ui");
 exports.testLlmCommand = new commander_1.Command('test-llm')
-    .description('Test Ollama on the first scanned file (debug)')
+    .description('Summarize one file with the configured LLM and print timing + raw output (debug)')
     .option('-d, --dir <path>', 'Project root')
     .option('-p, --path <path>', 'Project root (same as --dir)')
     .argument('[path]', 'Project directory')
@@ -21,7 +18,7 @@ exports.testLlmCommand = new commander_1.Command('test-llm')
         await (0, llmSummarizer_1.testOllamaOnFirstFile)(root, config);
     }
     catch (e) {
-        console.error(chalk_1.default.red(e instanceof Error ? e.message : String(e)));
+        console.error(ui_1.c.red(e instanceof Error ? e.message : String(e)));
         process.exit(1);
     }
 });

@@ -1,15 +1,13 @@
 import { Command } from 'commander';
-import chalk from 'chalk';
-import { createSpinner } from '../utils/spinner';
-import { runGenerate } from '../pipeline/runGenerate';
 import { projectDirOption, resolveProjectRoot } from '../utils/projectRoot';
+import { runGenerateWithUi } from './generateUi';
 
 export const updateCommand = new Command('update')
-  .description('Re-scan project and refresh .ai-context')
+  .description('Refresh .ai-context incrementally (only changed files are re-parsed / re-summarized)')
   .option('-d, --dir <path>', 'Project root (overrides positional [path])')
   .option('-p, --path <path>', 'Project root (same as --dir)')
   .option('--skip-llm', 'Skip LLM', false)
-  .option('--yes', 'Skip cost confirmation', false)
+  .option('--yes', 'Skip the cost confirmation for paid APIs', false)
   .argument('[path]', 'Project directory')
   .action(async (
     positionalPath: string | undefined,
@@ -21,20 +19,8 @@ export const updateCommand = new Command('update')
     }
   ) => {
     const targetDir = resolveProjectRoot(positionalPath, projectDirOption(options));
-    const spinner = createSpinner('Updating CodeContext...').start();
-    try {
-      await runGenerate({
-        targetDir,
-        skipLlm: options.skipLlm,
-        yes: options.yes,
-        onProgress: () => {
-          spinner.text = 'Working...';
-        },
-      });
-      spinner.succeed(chalk.green('✓ Context updated'));
-    } catch (error) {
-      spinner.fail(chalk.red('✗ Update failed'));
-      if (error instanceof Error) console.error(chalk.red(error.message));
-      process.exit(1);
-    }
+    await runGenerateWithUi(
+      { targetDir, skipLlm: options.skipLlm, yes: options.yes },
+      { start: 'Updating CodeContext', done: 'Context updated', failed: 'Update failed' }
+    );
   });

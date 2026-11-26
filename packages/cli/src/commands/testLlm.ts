@@ -1,11 +1,11 @@
 import { Command } from 'commander';
-import chalk from 'chalk';
 import { loadProjectConfig } from '../config/loadConfig';
 import { testOllamaOnFirstFile } from '../summarizer/llmSummarizer';
 import { projectDirOption, resolveProjectRoot } from '../utils/projectRoot';
+import { c } from '../utils/ui';
 
 export const testLlmCommand = new Command('test-llm')
-  .description('Test Ollama on the first scanned file (debug)')
+  .description('Summarize one file with the configured LLM and print timing + raw output (debug)')
   .option('-d, --dir <path>', 'Project root')
   .option('-p, --path <path>', 'Project root (same as --dir)')
   .argument('[path]', 'Project directory')
@@ -15,7 +15,7 @@ export const testLlmCommand = new Command('test-llm')
     try {
       await testOllamaOnFirstFile(root, config);
     } catch (e) {
-      console.error(chalk.red(e instanceof Error ? e.message : String(e)));
+      console.error(c.red(e instanceof Error ? e.message : String(e)));
       process.exit(1);
     }
   });

@@ -1,8 +1,9 @@
 {
   "filePath": "src/config/loadConfig.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
+  "purpose": "Load and merge project configuration files for CodeContext.",
   "exports": [
+    "defaultConfigForEnv",
     "loadProjectConfig"
   ],
   "imports": [
@@ -11,19 +12,22 @@
     "@codecontext/core"
   ],
   "functions": [
+    "defaultConfigForEnv",
+    "hasGeminiKey",
     "loadProjectConfig",
     "deepMerge"
   ],
   "dependencies": [
+    "@codecontext/core",
     "fs",
-    "path",
-    "@codecontext/core"
+    "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 39 lines",
+  "summary": "Provides loadProjectConfig and defaultConfigForEnv to read configuration from disk, apply deep merging, and fallback to Gemini or Ollama depending on environment variables. Reads from the file system using fs.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -42,5 +46,18 @@
       "isDynamic": false
     }
   ],
-  "contentHash": "5826de65134e612e21d1dd67c42d9ee379076c9553dd347263289b08265057d8"
+  "tags": [
+    "role:module",
+    "config",
+    "env",
+    "parser"
+  ],
+  "contentHash": "eb18ab1aab7a45521820f4a1be2b35087e15c39700b89945878de3c012114c17",
+  "risks": [
+    "Catches and suppresses JSON parse errors silently using callbacks"
+  ],
+  "entrypoints": [
+    "defaultConfigForEnv",
+    "loadProjectConfig"
+  ]
 }

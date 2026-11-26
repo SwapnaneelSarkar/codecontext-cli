@@ -32,18 +32,14 @@ var __importStar = (this && this.__importStar) || (function () {
         return result;
     };
 })();
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.initCommand = void 0;
 const commander_1 = require("commander");
-const chalk_1 = __importDefault(require("chalk"));
-const spinner_1 = require("../utils/spinner");
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
-const core_1 = require("@codecontext/core");
+const loadConfig_1 = require("../config/loadConfig");
 const projectRoot_1 = require("../utils/projectRoot");
+const ui_1 = require("../utils/ui");
 exports.initCommand = new commander_1.Command('init')
     .description('Initialize .ai-context folder and default config in your project')
     .option('-d, --dir <path>', 'Project root (overrides positional [path])')
@@ -51,16 +47,15 @@ exports.initCommand = new commander_1.Command('init')
     .argument('[path]', 'Project directory to initialize')
     .action(async (positionalPath, options) => {
     const projectRoot = (0, projectRoot_1.resolveProjectRoot)(positionalPath, (0, projectRoot_1.projectDirOption)(options));
-    const spinner = (0, spinner_1.createSpinner)('Initializing CodeContext...').start();
     try {
         const contextDir = path.join(projectRoot, '.ai-context');
         fs.mkdirSync(contextDir, { recursive: true });
         fs.mkdirSync(path.join(contextDir, 'files'), { recursive: true });
-        fs.mkdirSync(path.join(contextDir, 'modules'), { recursive: true });
         fs.mkdirSync(path.join(contextDir, 'cache'), { recursive: true });
         const rcPath = path.join(projectRoot, '.codecontextrc.json');
-        if (!fs.existsSync(rcPath)) {
-            fs.writeFileSync(rcPath, JSON.stringify(core_1.DEFAULT_CONFIG, null, 2) + '\n');
+        const rcExisted = fs.existsSync(rcPath);
+        if (!rcExisted) {
+            fs.writeFileSync(rcPath, JSON.stringify((0, loadConfig_1.defaultConfigForEnv)(), null, 2) + '\n');
         }
         const gitignorePath = path.join(projectRoot, '.gitignore');
         const cacheLine = '\n# CodeContext local cache (keep generated JSON if you prefer)\n.ai-context/cache/\n';
@@ -73,15 +68,16 @@ exports.initCommand = new commander_1.Command('init')
         else {
             fs.writeFileSync(path.join(projectRoot, '.gitignore'), cacheLine.trimStart());
         }
-        spinner.succeed(chalk_1.default.green('✓ CodeContext initialized successfully'));
-        console.log(chalk_1.default.gray(`\nContext folder: ${chalk_1.default.white(contextDir)}`));
-        console.log(chalk_1.default.gray(`Config: ${chalk_1.default.white(rcPath)} (edit LLM model / scan options)`));
-        console.log(chalk_1.default.gray('\nNext: run `codecontext generate` to scan. Markdown overview is written to `.ai-context/CONTEXT.md`. Commit `.ai-context/` (except cache/) if you want agents to share context.\n'));
+        console.log(`${ui_1.sym.ok} CodeContext initialized`);
+        console.log(ui_1.c.gray(`\n  Context folder: ${ui_1.c.white(contextDir)}`));
+        console.log(ui_1.c.gray(`  Config:         ${ui_1.c.white(rcPath)}${rcExisted ? ' (kept existing)' : ''} — LLM provider/model, scan options`));
+        console.log(ui_1.c.gray('\n  Next: `codecontext generate` (add --skip-llm for a fast parser-only pass).\n' +
+            '  Commit `.ai-context/` (except cache/) if you want agents to share context.\n'));
     }
     catch (error) {
-        spinner.fail(chalk_1.default.red('✗ Failed to initialize CodeContext'));
+        console.error(`${ui_1.sym.fail} ${ui_1.c.red('Failed to initialize CodeContext')}`);
         if (error instanceof Error) {
-            console.error(chalk_1.default.red(error.message));
+            console.error(ui_1.c.red(`  ${error.message}`));
         }
         process.exit(1);
     }

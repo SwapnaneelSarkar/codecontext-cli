@@ -32,6 +32,8 @@ function getLanguageFromExtension(ext) {
         jsx: 'JavaScript',
         mjs: 'JavaScript',
         cjs: 'JavaScript',
+        mts: 'TypeScript',
+        cts: 'TypeScript',
         py: 'Python',
         go: 'Go',
         dart: 'Dart',

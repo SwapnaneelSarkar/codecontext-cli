@@ -1,0 +1,40 @@
+{
+  "filePath": "src/parser/fileRole.ts",
+  "language": "TypeScript",
+  "purpose": "Classify a file's role and generate its summary purpose using path patterns and metadata.",
+  "exports": [
+    "FileRole",
+    "RoleInput",
+    "detectRole",
+    "describePurpose"
+  ],
+  "imports": [],
+  "functions": [
+    "baseName",
+    "testSubject",
+    "detectRole",
+    "list",
+    "describePurpose"
+  ],
+  "dependencies": [],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "This module provides helper functions like detectRole and describePurpose to classify source files into specific functional roles and derive human-readable purpose strings. It inspects file paths, exports, functions, and framework hints without performing external I/O or network operations.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [],
+  "tags": [
+    "role:module",
+    "parser",
+    "classification",
+    "typescript",
+    "metadata"
+  ],
+  "contentHash": "19f65c5eedb7cc5bb4d1859d42c6b2f0fc3830851a4ed7a5769b1299d6a4d193",
+  "entrypoints": [
+    "detectRole",
+    "describePurpose"
+  ]
+}

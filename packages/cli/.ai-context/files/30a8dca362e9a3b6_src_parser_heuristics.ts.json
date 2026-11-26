@@ -1,33 +1,40 @@
 {
   "filePath": "src/parser/heuristics.ts",
   "language": "TypeScript",
-  "purpose": "DB / API hints from source text (complements AST where available)",
+  "purpose": "Detects database, API, and framework context from code imports and text patterns.",
   "exports": [
     "detectDbAccess",
-    "detectApiUsage"
+    "detectApiUsage",
+    "detectDartFlutterContext"
   ],
   "imports": [],
   "functions": [
+    "fromImports",
     "detectDbAccess",
-    "detectApiUsage"
+    "detectApiUsage",
+    "detectDartFlutterContext"
   ],
   "dependencies": [],
-  "dbAccess": [
-    "sequelize",
-    "typeorm",
-    "sqlalchemy",
-    "database/sql",
-    "raw_sql"
-  ],
-  "apiUsage": [
-    "express",
-    "fastapi",
-    "flask"
-  ],
-  "summary": "TypeScript file, 42 lines",
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Implements helper mapping functions like fromImports, detectDbAccess, detectApiUsage, and detectDartFlutterContext to analyze code characteristics and framework usage. Performs string matching without making external network or database calls.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [],
-  "contentHash": "642f87922e2391b7cf9a8c6465d14f0bb1344119e0e332c8929608c89b13aa45"
+  "tags": [
+    "role:module",
+    "heuristics",
+    "parser",
+    "detection",
+    "database",
+    "api"
+  ],
+  "contentHash": "6ba99b700a72b2347c98d83a7736376489922df53fae1e79644cadbf63a519b7",
+  "entrypoints": [
+    "detectDbAccess",
+    "detectApiUsage",
+    "detectDartFlutterContext"
+  ]
 }

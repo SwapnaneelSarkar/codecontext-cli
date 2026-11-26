@@ -1,0 +1,67 @@
+{
+  "filePath": "src/writer/contextMarkdown.ts",
+  "language": "TypeScript",
+  "purpose": "Generates structured Markdown documentation and summaries for project codebases based on parsed file context.",
+  "exports": [
+    "buildFileSummaryFromContext",
+    "fileImportFanIn",
+    "buildContextMd",
+    "buildClaudeMemoryMd"
+  ],
+  "imports": [
+    "@codecontext/core"
+  ],
+  "functions": [
+    "code",
+    "roleOf",
+    "buildFileSummaryFromContext",
+    "plural",
+    "looksLikeFileSegment",
+    "moduleKeyForPath",
+    "moduleDescription",
+    "buildTwoLevelTree",
+    "fileImportFanIn",
+    "scoreKeyFile",
+    "rankKeyFiles",
+    "countLabels",
+    "findEntrypoints",
+    "buildContextMd",
+    "inferProjectPurpose",
+    "buildClaudeMemoryMd"
+  ],
+  "dependencies": [
+    "@codecontext/core"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "This module provides utilities to generate project summaries, file-level descriptions, and dependency analysis in Markdown format. It includes functions like buildContextMd and buildClaudeMemoryMd to aggregate project metadata, and fileImportFanIn to calculate import frequency for ranking key files.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "@codecontext/core",
+      "resolvedPath": null,
+      "isDynamic": false,
+      "isTypeOnly": true
+    }
+  ],
+  "tags": [
+    "role:module",
+    "documentation",
+    "analysis",
+    "markdown",
+    "codebase-indexing"
+  ],
+  "contentHash": "e68b79c3b15601ce47cd680222d04ee312714e8ab06501309b99f5742c84a9eb",
+  "risks": [
+    "Relies on heuristic-based parsing which may produce inaccurate summaries for complex or non-standard code structures."
+  ],
+  "entrypoints": [
+    "buildFileSummaryFromContext",
+    "fileImportFanIn",
+    "buildContextMd",
+    "buildClaudeMemoryMd"
+  ]
+}

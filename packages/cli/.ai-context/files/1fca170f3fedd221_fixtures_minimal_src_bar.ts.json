@@ -1,7 +1,7 @@
 {
   "filePath": "fixtures/minimal/src/bar.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
+  "purpose": "TypeScript module: `bar`",
   "exports": [
     "bar"
   ],
@@ -12,10 +12,14 @@
   "dependencies": [],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 4 lines",
+  "summary": "Exports `bar`. Imported by 1 file.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:trivial"
   ],
   "importRecords": [],
+  "tags": [
+    "role:module"
+  ],
   "contentHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061"
 }

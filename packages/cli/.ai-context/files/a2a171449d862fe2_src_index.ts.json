@@ -1,7 +1,7 @@
 {
   "filePath": "src/index.ts",
   "language": "TypeScript",
-  "purpose": "Source file (0 exports)",
+  "purpose": "Main CLI entrypoint wiring up all commands for the codecontext package.",
   "exports": [],
   "imports": [
     "commander",
@@ -11,19 +11,20 @@
     "./commands/update",
     "./commands/stats",
     "./commands/dashboard",
-    "./commands/prompt"
+    "./commands/prompt",
+    "./commands/testLlm",
+    "./utils/cliVersion"
   ],
   "functions": [],
   "dependencies": [
     "commander"
   ],
-  "dbAccess": [
-    "raw_sql"
-  ],
+  "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 32 lines",
+  "summary": "Sets up the Commander program instance, registers all subcommands (init, generate, update, query, stats, dashboard, prompt, testLlm), and parses command line arguments. Acts as the main executable script.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -33,39 +34,55 @@
     },
     {
       "specifier": "./commands/init",
-      "resolvedPath": null,
+      "resolvedPath": "src/commands/init.ts",
       "isDynamic": false
     },
     {
       "specifier": "./commands/generate",
-      "resolvedPath": null,
+      "resolvedPath": "src/commands/generate.ts",
       "isDynamic": false
     },
     {
       "specifier": "./commands/query",
-      "resolvedPath": null,
+      "resolvedPath": "src/commands/query.ts",
       "isDynamic": false
     },
     {
       "specifier": "./commands/update",
-      "resolvedPath": null,
+      "resolvedPath": "src/commands/update.ts",
       "isDynamic": false
     },
     {
       "specifier": "./commands/stats",
-      "resolvedPath": null,
+      "resolvedPath": "src/commands/stats.ts",
       "isDynamic": false
     },
     {
       "specifier": "./commands/dashboard",
-      "resolvedPath": null,
+      "resolvedPath": "src/commands/dashboard.ts",
       "isDynamic": false
     },
     {
       "specifier": "./commands/prompt",
-      "resolvedPath": null,
+      "resolvedPath": "src/commands/prompt.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./commands/testLlm",
+      "resolvedPath": "src/commands/testLlm.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./utils/cliVersion",
+      "resolvedPath": "src/utils/cliVersion.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "66f4491e80f622341e2f3f1459d89c0b32375cb527c9c83aabde9a96c74a4c8f"
+  "tags": [
+    "role:cli",
+    "cli",
+    "entrypoint",
+    "commander"
+  ],
+  "contentHash": "799d8e51463bb6c9c765fb0d73346dc14991b8dde8f7b186408f23059a57500d"
 }

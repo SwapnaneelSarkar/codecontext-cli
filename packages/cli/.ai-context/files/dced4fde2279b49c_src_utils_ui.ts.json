@@ -1,0 +1,56 @@
+{
+  "filePath": "src/utils/ui.ts",
+  "language": "TypeScript",
+  "purpose": "Provides a lightweight terminal UI for progress tracking and formatted console output.",
+  "exports": [
+    "c",
+    "sym",
+    "formatMs",
+    "formatCount",
+    "formatBytes",
+    "formatTokens",
+    "bar",
+    "Progress",
+    "createProgress"
+  ],
+  "imports": [],
+  "functions": [
+    "colorEnabled",
+    "wrap",
+    "formatMs",
+    "formatCount",
+    "formatBytes",
+    "formatTokens",
+    "bar",
+    "createProgress"
+  ],
+  "dependencies": [],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Contains color-coded logging helpers, progress bar rendering, and a spinner-based progress indicator. It handles TTY detection to toggle between animated and plain text output.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [],
+  "tags": [
+    "role:util",
+    "util",
+    "ui",
+    "terminal"
+  ],
+  "contentHash": "f477adcb3f7e43066b1f26322d4183dde2cae2f6bcdfa4eed8bda320719b6d91",
+  "risks": [
+    "Directly interacts with process.stderr and process.exit, which may interfere with other CLI logic."
+  ],
+  "entrypoints": [
+    "c",
+    "sym",
+    "formatMs",
+    "formatCount",
+    "formatBytes",
+    "formatTokens",
+    "bar",
+    "createProgress"
+  ]
+}

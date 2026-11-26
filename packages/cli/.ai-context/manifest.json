@@ -1,110 +1,248 @@
 {
   "fixtures/minimal/src/bar.ts": {
     "contentHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061",
-    "summaryHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061"
+    "summaryHash": "ee15ef766164d76040cbf6346f48266649d1341645a58b0652128294141e72ad",
+    "mtimeMs": 1779079049672.7354,
+    "size": 50
   },
   "fixtures/minimal/src/foo.ts": {
     "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd",
-    "summaryHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
+    "summaryHash": "172490cc84340ba377b0b8a22abbad51dac193ab048379e8df628a97bb51888a",
+    "mtimeMs": 1779079049749.7166,
+    "size": 80
   },
   "src/commands/dashboard.ts": {
-    "contentHash": "1f5db0ca22e85e1e7860bd00f6e1aa1cc8bb1fc50182b98c547dbe58fa26b7df",
-    "summaryHash": "1f5db0ca22e85e1e7860bd00f6e1aa1cc8bb1fc50182b98c547dbe58fa26b7df"
+    "contentHash": "7de19dbab0a687fd2d29146ab706cd3b7b1ab0ecfb4708964c47822f9854ec4d",
+    "summaryHash": "c6387b37a28c222a5a45f1497a5929fd9f5e8f6c86556eafc48f90e7c21ab411",
+    "mtimeMs": 1795635344215.639,
+    "size": 3030
   },
   "src/commands/generate.ts": {
-    "contentHash": "f9d5e8892b28d723cf4c7c4c7954e71310f78efed061ab61da3ef035357625c5",
-    "summaryHash": "f9d5e8892b28d723cf4c7c4c7954e71310f78efed061ab61da3ef035357625c5"
+    "contentHash": "cafadfac3bfda3d9d1c2002b96eec07baab53398537a6bb42437258ae5986fb6",
+    "summaryHash": "3bd64b1ee9ebdab3b6cb521d84ebb21e2dfc325661c72c715495bb55de6d402d",
+    "mtimeMs": 1795636017243.866,
+    "size": 2438
+  },
+  "src/commands/generateUi.ts": {
+    "contentHash": "e9816768583021ff278e4623bd8ed6818fba184de1a10a2adb34c8953129fa54",
+    "summaryHash": "11a539aadaacff1bde53cca7dd36e985ac7fe1b173ce8783b8a3dbb941211f6d",
+    "mtimeMs": 1795636712953.9336,
+    "size": 8467
   },
   "src/commands/init.ts": {
-    "contentHash": "5e68debf7b2542b9943d4afe461255db089b25c3d57731b056ac1f907172f199",
-    "summaryHash": "5e68debf7b2542b9943d4afe461255db089b25c3d57731b056ac1f907172f199"
+    "contentHash": "3e8aacde07e7115de9b46d657b0a76c1840099dff5ae4989f7cef5a809b9e427",
+    "summaryHash": "c33cac40156ddddf3443925ee8319e2342160eb8f00c5d23fb672a93f70ea3ea",
+    "mtimeMs": 1795637309233.7869,
+    "size": 2591
   },
   "src/commands/prompt.ts": {
-    "contentHash": "e894c3ce0b2032c3e82b0b4bd243d85f7054a35017381c6886b55e9f474ce954",
-    "summaryHash": "e894c3ce0b2032c3e82b0b4bd243d85f7054a35017381c6886b55e9f474ce954"
+    "contentHash": "312962b757e16ba913e443d15cd82b1c78fc7a3ee0cb85de052465bf251535f6",
+    "summaryHash": "d8c1a8bd44d406014443e26a6dcba3e7c27942ab47746931ab7eea8f0621750a",
+    "mtimeMs": 1795635344216.3872,
+    "size": 643
   },
   "src/commands/query.ts": {
-    "contentHash": "bd3420732137576ef08353d23f67a33913b7c4c65d76edb3e7bfaf2bb273761a",
-    "summaryHash": "bd3420732137576ef08353d23f67a33913b7c4c65d76edb3e7bfaf2bb273761a"
+    "contentHash": "1821fd6b006158ca9fe31b1542075e419d96dda45f84ba5569e494b78f5ebeda",
+    "summaryHash": "197c285e41ffaba96103352eb0e5c3517609056a8fd296f3398d44c8302c1521",
+    "mtimeMs": 1795635322118.9001,
+    "size": 3004
   },
   "src/commands/stats.ts": {
-    "contentHash": "fbb5158c28c55a7fe9970c96ffec5bb14ec8083c401626c3501a799ff65fcefb",
-    "summaryHash": "fbb5158c28c55a7fe9970c96ffec5bb14ec8083c401626c3501a799ff65fcefb"
+    "contentHash": "e07bf3c631760d663c8bb8e1e04f505d4d7435ec818bcb176abdd7b2c535ba8d",
+    "summaryHash": "0d9dcf9c76b65daf40832bdfd6efce9b02838ea2cdd5c43fc5721248b82dafac",
+    "mtimeMs": 1795635322352.7087,
+    "size": 4934
+  },
+  "src/commands/testLlm.ts": {
+    "contentHash": "3f69456287cf06e2a1c25f09455951f7b3570e2f2f758cdf00ee470b1a3d0a80",
+    "summaryHash": "f4a60d7cb593b6c100a4e0c2eabff71137370a4b505fd0661aec51205460ba59",
+    "mtimeMs": 1795635344216.1704,
+    "size": 988
   },
   "src/commands/update.ts": {
-    "contentHash": "7c3be9cf14c423a26f7225dbb0a427c68bd3e8bc6d697f1c39ea38a36c10d9ac",
-    "summaryHash": "7c3be9cf14c423a26f7225dbb0a427c68bd3e8bc6d697f1c39ea38a36c10d9ac"
+    "contentHash": "8b0bcc9b4b7a1e00753c56ca949947ba1c8a0feada1eee623cdfdf1bf11c0c6f",
+    "summaryHash": "46aee1d71cd69c817de0960bc6fd0100dd056e3beaa5aa80057cc0a9ff495852",
+    "mtimeMs": 1795635270782.0413,
+    "size": 1069
   },
   "src/config/loadConfig.ts": {
-    "contentHash": "5826de65134e612e21d1dd67c42d9ee379076c9553dd347263289b08265057d8",
-    "summaryHash": "5826de65134e612e21d1dd67c42d9ee379076c9553dd347263289b08265057d8"
+    "contentHash": "eb18ab1aab7a45521820f4a1be2b35087e15c39700b89945878de3c012114c17",
+    "summaryHash": "d932be66625d077b356c32060556967bb6e566e35be108309aa013a9a8910402",
+    "mtimeMs": 1795637309233.347,
+    "size": 2222
+  },
+  "src/graph/graphBuilder.test.ts": {
+    "contentHash": "d26a81f1d9451b5074c201013e6f6f9d23b57e2473540cf187fccb9a7c6530a2",
+    "summaryHash": "2ae9bb00ceb508f7847c259ea76945219fa1518f4d7b9663225082728c2057b8",
+    "mtimeMs": 1795637110556.8152,
+    "size": 919
   },
   "src/graph/graphBuilder.ts": {
-    "contentHash": "b44b7de2ea8807dc6a738a0a9d3d96d8d0416131db4874443fbaafbae54445e5",
-    "summaryHash": "b44b7de2ea8807dc6a738a0a9d3d96d8d0416131db4874443fbaafbae54445e5"
+    "contentHash": "9561bfa58cc3ddc84edb17dce577e8316f199030a497740186f513d84af5de57",
+    "summaryHash": "8d74aa2222f9d8db01efe7fa32818d9330d539aa2d631a8c10e9361c9635ce69",
+    "mtimeMs": 1795637118273.2285,
+    "size": 6094
   },
   "src/index.ts": {
-    "contentHash": "66f4491e80f622341e2f3f1459d89c0b32375cb527c9c83aabde9a96c74a4c8f",
-    "summaryHash": "66f4491e80f622341e2f3f1459d89c0b32375cb527c9c83aabde9a96c74a4c8f"
+    "contentHash": "799d8e51463bb6c9c765fb0d73346dc14991b8dde8f7b186408f23059a57500d",
+    "summaryHash": "3d53c97eea02bf3f3a74a88525e2cd5405fcfad2e0d2e79604e9260d749acbdd",
+    "mtimeMs": 1795635344216.575,
+    "size": 1058
   },
   "src/parser/astParser.ts": {
-    "contentHash": "47f1a0470ff23419e0ae77bcc4ce9a149371ce7b845a83198fa84d950fdea2cd",
-    "summaryHash": "47f1a0470ff23419e0ae77bcc4ce9a149371ce7b845a83198fa84d950fdea2cd"
+    "contentHash": "2e2a89782f2d94a548b1d17037a853131c14ee9a6501bad9c832730dbdc9232e",
+    "summaryHash": "5993d9470f77509c494d44bacc28967e9543bb071660b194d6c61c5f290fa04c",
+    "mtimeMs": 1795638974559.168,
+    "size": 11010
+  },
+  "src/parser/dependencyMapper.test.ts": {
+    "contentHash": "34e2c7853324c4c31567960d6e62fc20b989a57647d4ef19cf141c9452a47205",
+    "summaryHash": "f986b257efacd8eb727c317dbf42b5065cf91282ecbd623a3b7b6fae70cfbbe6",
+    "mtimeMs": 1795637219110.209,
+    "size": 5137
   },
   "src/parser/dependencyMapper.ts": {
-    "contentHash": "1df97852fcf92c3c3796a2839543364725c1e2207f8e52ed1945a5d66c0d12af",
-    "summaryHash": "1df97852fcf92c3c3796a2839543364725c1e2207f8e52ed1945a5d66c0d12af"
+    "contentHash": "8ee0ce13d116f08d40df43381f6e7671e0279627d56c67bce466c31c9f3b2ef3",
+    "summaryHash": "afa977619de93857c21945214e40c2fe13f9574b6dfe7cd5dced726a86f4aa91",
+    "mtimeMs": 1795638925197.7717,
+    "size": 20648
+  },
+  "src/parser/fileRole.ts": {
+    "contentHash": "19f65c5eedb7cc5bb4d1859d42c6b2f0fc3830851a4ed7a5769b1299d6a4d193",
+    "summaryHash": "cab9fe4f13627793ed940e838161b05a68ace0c68ca0f85e225cadfbb3f54144",
+    "mtimeMs": 1795635398022.0542,
+    "size": 6733
   },
   "src/parser/fileScanner.ts": {
-    "contentHash": "c71ad95dfd8846293dcb4db1477acf5848a62fcb2791b1e576ec2233e2c16165",
-    "summaryHash": "c71ad95dfd8846293dcb4db1477acf5848a62fcb2791b1e576ec2233e2c16165"
+    "contentHash": "2c22e50ff66a4ab4d62ad33ba8b0a2c7f36b99f4b64b8577bf9e9bed09a7ccaf",
+    "summaryHash": "8877716ad5d1e4bad2c769bb5391d36240fa31967105e50d29eab89bbb1bba31",
+    "mtimeMs": 1795638974557.3328,
+    "size": 6999
+  },
+  "src/parser/heuristics.test.ts": {
+    "contentHash": "846731dd218aa2df80dcf7dc924bfb0de9936f85d036ddf5a1d9b6444e236ed7",
+    "summaryHash": "06109bc32de03a1f48ab94b27e4f7af5f1419270536c0a07bac70b2617664408",
+    "mtimeMs": 1795637110534.01,
+    "size": 1580
   },
   "src/parser/heuristics.ts": {
-    "contentHash": "642f87922e2391b7cf9a8c6465d14f0bb1344119e0e332c8929608c89b13aa45",
-    "summaryHash": "642f87922e2391b7cf9a8c6465d14f0bb1344119e0e332c8929608c89b13aa45"
+    "contentHash": "6ba99b700a72b2347c98d83a7736376489922df53fae1e79644cadbf63a519b7",
+    "summaryHash": "4b94549e7e991e7b828883620787293b7236091250d7da2a0df104e87516b4a3",
+    "mtimeMs": 1795634679562.9546,
+    "size": 7123
+  },
+  "src/parser/parseWorker.ts": {
+    "contentHash": "7600f9ede8a96b370938fe377a1530c4054cfa8e0ae48de5498a638648d76fdf",
+    "summaryHash": "8eecee2d34c0035fffea90fdc0085c9bbbcff88d17743efb1f854f9496b30655",
+    "mtimeMs": 1795638974558.7007,
+    "size": 633
   },
   "src/parser/regexExtract.test.ts": {
-    "contentHash": "dc68394e09c322d49a954d3f1856553a79e2f6f432c4ff247daae2f6d05276d6",
-    "summaryHash": "dc68394e09c322d49a954d3f1856553a79e2f6f432c4ff247daae2f6d05276d6"
+    "contentHash": "217b058f885c31af3f99e1a14c5a6716e3df053f28ac970299e98799eb85c06d",
+    "summaryHash": "49a1817b83d8fc9a910b66488fa216a8cd73cf5f85da506d14ade221f1864165",
+    "mtimeMs": 1795637084183.9177,
+    "size": 4071
   },
   "src/parser/regexExtract.ts": {
-    "contentHash": "9a5fda9d24153fa84174b9c83642e2b896293ce3b63149dd3520ce544c0541ff",
-    "summaryHash": "9a5fda9d24153fa84174b9c83642e2b896293ce3b63149dd3520ce544c0541ff"
+    "contentHash": "787992e0d22766da057be073bc1681c1697ca752c42c5e9182c573124338dc46",
+    "summaryHash": "1761a8924f442cc58dbcac62d0e532c6cfb1bc6818836ba15d01a938eba4e2ed",
+    "mtimeMs": 1795638898933.346,
+    "size": 17808
   },
-  "src/parser/treeSitterOptional.ts": {
-    "contentHash": "b5383c25d9fe083ec9ab8fb53ea64e1c3b17ebcf6332c934f83056fa50b33070",
-    "summaryHash": "b5383c25d9fe083ec9ab8fb53ea64e1c3b17ebcf6332c934f83056fa50b33070"
+  "src/parser/sourceText.test.ts": {
+    "contentHash": "57000d61557a93a79eb24a07bbe1afd5c8b6dd826e5ed5c260c30e33f5f6a15e",
+    "summaryHash": "0d8149f446758155637a56481391a21da3fcf8f8c56627229ac0e5306212adcc",
+    "mtimeMs": 1795637084127.1985,
+    "size": 2195
+  },
+  "src/parser/sourceText.ts": {
+    "contentHash": "64ae6919e618b99300fd380c65029c2969a39c7f1f1e428807806ccee9a6a4bf",
+    "summaryHash": "8f3c1ad4bf7b50b4f6a170155859b25c88dac1b0dc23adae2077ebc9b014f6fe",
+    "mtimeMs": 1795638885545.9995,
+    "size": 9214
+  },
+  "src/parser/treeSitterExtract.test.ts": {
+    "contentHash": "fe0d5e8e726f2ee2561f92f4e8d05051fcf19587640368e711db80bcd84316d7",
+    "summaryHash": "f31a3ca107aceaad4cd03ad70412d49c30f50a0459443577342add305185f541",
+    "mtimeMs": 1795637084227.8567,
+    "size": 2152
+  },
+  "src/parser/treeSitterExtract.ts": {
+    "contentHash": "7ad7ebffe69a118c066ad3cb4d26f681f66e0bd1df28351651d9434314484d47",
+    "summaryHash": "2a5260b1ba33953fbf4e6296296047e838c9dbdd9bd1215444a7d39595740470",
+    "mtimeMs": 1795638873228.2021,
+    "size": 14930
   },
   "src/pipeline/runGenerate.ts": {
-    "contentHash": "b4626245ee93ff839be201d6a75a3edb39365b9c9cc79963fcfe5a5227e37155",
-    "summaryHash": "b4626245ee93ff839be201d6a75a3edb39365b9c9cc79963fcfe5a5227e37155"
+    "contentHash": "e4cc4ac1842b61b02577ec4a0b95c30835e572dddc4008b50783b74b2a242a00",
+    "summaryHash": "f57e0a0da7d1b8fe57d0e97c0f147d3ca0b2fb801cfb998da1f125d1f84f0f5e",
+    "mtimeMs": 1795638974559.8342,
+    "size": 11608
+  },
+  "src/regressions.test.ts": {
+    "contentHash": "3df54e2af86a97baa90be70c8e267e6e82d8491dfd9c76ba058d7256afca457c",
+    "summaryHash": "e302018e7f85da44b1d1ef97ed30b49435e42a72d660347b2b7ca0aaa3c808b4",
+    "mtimeMs": 1795639011242.8567,
+    "size": 8488
+  },
+  "src/summarizer/llmSummarizer.test.ts": {
+    "contentHash": "3f8b36247b46fc3c913c2ca48fef70162c6de041627c2bcb0d22fafd30e6311d",
+    "summaryHash": "9cde535a0f4f84d0b9d2213b766d9e3662f12d6a5b499fcf3f9594a6409f0e43",
+    "mtimeMs": 1795637321723.1118,
+    "size": 8485
   },
   "src/summarizer/llmSummarizer.ts": {
-    "contentHash": "da2cdfec406ea0feebae1c979f2b3e475070ff994345d309a0476dfca147ac34",
-    "summaryHash": "da2cdfec406ea0feebae1c979f2b3e475070ff994345d309a0476dfca147ac34"
+    "contentHash": "485f84c2d622ba3ae5793589c6c91d2a39cd4fa05d5d962ec3d16ec14bcf17ea",
+    "summaryHash": "4dba7b3253bc6904667182f11db8c8c783c9de50ababe6397699c06bf202d478",
+    "mtimeMs": 1795638951846.6128,
+    "size": 47113
   },
   "src/utils/cliVersion.ts": {
-    "contentHash": "515eca47f4fe21a10185b6b1b4900ab3accd4b3de63e894daa1fd49a443813a3",
-    "summaryHash": "515eca47f4fe21a10185b6b1b4900ab3accd4b3de63e894daa1fd49a443813a3"
+    "contentHash": "510cf6ae23722f4ad7a819659e9399c33300425cf159d4ec7bb17a2f9c074ec4",
+    "summaryHash": "26be2c18ccccc8c7cd9e13c362c683f11791fa2081384bc586c7b2e0a70cf739",
+    "mtimeMs": 1795635359646.9377,
+    "size": 624
   },
   "src/utils/hash.ts": {
     "contentHash": "1790073075bc3713fe4972602db8b8a4221168e9d49d8f1c0868f5eb5c4e14a4",
-    "summaryHash": "1790073075bc3713fe4972602db8b8a4221168e9d49d8f1c0868f5eb5c4e14a4"
+    "summaryHash": "bee13359251a223695efac8edf3a06875e3ddebdb20f2b249540db2b5a51dbb0",
+    "mtimeMs": 1779079049672.3972,
+    "size": 374
   },
-  "src/utils/spinner.ts": {
-    "contentHash": "f973073e6e67e21971e8ced392d16effcb6b7bbe8731355e0f4d524b40fc4d54",
-    "summaryHash": "f973073e6e67e21971e8ced392d16effcb6b7bbe8731355e0f4d524b40fc4d54"
+  "src/utils/projectRoot.ts": {
+    "contentHash": "924ee518e938e3501d3bd70921a477fb6ad27f50c392b9c2d87e1a767807d382",
+    "summaryHash": "31c967e967fa64c68fc69672bb5dbc512b6dd396d01c54c28971a339a1e8a35b",
+    "mtimeMs": 1779079049672.409,
+    "size": 543
+  },
+  "src/utils/ui.ts": {
+    "contentHash": "f477adcb3f7e43066b1f26322d4183dde2cae2f6bcdfa4eed8bda320719b6d91",
+    "summaryHash": "b1536e0c862dee7baab1f8021df25926e501eaeb0bb5a5f60a4730b7ddd8eae7",
+    "mtimeMs": 1795638974557.8003,
+    "size": 5487
+  },
+  "src/writer/contextMarkdown.ts": {
+    "contentHash": "e68b79c3b15601ce47cd680222d04ee312714e8ab06501309b99f5742c84a9eb",
+    "summaryHash": "a5e320c78ea6c42b4794e90421667ca3879adca5dde7a7919ef2f8b3bedaef0f",
+    "mtimeMs": 1795635398022.5293,
+    "size": 15617
   },
   "src/writer/contextWriter.ts": {
-    "contentHash": "e376c20c7c3d4768d50c64f70a50516eb0d7978a3330f822fed54a17c00a3064",
-    "summaryHash": "e376c20c7c3d4768d50c64f70a50516eb0d7978a3330f822fed54a17c00a3064"
+    "contentHash": "6a3de98c7e51e34470a7efe7fd5bff59d98dbdef018d619d3a4ae726b2d61e25",
+    "summaryHash": "4a53c70a740d960c2da97d27f10f54f300342a6a9c895fefa9d97a1086a8747a",
+    "mtimeMs": 1795635140390.4695,
+    "size": 4664
   },
   "test/integration/generate.test.ts": {
-    "contentHash": "21a9f1463bea74c870bff217c1e17653bddda04cd773ac2c678180dc58a32dfb",
-    "summaryHash": "21a9f1463bea74c870bff217c1e17653bddda04cd773ac2c678180dc58a32dfb"
+    "contentHash": "f686673faf3434b311f793cfc60ccda78d032070ebcbdc5937c1d88232f92f3f",
+    "summaryHash": "2a8a1573973430ef5fd19e8b2c08511f46bdcb3a2f977b380712b48998e4574a",
+    "mtimeMs": 1795637167554.6978,
+    "size": 3818
   },
   "vitest.config.cjs": {
     "contentHash": "73e9e2effde0f0ebe8704fcdc610e6cc8d0e2737271581008da70a832900aeb0",
-    "summaryHash": "73e9e2effde0f0ebe8704fcdc610e6cc8d0e2737271581008da70a832900aeb0"
+    "summaryHash": "a837b6cb9ed9da73acb063c6fe98ba2f86d26183d60b25d1c351ad5c241a8ffd",
+    "mtimeMs": 1779079049672.7957,
+    "size": 187
   }
 }

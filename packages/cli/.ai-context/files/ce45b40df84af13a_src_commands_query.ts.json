@@ -1,37 +1,39 @@
 {
   "filePath": "src/commands/query.ts",
   "language": "TypeScript",
-  "purpose": "Source file (0 exports)",
-  "exports": [],
+  "purpose": "Searches and ranks generated project context files using BM25 queries.",
+  "exports": [
+    "loadIndex",
+    "queryCommand"
+  ],
   "imports": [
     "commander",
-    "chalk",
     "fs",
     "path",
-    "@codecontext/core"
+    "@codecontext/core",
+    "../utils/projectRoot",
+    "../utils/ui"
   ],
-  "functions": [],
+  "functions": [
+    "loadIndex",
+    "queryCommand"
+  ],
   "dependencies": [
+    "@codecontext/core",
     "commander",
-    "chalk",
     "fs",
-    "path",
-    "@codecontext/core"
+    "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 45 lines",
+  "summary": "Implements loadIndex to read project index data and queryCommand to rank files based on queries using rankFilesByQuery. Side effects include reading index files from disk, writing search results to stdout, and exiting the process if the index is missing or malformed.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
       "specifier": "commander",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "chalk",
       "resolvedPath": null,
       "isDynamic": false
     },
@@ -49,7 +51,31 @@
       "specifier": "@codecontext/core",
       "resolvedPath": null,
       "isDynamic": false
+    },
+    {
+      "specifier": "../utils/projectRoot",
+      "resolvedPath": "src/utils/projectRoot.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../utils/ui",
+      "resolvedPath": "src/utils/ui.ts",
+      "isDynamic": false
     }
   ],
-  "contentHash": "bd3420732137576ef08353d23f67a33913b7c4c65d76edb3e7bfaf2bb273761a"
+  "tags": [
+    "role:cli",
+    "cli",
+    "query",
+    "bm25",
+    "search"
+  ],
+  "contentHash": "1821fd6b006158ca9fe31b1542075e419d96dda45f84ba5569e494b78f5ebeda",
+  "risks": [
+    "Exits process directly on missing or invalid index files"
+  ],
+  "entrypoints": [
+    "loadIndex",
+    "queryCommand"
+  ]
 }

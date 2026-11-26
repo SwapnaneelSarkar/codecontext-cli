@@ -1,0 +1,71 @@
+{
+  "filePath": "src/commands/generateUi.ts",
+  "language": "TypeScript",
+  "purpose": "Provides interactive UI feedback and reporting for code generation pipeline operations.",
+  "exports": [
+    "printReport",
+    "runGenerateWithUi"
+  ],
+  "imports": [
+    "path",
+    "readline",
+    "../pipeline/runGenerate",
+    "../utils/ui"
+  ],
+  "functions": [
+    "confirm",
+    "pct",
+    "makeEta",
+    "printReport",
+    "printDryRun",
+    "runGenerateWithUi"
+  ],
+  "dependencies": [
+    "path",
+    "readline"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Defines printReport, printDryRun, and runGenerateWithUi to render progress bars, phase timings, cost estimates, and final summary statistics to stderr. Interacts with standard input/output streams for user confirmation prompts and writes progress updates during pipeline execution.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "path",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "readline",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "../pipeline/runGenerate",
+      "resolvedPath": "src/pipeline/runGenerate.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../utils/ui",
+      "resolvedPath": "src/utils/ui.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:cli",
+    "cli",
+    "ui",
+    "progress",
+    "formatting"
+  ],
+  "contentHash": "e9816768583021ff278e4623bd8ed6818fba184de1a10a2adb34c8953129fa54",
+  "risks": [
+    "Interacts with process.stdin and process.stderr for prompts and progress bars"
+  ],
+  "entrypoints": [
+    "printReport",
+    "runGenerateWithUi"
+  ]
+}

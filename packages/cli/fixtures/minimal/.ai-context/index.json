@@ -1,8 +1,9 @@
 {
   "schemaVersion": "1",
   "cliVersion": "0.1.0",
+  "parserVersion": "2",
   "projectName": "minimal",
-  "generatedAt": "2026-04-18T20:27:12.191Z",
+  "generatedAt": "2026-11-25T20:37:12.970Z",
   "totalFiles": 2,
   "languages": [
     "TypeScript"
@@ -12,7 +13,7 @@
     {
       "filePath": "src/bar.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "TypeScript module: `bar`",
       "exports": [
         "bar"
       ],
@@ -23,18 +24,21 @@
       "dependencies": [],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file defining `bar`. Imports from local/relative paths only. Contains 1 functions (`bar`).",
+      "summary": "Exports `bar`. Imported by 1 file.",
       "diagnostics": [
-        "tree-sitter:typescript:ok",
-        "ollama:skipped"
+        "parser:tree-sitter",
+        "llm:skipped"
       ],
       "importRecords": [],
+      "tags": [
+        "role:module"
+      ],
       "contentHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061"
     },
     {
       "filePath": "src/foo.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "TypeScript module: `foo`",
       "exports": [
         "foo"
       ],
@@ -47,24 +51,27 @@
       "dependencies": [],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file defining `foo`. Imports from local/relative paths only. Contains 1 functions (`foo`).",
+      "summary": "Exports `foo`.",
       "diagnostics": [
-        "tree-sitter:typescript:ok",
-        "ollama:skipped"
+        "parser:tree-sitter",
+        "llm:skipped"
       ],
       "importRecords": [
         {
           "specifier": "./bar",
-          "resolvedPath": null,
+          "resolvedPath": "src/bar.ts",
           "isDynamic": false
         }
+      ],
+      "tags": [
+        "role:module"
       ],
       "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
     }
   ],
   "graph": {
     "version": "1",
-    "generatedAt": "2026-04-18T20:27:12.191Z",
+    "generatedAt": "2026-11-25T20:37:12.970Z",
     "nodes": [
       {
         "id": "src_bar_ts",
@@ -72,27 +79,7 @@
         "label": "src/bar.ts",
         "filePath": "src/bar.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/bar.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "bar"
-            ],
-            "imports": [],
-            "functions": [
-              "bar"
-            ],
-            "dependencies": [],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file defining `bar`. Imports from local/relative paths only. Contains 1 functions (`bar`).",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [],
-            "contentHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -101,35 +88,7 @@
         "label": "src/foo.ts",
         "filePath": "src/foo.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/foo.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "foo"
-            ],
-            "imports": [
-              "./bar"
-            ],
-            "functions": [
-              "foo"
-            ],
-            "dependencies": [],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file defining `foo`. Imports from local/relative paths only. Contains 1 functions (`foo`).",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "./bar",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
-          }
+          "language": "TypeScript"
         }
       }
     ],
@@ -142,5 +101,16 @@
     ],
     "circularDependencyWarnings": []
   },
-  "warnings": []
+  "warnings": [],
+  "stats": {
+    "sourceBytes": 130,
+    "localImports": 1,
+    "resolvedImports": 1,
+    "summaries": {
+      "llm": 0,
+      "cached": 0,
+      "heuristic": 2,
+      "failed": 0
+    }
+  }
 }

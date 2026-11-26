@@ -1,0 +1,49 @@
+{
+  "filePath": "src/parser/parseWorker.ts",
+  "language": "TypeScript",
+  "purpose": "Parses project file batches off the main thread using worker threads.",
+  "exports": [
+    "ParseJob"
+  ],
+  "imports": [
+    "worker_threads",
+    "./astParser"
+  ],
+  "functions": [],
+  "dependencies": [
+    "worker_threads"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Listens for incoming ParseJob messages on parentPort, maps over items to parse file content using parseFileContent or catch failures with failedContext, and posts results back. Interacts with worker_threads module for asynchronous multi-threaded processing.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "worker_threads",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "./astParser",
+      "resolvedPath": "src/parser/astParser.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:module",
+    "worker",
+    "threading",
+    "parser",
+    "concurrency"
+  ],
+  "contentHash": "7600f9ede8a96b370938fe377a1530c4054cfa8e0ae48de5498a638648d76fdf",
+  "risks": [
+    "Relies on worker_threads parentPort being defined; improper usage outside worker context causes runtime errors."
+  ],
+  "entrypoints": [
+    "ParseJob"
+  ]
+}

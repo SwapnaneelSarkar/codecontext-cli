@@ -1,7 +1,7 @@
 {
   "filePath": "src/utils/hash.ts",
   "language": "TypeScript",
-  "purpose": "Source file (2 exports)",
+  "purpose": "Provides utility functions for generating consistent file hashes and slugs.",
   "exports": [
     "sha256Hex",
     "fileJsonSlug"
@@ -16,13 +16,12 @@
   "dependencies": [
     "crypto"
   ],
-  "dbAccess": [
-    "raw_sql"
-  ],
+  "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 12 lines",
+  "summary": "Exports sha256Hex for cryptographic hashing and fileJsonSlug for creating filesystem-safe identifiers based on file paths. These are used to uniquely identify files in the context cache.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -31,5 +30,15 @@
       "isDynamic": false
     }
   ],
-  "contentHash": "1790073075bc3713fe4972602db8b8a4221168e9d49d8f1c0868f5eb5c4e14a4"
+  "tags": [
+    "role:util",
+    "util",
+    "crypto",
+    "hashing"
+  ],
+  "contentHash": "1790073075bc3713fe4972602db8b8a4221168e9d49d8f1c0868f5eb5c4e14a4",
+  "entrypoints": [
+    "sha256Hex",
+    "fileJsonSlug"
+  ]
 }

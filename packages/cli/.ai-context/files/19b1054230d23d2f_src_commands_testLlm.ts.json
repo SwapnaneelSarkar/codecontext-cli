@@ -1,0 +1,68 @@
+{
+  "filePath": "src/commands/testLlm.ts",
+  "language": "TypeScript",
+  "purpose": "Summarize one file with the configured LLM for debugging purposes.",
+  "exports": [
+    "testLlmCommand"
+  ],
+  "imports": [
+    "commander",
+    "../config/loadConfig",
+    "../summarizer/llmSummarizer",
+    "../utils/projectRoot",
+    "../utils/ui"
+  ],
+  "functions": [
+    "testLlmCommand"
+  ],
+  "dependencies": [
+    "commander"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Implements the testLlmCommand using Commander to test Ollama on the first project file, logging errors and exiting on failure. Interacts with the file system and external LLMs.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "commander",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "../config/loadConfig",
+      "resolvedPath": "src/config/loadConfig.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../summarizer/llmSummarizer",
+      "resolvedPath": "src/summarizer/llmSummarizer.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../utils/projectRoot",
+      "resolvedPath": "src/utils/projectRoot.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../utils/ui",
+      "resolvedPath": "src/utils/ui.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:cli",
+    "cli",
+    "debug",
+    "llm"
+  ],
+  "contentHash": "3f69456287cf06e2a1c25f09455951f7b3570e2f2f758cdf00ee470b1a3d0a80",
+  "risks": [
+    "Exits process on failure via process.exit(1)"
+  ],
+  "entrypoints": [
+    "testLlmCommand"
+  ]
+}

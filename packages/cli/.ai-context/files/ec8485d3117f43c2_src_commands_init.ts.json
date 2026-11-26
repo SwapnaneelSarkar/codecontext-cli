@@ -1,43 +1,36 @@
 {
   "filePath": "src/commands/init.ts",
   "language": "TypeScript",
-  "purpose": "Source file (0 exports)",
-  "exports": [],
+  "purpose": "Initializes the .ai-context folder and default configuration files within a target project.",
+  "exports": [
+    "initCommand"
+  ],
   "imports": [
     "commander",
-    "chalk",
-    "../utils/spinner",
     "fs",
     "path",
-    "@codecontext/core"
+    "../config/loadConfig",
+    "../utils/projectRoot",
+    "../utils/ui"
   ],
-  "functions": [],
+  "functions": [
+    "initCommand"
+  ],
   "dependencies": [
     "commander",
-    "chalk",
     "fs",
-    "path",
-    "@codecontext/core"
+    "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 64 lines",
+  "summary": "Implements the initCommand to create required .ai-context directories, write a default .codecontextrc.json configuration if missing, and append cache exclusion rules to .gitignore. Side effects include synchronous filesystem creation, reading, writing, and terminating the process on error.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
       "specifier": "commander",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "chalk",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "../utils/spinner",
       "resolvedPath": null,
       "isDynamic": false
     },
@@ -52,10 +45,34 @@
       "isDynamic": false
     },
     {
-      "specifier": "@codecontext/core",
-      "resolvedPath": null,
+      "specifier": "../config/loadConfig",
+      "resolvedPath": "src/config/loadConfig.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../utils/projectRoot",
+      "resolvedPath": "src/utils/projectRoot.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "../utils/ui",
+      "resolvedPath": "src/utils/ui.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "5e68debf7b2542b9943d4afe461255db089b25c3d57731b056ac1f907172f199"
+  "tags": [
+    "role:cli",
+    "cli",
+    "init",
+    "filesystem",
+    "config"
+  ],
+  "contentHash": "3e8aacde07e7115de9b46d657b0a76c1840099dff5ae4989f7cef5a809b9e427",
+  "risks": [
+    "Performs synchronous filesystem I/O operations",
+    "Modifies project .gitignore and configuration files directly"
+  ],
+  "entrypoints": [
+    "initCommand"
+  ]
 }

@@ -1,0 +1,43 @@
+{
+  "filePath": "src/utils/projectRoot.ts",
+  "language": "TypeScript",
+  "purpose": "Resolves the project root directory from CLI arguments or the current working directory.",
+  "exports": [
+    "projectDirOption",
+    "resolveProjectRoot"
+  ],
+  "imports": [
+    "path"
+  ],
+  "functions": [
+    "projectDirOption",
+    "resolveProjectRoot"
+  ],
+  "dependencies": [
+    "path"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Provides projectDirOption to extract path arguments and resolveProjectRoot to determine the absolute path of the project. It prioritizes explicit flags over the current working directory.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "path",
+      "resolvedPath": null,
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:util",
+    "util",
+    "path"
+  ],
+  "contentHash": "924ee518e938e3501d3bd70921a477fb6ad27f50c392b9c2d87e1a767807d382",
+  "entrypoints": [
+    "projectDirOption",
+    "resolveProjectRoot"
+  ]
+}

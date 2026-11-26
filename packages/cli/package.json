@@ -1,7 +1,7 @@
 {
   "name": "@codecontext/cli",
   "version": "0.1.0",
-  "description": "CodeContext CLI tool for scanning and generating project context",
+  "description": "CodeContext CLI: scan a codebase and generate compact, AI-friendly context",
   "repository": {
     "type": "git",
     "url": "https://github.com/your-org/codecontext-cli.git",
@@ -30,16 +30,11 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
     "@codecontext/core": "file:../core",
-    "chalk": "^5.3.0",
     "commander": "^11.1.0",
     "ignore": "^6.0.2",
     "openai": "^4.73.0",
-    "ora": "^8.0.1",
     "tree-sitter": "^0.21.1",
-    "tree-sitter-go": "^0.21.0",
-    "tree-sitter-python": "^0.21.0",
     "tree-sitter-typescript": "^0.23.2",
-    "tsconfig-paths": "^4.2.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

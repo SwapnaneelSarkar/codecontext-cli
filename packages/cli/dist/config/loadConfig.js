@@ -33,26 +33,47 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.defaultConfigForEnv = defaultConfigForEnv;
 exports.loadProjectConfig = loadProjectConfig;
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
 const core_1 = require("@codecontext/core");
 const CONFIG_NAMES = ['.codecontextrc.json', '.codecontextrc'];
-function loadProjectConfig(projectRoot) {
+/** Default config for a new project: Gemini when a key is available, else local Ollama. */
+function defaultConfigForEnv() {
+    const base = JSON.parse(JSON.stringify(core_1.DEFAULT_CONFIG));
+    if (hasGeminiKey()) {
+        base.llm = { ...base.llm, provider: 'gemini', model: 'gemini-3.5-flash-lite' };
+        delete base.llm.ollamaUrl;
+    }
+    return base;
+}
+function hasGeminiKey() {
+    return !!(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY);
+}
+function loadProjectConfig(projectRoot, onWarn, onInfo) {
     let merged = JSON.parse(JSON.stringify(core_1.DEFAULT_CONFIG));
+    let explicitProvider = false;
     for (const name of CONFIG_NAMES) {
         const p = path.join(projectRoot, name);
         if (fs.existsSync(p)) {
             try {
                 const raw = fs.readFileSync(p, 'utf-8');
                 const parsed = JSON.parse(raw);
+                explicitProvider = !!parsed.llm?.provider;
                 merged = deepMerge(merged, parsed);
                 break;
             }
-            catch {
-                // ignore invalid config
+            catch (e) {
+                onWarn?.(`Ignoring ${name}: ${e instanceof Error ? e.message : String(e)} — using defaults.`);
+                break;
             }
         }
+    }
+    // No provider pinned in config + a Gemini key in the environment → use Gemini.
+    if (!explicitProvider && hasGeminiKey()) {
+        merged.llm = { ...merged.llm, provider: 'gemini', model: 'gemini-3.5-flash-lite' };
+        onInfo?.('Using Gemini (GEMINI_API_KEY is set and no llm.provider is configured).');
     }
     return merged;
 }

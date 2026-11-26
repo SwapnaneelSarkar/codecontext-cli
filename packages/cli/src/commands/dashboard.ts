@@ -1,10 +1,10 @@
 import { Command } from 'commander';
-import chalk from 'chalk';
 import { spawn } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { execSync } from 'child_process';
 import { projectDirOption, resolveProjectRoot } from '../utils/projectRoot';
+import { c } from '../utils/ui';
 
 function findWorkspaceRoot(start: string): string | null {
   let dir = path.resolve(start);
@@ -58,10 +58,15 @@ export const dashboardCommand = new Command('dashboard')
     options: { dir?: string; path?: string; port: string }
   ) => {
     const projectRoot = resolveProjectRoot(positionalPath, projectDirOption(options));
+    if (!fs.existsSync(path.join(projectRoot, '.ai-context', 'index.json'))) {
+      console.error(
+        c.yellow(`No .ai-context/index.json in ${projectRoot} yet — run \`codecontext generate\` first for data.`)
+      );
+    }
     const dashboardDir = resolveDashboardDir();
     if (!dashboardDir) {
       console.error(
-        chalk.red(
+        c.red(
           'Could not find packages/dashboard. Set CODECONTEXT_DASHBOARD_PATH or run from the CodeContext monorepo.'
         )
       );
@@ -86,8 +91,8 @@ export const dashboardCommand = new Command('dashboard')
     );
 
     console.log(
-      chalk.cyan(`Dashboard starting… ${url}`),
-      chalk.gray(`(CODECONTEXT_PROJECT_ROOT=${projectRoot})`)
+      c.cyan(`Dashboard starting… ${url}`),
+      c.gray(`(CODECONTEXT_PROJECT_ROOT=${projectRoot})`)
     );
     setTimeout(() => openUrl(url), 2000);
 

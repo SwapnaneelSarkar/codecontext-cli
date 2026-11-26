@@ -1,28 +1,27 @@
 {
   "filePath": "src/commands/update.ts",
   "language": "TypeScript",
-  "purpose": "Source file (0 exports)",
-  "exports": [],
+  "purpose": "Refresh .ai-context incrementally by re-parsing or re-summarizing changed files.",
+  "exports": [
+    "updateCommand"
+  ],
   "imports": [
     "commander",
-    "chalk",
-    "path",
-    "../utils/spinner",
-    "../pipeline/runGenerate"
+    "../utils/projectRoot",
+    "./generateUi"
   ],
-  "functions": [],
+  "functions": [
+    "updateCommand"
+  ],
   "dependencies": [
-    "commander",
-    "chalk",
-    "path"
+    "commander"
   ],
-  "dbAccess": [
-    "raw_sql"
-  ],
+  "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 34 lines",
+  "summary": "Defines the updateCommand using Commander, delegating the core logic to runGenerateWithUi. Performs incremental updates with UI progress tracking.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
@@ -31,25 +30,24 @@
       "isDynamic": false
     },
     {
-      "specifier": "chalk",
-      "resolvedPath": null,
+      "specifier": "../utils/projectRoot",
+      "resolvedPath": "src/utils/projectRoot.ts",
       "isDynamic": false
     },
     {
-      "specifier": "path",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "../utils/spinner",
-      "resolvedPath": null,
-      "isDynamic": false
-    },
-    {
-      "specifier": "../pipeline/runGenerate",
-      "resolvedPath": null,
+      "specifier": "./generateUi",
+      "resolvedPath": "src/commands/generateUi.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "7c3be9cf14c423a26f7225dbb0a427c68bd3e8bc6d697f1c39ea38a36c10d9ac"
+  "tags": [
+    "role:cli",
+    "cli",
+    "update",
+    "commander"
+  ],
+  "contentHash": "8b0bcc9b4b7a1e00753c56ca949947ba1c8a0feada1eee623cdfdf1bf11c0c6f",
+  "entrypoints": [
+    "updateCommand"
+  ]
 }

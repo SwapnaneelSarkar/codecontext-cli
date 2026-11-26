@@ -1,106 +1,147 @@
 /**
- * DB / API hints from source text (complements AST where available)
+ * DB / API / framework hints. Package imports are the primary signal (precise);
+ * source patterns only add what imports can't show (routes, raw SQL, widgets).
+ * `text` must be comment-stripped so commented-out code never matches.
  */
-export function detectDbAccess(source: string, lang: string): string[] {
-  const found = new Set<string>();
-  const patterns: [RegExp, string][] = [
-    [/prisma\.\w+/gi, 'prisma'],
-    [/mongoose\.(model|connect)/gi, 'mongoose'],
-    [/sequelize/gi, 'sequelize'],
-    [/typeorm/gi, 'typeorm'],
-    [/from\s+['"]drizzle-orm/gi, 'drizzle'],
-    [/sqlalchemy/gi, 'sqlalchemy'],
-    [/session\.(query|add|delete)/gi, 'orm_session'],
-    [/database\/sql|database\.sql/gi, 'database/sql'],
-    [/SELECT|INSERT|UPDATE|DELETE\s+FROM/gi, 'raw_sql'],
-  ];
-  if (lang === 'Dart') {
-    patterns.push(
-      [/FirebaseFirestore|cloud_firestore|FirebaseDatabase/i, 'firebase_firestore'],
-      [/FirebaseAuth|firebase_auth/i, 'firebase_auth'],
-      [/sqflite|openDatabase\s*\(/i, 'sqflite_sqlite'],
-      [/shared_preferences|SharedPreferences/i, 'shared_preferences'],
-      [/hive\.|Isar\.|isar|drift\.|moor/i, 'local_db_package'],
-      [/secure_storage|FlutterSecureStorage/i, 'secure_storage']
-    );
-  }
-  for (const [re, label] of patterns) {
-    if (re.test(source)) found.add(label);
-  }
-  return [...found];
-}
 
-export function detectApiUsage(source: string, lang: string): string[] {
-  const found = new Set<string>();
-  if (/express|Router\(|app\.(get|post|put|delete|patch|use)/i.test(source)) {
-    found.add('express');
-  }
-  if (/fastapi|@app\.(get|post|put|delete)/i.test(source)) {
-    found.add('fastapi');
-  }
-  if (/flask|@app\.route/i.test(source)) {
-    found.add('flask');
-  }
-  if (/next\/(navigation|headers)/i.test(source) || /export\s+(async\s+)?function\s+(GET|POST|PUT|DELETE|PATCH)/i.test(source)) {
-    found.add('next_route');
-  }
-  if (lang === 'Go' && /http\.HandleFunc|echo\.New|gin\.New|gorilla\.mux/i.test(source)) {
-    found.add('go_http');
-  }
-  if (lang === 'Dart') {
-    for (const label of detectDartFlutterContext(source)) {
-      found.add(label);
+/** Import specifier (or its package root) → label */
+const DB_IMPORTS: [RegExp, string][] = [
+  [/^@prisma\/client$|^prisma$/, 'prisma'],
+  [/^mongoose$/, 'mongoose'],
+  [/^mongodb$|^pymongo$|^motor$|go\.mongodb\.org\/mongo-driver/, 'mongodb'],
+  [/^sequelize$/, 'sequelize'],
+  [/^typeorm$/, 'typeorm'],
+  [/^drizzle-orm/, 'drizzle'],
+  [/^knex$/, 'knex'],
+  [/^kysely$/, 'kysely'],
+  [/^pg$|^postgres$|^@neondatabase\/serverless$|^psycopg2?$|^asyncpg$|github\.com\/jackc\/pgx|github\.com\/lib\/pq/, 'postgres'],
+  [/^mysql2?$|^pymysql$|^mysqlclient$|github\.com\/go-sql-driver\/mysql/, 'mysql'],
+  [/^better-sqlite3$|^sqlite3?$|^sqflite|github\.com\/mattn\/go-sqlite3/, 'sqlite'],
+  [/^redis$|^ioredis$|^@upstash\/redis$|github\.com\/redis\/go-redis|github\.com\/go-redis/, 'redis'],
+  [/^@supabase\/supabase-js$|^supabase$|^supabase_flutter$/, 'supabase'],
+  [/^firebase\/firestore$|^firebase-admin|^@google-cloud\/firestore$|^cloud_firestore$|^firebase_database$/, 'firebase_firestore'],
+  [/^@aws-sdk\/client-dynamodb$|^@aws-sdk\/lib-dynamodb$/, 'dynamodb'],
+  [/^sqlalchemy|^sqlmodel$/, 'sqlalchemy'],
+  [/^django\.db/, 'django_orm'],
+  [/^peewee$|^tortoise$/, 'python_orm'],
+  [/^database\/sql$/, 'database/sql'],
+  [/^gorm\.io\/gorm$/, 'gorm'],
+  [/^shared_preferences$/, 'shared_preferences'],
+  [/^hive|^isar|^drift$|^moor$|^objectbox$/, 'local_db_package'],
+  [/^flutter_secure_storage$/, 'secure_storage'],
+];
+
+const API_IMPORTS: [RegExp, string][] = [
+  [/^express$/, 'express'],
+  [/^fastify$/, 'fastify'],
+  [/^koa$|^@koa\/router$/, 'koa'],
+  [/^hono$/, 'hono'],
+  [/^@nestjs\/common$/, 'nestjs'],
+  [/^@trpc\/server/, 'trpc'],
+  [/^graphql$|^@apollo\/server$|^graphql-yoga$|^strawberry$|^graphene$/, 'graphql'],
+  [/^fastapi$/, 'fastapi'],
+  [/^flask$/, 'flask'],
+  [/^django\b/, 'django'],
+  [/^aiohttp\.web$/, 'aiohttp'],
+  [/^github\.com\/gin-gonic\/gin$/, 'go:gin'],
+  [/^github\.com\/labstack\/echo/, 'go:echo'],
+  [/^github\.com\/gofiber\/fiber/, 'go:fiber'],
+  [/^github\.com\/go-chi\/chi/, 'go:chi'],
+  [/^github\.com\/gorilla\/mux$/, 'go:gorilla'],
+  [/^google\.golang\.org\/grpc$|^@grpc\/grpc-js$|^grpc$/, 'grpc'],
+  [/^axios$/, 'http_client:axios'],
+  [/^requests$|^httpx$/, 'http_client:python'],
+  [/^openai$/, 'llm:openai'],
+  [/^@anthropic-ai\/sdk$|^anthropic$/, 'llm:anthropic'],
+  [/^stripe$/, 'stripe'],
+  [/^socket\.io$|^socket\.io-client$|^ws$/, 'websocket'],
+];
+
+function fromImports(imports: string[], table: [RegExp, string][]): Set<string> {
+  const out = new Set<string>();
+  for (const spec of imports) {
+    const s = spec.replace(/^package:/, '').replace(/^node:/, '');
+    for (const [re, label] of table) {
+      if (re.test(s) || re.test(s.split('/')[0])) out.add(label);
     }
   }
-  return [...found];
+  return out;
+}
+
+const RAW_SQL =
+  /\b(?:SELECT\s+(?:DISTINCT\s+)?[\w*.,"`() ]{1,300}?\s+FROM\s+[\w"`.]+|INSERT\s+INTO\s+[\w"`.]+|UPDATE\s+[\w"`.]+\s+SET\s|DELETE\s+FROM\s+[\w"`.]+|CREATE\s+(?:TABLE|INDEX|VIEW)\s)/;
+
+export function detectDbAccess(text: string, lang: string, imports: string[] = []): string[] {
+  const found = fromImports(imports, DB_IMPORTS);
+  // SQL keywords are matched case-sensitively and structurally so prose like
+  // "select a file" or method names like `update()` don't count.
+  if (RAW_SQL.test(text)) found.add('raw_sql');
+  if (/\bprisma\.\w+\.(findMany|findUnique|findFirst|create|update|delete|upsert)\(/.test(text)) {
+    found.add('prisma');
+  }
+  if (lang === 'Dart') {
+    if (/\bFirebaseFirestore\.instance\b|\bFirebaseDatabase\.instance\b/.test(text)) found.add('firebase_firestore');
+    if (/\bSharedPreferences\.getInstance\(/.test(text)) found.add('shared_preferences');
+    if (/\bopenDatabase\s*\(/.test(text) && imports.some((i) => i.includes('sqflite'))) found.add('sqlite');
+  }
+  return [...found].sort();
+}
+
+export function detectApiUsage(
+  text: string,
+  lang: string,
+  imports: string[] = [],
+  filePath = ''
+): string[] {
+  const found = fromImports(imports, API_IMPORTS);
+  if (lang === 'TypeScript' || lang === 'JavaScript') {
+    if (
+      /(^|\/)app\/(.+\/)?route\.(t|j)sx?$/.test(filePath) &&
+      /\bexport\s+(?:async\s+)?(?:function|const)\s+(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)\b/.test(text)
+    ) {
+      found.add('next_route');
+    }
+    if (/(^|\/)pages\/api\//.test(filePath)) found.add('next_api');
+    if (imports.some((i) => i === 'next/server' || i.startsWith('next/navigation'))) found.add('nextjs');
+    if (imports.includes('react') || imports.includes('react-dom') || imports.some((i) => i.startsWith('react/'))) {
+      found.add('react');
+    }
+    if (found.has('express') && /\b(app|router)\.(get|post|put|delete|patch)\s*\(\s*['"`]/.test(text)) {
+      found.add('express:routes');
+    }
+    if (/\bfetch\s*\(\s*[`'"]https?:/.test(text)) found.add('http_client:fetch');
+  } else if (lang === 'Python') {
+    if (/@\w+\.(get|post|put|delete|patch|route)\s*\(\s*['"]/.test(text)) found.add('http_routes');
+  } else if (lang === 'Go') {
+    if (/\bhttp\.(HandleFunc|Handle|ListenAndServe)\s*\(/.test(text)) found.add('go_http');
+  } else if (lang === 'Dart') {
+    for (const label of detectDartFlutterContext(text, imports)) found.add(label);
+  }
+  return [...found].sort();
 }
 
 /** Flutter/Dart framework signals merged into FileContext.apiUsage for Dart files. */
-export function detectDartFlutterContext(source: string): string[] {
+export function detectDartFlutterContext(text: string, imports: string[] = []): string[] {
   const labels = new Set<string>();
-  if (/extends\s+StatelessWidget\b|StatelessWidget\s*\{/i.test(source)) {
-    labels.add('flutter:StatelessWidget');
-  }
-  if (/extends\s+StatefulWidget\b|StatefulWidget\s*\{/i.test(source)) {
-    labels.add('flutter:StatefulWidget');
-  }
-  if (/\bConsumerWidget\b|\bConsumerStatefulWidget\b/i.test(source)) {
+  const has = (pkg: string) => imports.some((i) => i.startsWith(`package:${pkg}/`));
+  if (/\bextends\s+StatelessWidget\b/.test(text)) labels.add('flutter:StatelessWidget');
+  if (/\bextends\s+StatefulWidget\b/.test(text)) labels.add('flutter:StatefulWidget');
+  if (/\bextends\s+(ConsumerWidget|ConsumerStatefulWidget|HookConsumerWidget)\b/.test(text)) {
     labels.add('riverpod:ConsumerWidget');
   }
-  if (
-    /\bProvider\s*[<\(]/i.test(source) ||
-    /ChangeNotifierProvider|ListenableProvider|MultiProvider|ProxyProvider/i.test(source)
-  ) {
+  if (has('provider') || /\b(ChangeNotifierProvider|MultiProvider|ProxyProvider)\b/.test(text)) {
     labels.add('flutter:provider');
   }
-  if (/\bref\.watch\s*\(/i.test(source) || /\bWidgetRef\b/i.test(source)) {
-    labels.add('riverpod:ref');
-  }
-  if (/flutter_riverpod|hooks_riverpod/i.test(source)) {
-    labels.add('riverpod:package');
-  }
-  if (/BlocProvider|Cubit\b|BlocBuilder|BlocListener|flutter_bloc/i.test(source)) {
-    labels.add('flutter:bloc');
-  }
-  if (/\bGetx\b|\bGet\.|Obx\s*\(/i.test(source)) {
-    labels.add('flutter:getx');
-  }
-  if (/\bGoRouter\b|package:go_router/i.test(source)) {
-    labels.add('flutter:GoRouter');
-  }
-  if (/Navigator\.pushNamed|MaterialPageRoute/i.test(source)) {
+  if (has('flutter_riverpod') || has('hooks_riverpod') || has('riverpod')) labels.add('riverpod:package');
+  if (/\bref\.(watch|read)\s*\(/.test(text)) labels.add('riverpod:ref');
+  if (has('flutter_bloc') || has('bloc') || /\bextends\s+(Bloc|Cubit)</.test(text)) labels.add('flutter:bloc');
+  if (has('get') || /\bGet\.(to|put|find|off)\b|\bObx\s*\(/.test(text)) labels.add('flutter:getx');
+  if (has('go_router') || /\bGoRouter\s*\(/.test(text)) labels.add('flutter:GoRouter');
+  if (/\bNavigator\.(push|pushNamed|pop|pushReplacement)\w*\s*\(|\bMaterialPageRoute\b/.test(text)) {
     labels.add('flutter:Navigator');
   }
-  if (/http\.(get|post|put|delete|patch)\s*\(/i.test(source)) {
-    labels.add('dart:http');
-  }
-  if (/\bDio\s*\(|\bdio\.\w+|package:dio/i.test(source)) {
-    labels.add('dart:dio');
-  }
-  if (
-    (/\.fromJson|factory\s+\w+\.fromJson/i.test(source) && /toJson\s*\(/i.test(source))
-  ) {
-    labels.add('dart:json_model');
-  }
+  if (has('http') && /\bhttp\.(get|post|put|delete|patch)\s*\(/.test(text)) labels.add('dart:http');
+  if (has('dio') || /\bDio\s*\(/.test(text)) labels.add('dart:dio');
+  if (/\bfactory\s+\w+\.fromJson\s*\(/.test(text) && /\btoJson\s*\(/.test(text)) labels.add('dart:json_model');
   return [...labels];
 }

@@ -1,0 +1,121 @@
+{
+  "filePath": "src/regressions.test.ts",
+  "language": "TypeScript",
+  "purpose": "Contains regression tests for parser robustness, import resolution, and LLM summarization logic.",
+  "exports": [],
+  "imports": [
+    "vitest",
+    "fs",
+    "os",
+    "path",
+    "./parser/astParser",
+    "./parser/treeSitterExtract",
+    "./parser/regexExtract",
+    "./parser/sourceText",
+    "./parser/fileScanner",
+    "./parser/dependencyMapper",
+    "./summarizer/llmSummarizer",
+    "./utils/ui",
+    "@codecontext/core"
+  ],
+  "functions": [
+    "tmpProject",
+    "resolveIn"
+  ],
+  "dependencies": [
+    "@codecontext/core",
+    "fs",
+    "os",
+    "path",
+    "vitest"
+  ],
+  "dbAccess": [
+    "prisma"
+  ],
+  "apiUsage": [],
+  "summary": "This test suite validates edge cases in AST parsing, dependency resolution, and LLM interaction, including handling of malformed code and complex gitignore scenarios. It uses temporary directories for filesystem-based integration tests and mocks global fetch to simulate LLM API behavior. It relies on vitest for test execution and cleanup.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "vitest",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "fs",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "os",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "path",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "./parser/astParser",
+      "resolvedPath": "src/parser/astParser.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./parser/treeSitterExtract",
+      "resolvedPath": "src/parser/treeSitterExtract.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./parser/regexExtract",
+      "resolvedPath": "src/parser/regexExtract.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./parser/sourceText",
+      "resolvedPath": "src/parser/sourceText.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./parser/fileScanner",
+      "resolvedPath": "src/parser/fileScanner.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./parser/dependencyMapper",
+      "resolvedPath": "src/parser/dependencyMapper.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./summarizer/llmSummarizer",
+      "resolvedPath": "src/summarizer/llmSummarizer.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./utils/ui",
+      "resolvedPath": "src/utils/ui.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "@codecontext/core",
+      "resolvedPath": null,
+      "isDynamic": false,
+      "isTypeOnly": true
+    }
+  ],
+  "tags": [
+    "role:test",
+    "testing",
+    "regression",
+    "parser",
+    "mocking"
+  ],
+  "contentHash": "3df54e2af86a97baa90be70c8e267e6e82d8491dfd9c76ba058d7256afca457c",
+  "risks": [
+    "Tests perform filesystem operations in temporary directories which must be cleaned up properly.",
+    "Global state (process.env, fetch) is mutated and requires careful resetting."
+  ]
+}

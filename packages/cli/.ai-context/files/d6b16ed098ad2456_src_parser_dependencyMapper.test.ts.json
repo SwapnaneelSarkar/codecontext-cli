@@ -1,0 +1,78 @@
+{
+  "filePath": "src/parser/dependencyMapper.test.ts",
+  "language": "TypeScript",
+  "purpose": "Tests dependency mapping and resolution across multiple languages and project structures using Vitest.",
+  "exports": [],
+  "imports": [
+    "vitest",
+    "fs",
+    "os",
+    "path",
+    "./fileScanner",
+    "./astParser",
+    "./dependencyMapper"
+  ],
+  "functions": [
+    "write",
+    "resolveAll",
+    "resolvedOf"
+  ],
+  "dependencies": [
+    "fs",
+    "os",
+    "path",
+    "vitest"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Sets up a temporary directory with mock projects for TypeScript, Python, Go, and Dart to test resolution of paths, workspace packages, and extensions via resolveAll and resolvedOf. Performs synchronous and asynchronous file I/O during test setup and teardown.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "vitest",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "fs",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "os",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "path",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "./fileScanner",
+      "resolvedPath": "src/parser/fileScanner.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./astParser",
+      "resolvedPath": "src/parser/astParser.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./dependencyMapper",
+      "resolvedPath": "src/parser/dependencyMapper.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:test",
+    "test",
+    "dependencies",
+    "resolution",
+    "vitest"
+  ],
+  "contentHash": "34e2c7853324c4c31567960d6e62fc20b989a57647d4ef19cf141c9452a47205"
+}

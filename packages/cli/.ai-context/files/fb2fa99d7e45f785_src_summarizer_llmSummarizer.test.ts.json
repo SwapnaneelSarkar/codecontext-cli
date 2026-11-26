@@ -1,0 +1,76 @@
+{
+  "filePath": "src/summarizer/llmSummarizer.test.ts",
+  "language": "TypeScript",
+  "purpose": "Tests the LLM-based file summarization logic, including batching, prompt construction, and error handling.",
+  "exports": [],
+  "imports": [
+    "vitest",
+    "fs",
+    "os",
+    "path",
+    "@codecontext/core",
+    "./llmSummarizer"
+  ],
+  "functions": [
+    "fc"
+  ],
+  "dependencies": [
+    "@codecontext/core",
+    "fs",
+    "os",
+    "path",
+    "vitest"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "This test suite validates the summarization pipeline using vitest, mocking network requests to Gemini. It covers batching strategies, model fallback logic, and JSON parsing of LLM responses.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "vitest",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "fs",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "os",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "path",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "@codecontext/core",
+      "resolvedPath": null,
+      "isDynamic": false,
+      "isTypeOnly": true
+    },
+    {
+      "specifier": "./llmSummarizer",
+      "resolvedPath": "src/summarizer/llmSummarizer.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:test",
+    "test",
+    "llm",
+    "summarization",
+    "vitest"
+  ],
+  "contentHash": "3f8b36247b46fc3c913c2ca48fef70162c6de041627c2bcb0d22fafd30e6311d",
+  "risks": [
+    "Relies on mocked network responses which may drift from real API behavior.",
+    "Tests involve complex state management for API keys and temporary file systems."
+  ]
+}

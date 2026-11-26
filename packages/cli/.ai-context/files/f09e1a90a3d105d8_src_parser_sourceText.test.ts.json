@@ -1,0 +1,41 @@
+{
+  "filePath": "src/parser/sourceText.test.ts",
+  "language": "TypeScript",
+  "purpose": "Tests source text manipulation utilities including comment stripping and doc comment extraction.",
+  "exports": [],
+  "imports": [
+    "vitest",
+    "./sourceText"
+  ],
+  "functions": [],
+  "dependencies": [
+    "vitest"
+  ],
+  "dbAccess": [],
+  "apiUsage": [],
+  "summary": "Executes Vitest assertions on stripComments and leadingDocComment functions to ensure proper handling of language-specific comments, strings, and module docstrings. Performs pure string transformations with no external I/O or state mutations.",
+  "diagnostics": [
+    "parser:tree-sitter",
+    "llm:gemini"
+  ],
+  "importRecords": [
+    {
+      "specifier": "vitest",
+      "resolvedPath": null,
+      "isDynamic": false
+    },
+    {
+      "specifier": "./sourceText",
+      "resolvedPath": "src/parser/sourceText.ts",
+      "isDynamic": false
+    }
+  ],
+  "tags": [
+    "role:test",
+    "test",
+    "comments",
+    "parsing",
+    "vitest"
+  ],
+  "contentHash": "57000d61557a93a79eb24a07bbe1afd5c8b6dd826e5ed5c260c30e33f5f6a15e"
+}

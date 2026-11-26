@@ -1,7 +1,7 @@
 {
   "filePath": "src/foo.ts",
   "language": "TypeScript",
-  "purpose": "Source file (1 exports)",
+  "purpose": "TypeScript module: `foo`",
   "exports": [
     "foo"
   ],
@@ -14,17 +14,20 @@
   "dependencies": [],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file defining `foo`. Imports from local/relative paths only. Contains 1 functions (`foo`).",
+  "summary": "Exports `foo`.",
   "diagnostics": [
-    "tree-sitter:typescript:ok",
-    "ollama:skipped"
+    "parser:tree-sitter",
+    "llm:skipped"
   ],
   "importRecords": [
     {
       "specifier": "./bar",
-      "resolvedPath": null,
+      "resolvedPath": "src/bar.ts",
       "isDynamic": false
     }
+  ],
+  "tags": [
+    "role:module"
   ],
   "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
 }

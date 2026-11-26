@@ -1,6 +1,6 @@
 # CodeContext — minimal
 
-Before editing, read `.ai-context/index.json` for the full project index and file summaries.
+Before editing, read `.ai-context/CLAUDE.md` (orientation) and `.ai-context/CONTEXT.md` (key files, modules).
+Per-file detail lives in `.ai-context/files/*.json`; search with `codecontext query "<topic>"`.
 
-Frequent import roots:
-- relative
+Frequent external dependencies:

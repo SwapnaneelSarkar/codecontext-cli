@@ -14,3 +14,6 @@ next.user-config.*
 node_modules
 .next/
 .DS_Store
+# CodeContext caches (parse + LLM summaries) and TS incremental build info
+**/.ai-context/cache/
+*.tsbuildinfo

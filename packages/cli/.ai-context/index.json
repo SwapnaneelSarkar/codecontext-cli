@@ -1,39 +1,36 @@
 {
   "schemaVersion": "1",
   "cliVersion": "0.1.0",
+  "parserVersion": "2",
   "projectName": "cli",
-  "generatedAt": "2026-04-18T19:23:01.288Z",
-  "totalFiles": 27,
+  "generatedAt": "2026-11-26T03:59:37.610Z",
+  "totalFiles": 41,
   "languages": [
     "TypeScript",
     "JavaScript"
   ],
   "modules": [
-    "commander",
-    "chalk",
-    "child_process",
-    "fs",
-    "path",
+    "@anthropic-ai/sdk",
     "@codecontext/core",
-    "tsconfig-paths",
+    "child_process",
+    "commander",
+    "crypto",
+    "fs",
     "ignore",
-    "vitest",
-    "lodash",
+    "openai",
+    "os",
+    "path",
+    "readline",
     "tree-sitter",
     "tree-sitter-typescript",
-    "tree-sitter-python",
-    "tree-sitter-go",
-    "@anthropic-ai/sdk",
-    "openai",
-    "zod",
-    "crypto",
-    "ora"
+    "vitest",
+    "worker_threads"
   ],
   "files": [
     {
       "filePath": "fixtures/minimal/src/bar.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "TypeScript module: `bar`",
       "exports": [
         "bar"
       ],
@@ -44,17 +41,21 @@
       "dependencies": [],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 4 lines",
+      "summary": "Exports `bar`. Imported by 1 file.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:trivial"
       ],
       "importRecords": [],
+      "tags": [
+        "role:module"
+      ],
       "contentHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061"
     },
     {
       "filePath": "fixtures/minimal/src/foo.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "TypeScript module: `foo`",
       "exports": [
         "foo"
       ],
@@ -67,57 +68,60 @@
       "dependencies": [],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 6 lines",
+      "summary": "Exports `foo`.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:trivial"
       ],
       "importRecords": [
         {
           "specifier": "./bar",
-          "resolvedPath": null,
+          "resolvedPath": "fixtures/minimal/src/bar.ts",
           "isDynamic": false
         }
+      ],
+      "tags": [
+        "role:module"
       ],
       "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
     },
     {
       "filePath": "src/commands/dashboard.ts",
       "language": "TypeScript",
-      "purpose": "ignore",
-      "exports": [],
+      "purpose": "Starts the Next.js dashboard for visualizing .ai-context project metadata.",
+      "exports": [
+        "dashboardCommand"
+      ],
       "imports": [
         "commander",
-        "chalk",
         "child_process",
         "fs",
-        "path"
+        "path",
+        "../utils/projectRoot",
+        "../utils/ui"
       ],
       "functions": [
         "findWorkspaceRoot",
         "resolveDashboardDir",
-        "openUrl"
+        "openUrl",
+        "dashboardCommand"
       ],
       "dependencies": [
-        "commander",
-        "chalk",
         "child_process",
+        "commander",
         "fs",
         "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 90 lines",
+      "summary": "Implements the dashboardCommand using Commander, resolving the dashboard directory from workspace roots or package paths and spawning the Next.js process with project environment variables. Side effects include spawning child processes, opening URLs in the browser via execSync, writing to console, and exiting the process.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
           "specifier": "commander",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "chalk",
           "resolvedPath": null,
           "isDynamic": false
         },
@@ -135,33 +139,59 @@
           "specifier": "path",
           "resolvedPath": null,
           "isDynamic": false
+        },
+        {
+          "specifier": "../utils/projectRoot",
+          "resolvedPath": "src/utils/projectRoot.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../utils/ui",
+          "resolvedPath": "src/utils/ui.ts",
+          "isDynamic": false
         }
       ],
-      "contentHash": "1f5db0ca22e85e1e7860bd00f6e1aa1cc8bb1fc50182b98c547dbe58fa26b7df"
+      "tags": [
+        "role:cli",
+        "cli",
+        "dashboard",
+        "commander",
+        "nextjs"
+      ],
+      "contentHash": "7de19dbab0a687fd2d29146ab706cd3b7b1ab0ecfb4708964c47822f9854ec4d",
+      "risks": [
+        "Uses process.exit directly",
+        "Spawns child processes using shell execution depending on the platform"
+      ],
+      "entrypoints": [
+        "dashboardCommand"
+      ]
     },
     {
       "filePath": "src/commands/generate.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
-      "exports": [],
+      "purpose": "Implements the generate CLI command to scan the codebase and create AI-friendly context files.",
+      "exports": [
+        "generateCommand"
+      ],
       "imports": [
         "commander",
-        "chalk",
-        "path",
-        "../utils/spinner",
-        "../pipeline/runGenerate"
+        "../utils/projectRoot",
+        "./generateUi"
       ],
-      "functions": [],
+      "functions": [
+        "intArg",
+        "generateCommand"
+      ],
       "dependencies": [
-        "commander",
-        "chalk",
-        "path"
+        "commander"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 65 lines",
+      "summary": "Defines the generateCommand using Commander with options for dry-running, skipping LLMs, limiting files, and specifying concurrency and API keys. Delegates execution to runGenerateWithUi after resolving the target project directory. Side effects include command option parsing and invoking the generation pipeline UI.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -170,68 +200,135 @@
           "isDynamic": false
         },
         {
-          "specifier": "chalk",
-          "resolvedPath": null,
+          "specifier": "../utils/projectRoot",
+          "resolvedPath": "src/utils/projectRoot.ts",
           "isDynamic": false
         },
+        {
+          "specifier": "./generateUi",
+          "resolvedPath": "src/commands/generateUi.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:cli",
+        "cli",
+        "generate",
+        "commander",
+        "ai-context"
+      ],
+      "contentHash": "cafadfac3bfda3d9d1c2002b96eec07baab53398537a6bb42437258ae5986fb6",
+      "risks": [
+        "Exits process or throws on invalid integer arguments"
+      ],
+      "entrypoints": [
+        "generateCommand"
+      ]
+    },
+    {
+      "filePath": "src/commands/generateUi.ts",
+      "language": "TypeScript",
+      "purpose": "Provides interactive UI feedback and reporting for code generation pipeline operations.",
+      "exports": [
+        "printReport",
+        "runGenerateWithUi"
+      ],
+      "imports": [
+        "path",
+        "readline",
+        "../pipeline/runGenerate",
+        "../utils/ui"
+      ],
+      "functions": [
+        "confirm",
+        "pct",
+        "makeEta",
+        "printReport",
+        "printDryRun",
+        "runGenerateWithUi"
+      ],
+      "dependencies": [
+        "path",
+        "readline"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Defines printReport, printDryRun, and runGenerateWithUi to render progress bars, phase timings, cost estimates, and final summary statistics to stderr. Interacts with standard input/output streams for user confirmation prompts and writes progress updates during pipeline execution.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
         {
           "specifier": "path",
           "resolvedPath": null,
           "isDynamic": false
         },
         {
-          "specifier": "../utils/spinner",
+          "specifier": "readline",
           "resolvedPath": null,
           "isDynamic": false
         },
         {
           "specifier": "../pipeline/runGenerate",
-          "resolvedPath": null,
+          "resolvedPath": "src/pipeline/runGenerate.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../utils/ui",
+          "resolvedPath": "src/utils/ui.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "f9d5e8892b28d723cf4c7c4c7954e71310f78efed061ab61da3ef035357625c5"
+      "tags": [
+        "role:cli",
+        "cli",
+        "ui",
+        "progress",
+        "formatting"
+      ],
+      "contentHash": "e9816768583021ff278e4623bd8ed6818fba184de1a10a2adb34c8953129fa54",
+      "risks": [
+        "Interacts with process.stdin and process.stderr for prompts and progress bars"
+      ],
+      "entrypoints": [
+        "printReport",
+        "runGenerateWithUi"
+      ]
     },
     {
       "filePath": "src/commands/init.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
-      "exports": [],
+      "purpose": "Initializes the .ai-context folder and default configuration files within a target project.",
+      "exports": [
+        "initCommand"
+      ],
       "imports": [
         "commander",
-        "chalk",
-        "../utils/spinner",
         "fs",
         "path",
-        "@codecontext/core"
+        "../config/loadConfig",
+        "../utils/projectRoot",
+        "../utils/ui"
       ],
-      "functions": [],
+      "functions": [
+        "initCommand"
+      ],
       "dependencies": [
         "commander",
-        "chalk",
         "fs",
-        "path",
-        "@codecontext/core"
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 64 lines",
+      "summary": "Implements the initCommand to create required .ai-context directories, write a default .codecontextrc.json configuration if missing, and append cache exclusion rules to .gitignore. Side effects include synchronous filesystem creation, reading, writing, and terminating the process on error.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
           "specifier": "commander",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "chalk",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../utils/spinner",
           "resolvedPath": null,
           "isDynamic": false
         },
@@ -246,30 +343,59 @@
           "isDynamic": false
         },
         {
-          "specifier": "@codecontext/core",
-          "resolvedPath": null,
+          "specifier": "../config/loadConfig",
+          "resolvedPath": "src/config/loadConfig.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../utils/projectRoot",
+          "resolvedPath": "src/utils/projectRoot.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../utils/ui",
+          "resolvedPath": "src/utils/ui.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "5e68debf7b2542b9943d4afe461255db089b25c3d57731b056ac1f907172f199"
+      "tags": [
+        "role:cli",
+        "cli",
+        "init",
+        "filesystem",
+        "config"
+      ],
+      "contentHash": "3e8aacde07e7115de9b46d657b0a76c1840099dff5ae4989f7cef5a809b9e427",
+      "risks": [
+        "Performs synchronous filesystem I/O operations",
+        "Modifies project .gitignore and configuration files directly"
+      ],
+      "entrypoints": [
+        "initCommand"
+      ]
     },
     {
       "filePath": "src/commands/prompt.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
-      "exports": [],
+      "purpose": "Prints standard onboarding instructions and file pointers for coding agents.",
+      "exports": [
+        "promptCommand"
+      ],
       "imports": [
         "commander"
       ],
-      "functions": [],
+      "functions": [
+        "promptCommand"
+      ],
       "dependencies": [
         "commander"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 10 lines",
+      "summary": "Defines the promptCommand using Commander to output a predefined instruction block guiding AI agents to read CLAUDE.md, CONTEXT.md, and query tools. Side effects include writing output to the console.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -278,42 +404,54 @@
           "isDynamic": false
         }
       ],
-      "contentHash": "e894c3ce0b2032c3e82b0b4bd243d85f7054a35017381c6886b55e9f474ce954"
+      "tags": [
+        "role:cli",
+        "cli",
+        "prompt",
+        "instructions",
+        "agent"
+      ],
+      "contentHash": "312962b757e16ba913e443d15cd82b1c78fc7a3ee0cb85de052465bf251535f6",
+      "entrypoints": [
+        "promptCommand"
+      ]
     },
     {
       "filePath": "src/commands/query.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
-      "exports": [],
+      "purpose": "Searches and ranks generated project context files using BM25 queries.",
+      "exports": [
+        "loadIndex",
+        "queryCommand"
+      ],
       "imports": [
         "commander",
-        "chalk",
         "fs",
         "path",
-        "@codecontext/core"
+        "@codecontext/core",
+        "../utils/projectRoot",
+        "../utils/ui"
       ],
-      "functions": [],
+      "functions": [
+        "loadIndex",
+        "queryCommand"
+      ],
       "dependencies": [
+        "@codecontext/core",
         "commander",
-        "chalk",
         "fs",
-        "path",
-        "@codecontext/core"
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 45 lines",
+      "summary": "Implements loadIndex to read project index data and queryCommand to rank files based on queries using rankFilesByQuery. Side effects include reading index files from disk, writing search results to stdout, and exiting the process if the index is missing or malformed.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
           "specifier": "commander",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "chalk",
           "resolvedPath": null,
           "isDynamic": false
         },
@@ -331,45 +469,67 @@
           "specifier": "@codecontext/core",
           "resolvedPath": null,
           "isDynamic": false
+        },
+        {
+          "specifier": "../utils/projectRoot",
+          "resolvedPath": "src/utils/projectRoot.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../utils/ui",
+          "resolvedPath": "src/utils/ui.ts",
+          "isDynamic": false
         }
       ],
-      "contentHash": "bd3420732137576ef08353d23f67a33913b7c4c65d76edb3e7bfaf2bb273761a"
+      "tags": [
+        "role:cli",
+        "cli",
+        "query",
+        "bm25",
+        "search"
+      ],
+      "contentHash": "1821fd6b006158ca9fe31b1542075e419d96dda45f84ba5569e494b78f5ebeda",
+      "risks": [
+        "Exits process directly on missing or invalid index files"
+      ],
+      "entrypoints": [
+        "loadIndex",
+        "queryCommand"
+      ]
     },
     {
       "filePath": "src/commands/stats.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
-      "exports": [],
+      "purpose": "Show coverage and quality stats for generated .ai-context.",
+      "exports": [
+        "statsCommand"
+      ],
       "imports": [
         "commander",
-        "chalk",
         "fs",
         "path",
-        "@codecontext/core",
-        "../summarizer/llmSummarizer"
+        "../utils/projectRoot",
+        "../utils/ui",
+        "./query"
       ],
-      "functions": [],
+      "functions": [
+        "statsCommand"
+      ],
       "dependencies": [
         "commander",
-        "chalk",
         "fs",
-        "path",
-        "@codecontext/core"
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 35 lines",
+      "summary": "Implements the statsCommand using Commander to calculate project metrics, read file sizes, and output either formatted text or JSON. Performs file system reads via fs and outputs to stdout.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
           "specifier": "commander",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "chalk",
           "resolvedPath": null,
           "isDynamic": false
         },
@@ -384,43 +544,58 @@
           "isDynamic": false
         },
         {
-          "specifier": "@codecontext/core",
-          "resolvedPath": null,
+          "specifier": "../utils/projectRoot",
+          "resolvedPath": "src/utils/projectRoot.ts",
           "isDynamic": false
         },
         {
-          "specifier": "../summarizer/llmSummarizer",
-          "resolvedPath": null,
+          "specifier": "../utils/ui",
+          "resolvedPath": "src/utils/ui.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./query",
+          "resolvedPath": "src/commands/query.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "fbb5158c28c55a7fe9970c96ffec5bb14ec8083c401626c3501a799ff65fcefb"
+      "tags": [
+        "role:cli",
+        "cli",
+        "stats",
+        "commander"
+      ],
+      "contentHash": "e07bf3c631760d663c8bb8e1e04f505d4d7435ec818bcb176abdd7b2c535ba8d",
+      "entrypoints": [
+        "statsCommand"
+      ]
     },
     {
-      "filePath": "src/commands/update.ts",
+      "filePath": "src/commands/testLlm.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
-      "exports": [],
+      "purpose": "Summarize one file with the configured LLM for debugging purposes.",
+      "exports": [
+        "testLlmCommand"
+      ],
       "imports": [
         "commander",
-        "chalk",
-        "path",
-        "../utils/spinner",
-        "../pipeline/runGenerate"
+        "../config/loadConfig",
+        "../summarizer/llmSummarizer",
+        "../utils/projectRoot",
+        "../utils/ui"
       ],
-      "functions": [],
+      "functions": [
+        "testLlmCommand"
+      ],
       "dependencies": [
-        "commander",
-        "chalk",
-        "path"
+        "commander"
       ],
-      "dbAccess": [
-        "raw_sql"
-      ],
+      "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 34 lines",
+      "summary": "Implements the testLlmCommand using Commander to test Ollama on the first project file, logging errors and exiting on failure. Interacts with the file system and external LLMs.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -429,33 +604,99 @@
           "isDynamic": false
         },
         {
-          "specifier": "chalk",
-          "resolvedPath": null,
+          "specifier": "../config/loadConfig",
+          "resolvedPath": "src/config/loadConfig.ts",
           "isDynamic": false
         },
         {
-          "specifier": "path",
-          "resolvedPath": null,
+          "specifier": "../summarizer/llmSummarizer",
+          "resolvedPath": "src/summarizer/llmSummarizer.ts",
           "isDynamic": false
         },
         {
-          "specifier": "../utils/spinner",
-          "resolvedPath": null,
+          "specifier": "../utils/projectRoot",
+          "resolvedPath": "src/utils/projectRoot.ts",
           "isDynamic": false
         },
         {
-          "specifier": "../pipeline/runGenerate",
-          "resolvedPath": null,
+          "specifier": "../utils/ui",
+          "resolvedPath": "src/utils/ui.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "7c3be9cf14c423a26f7225dbb0a427c68bd3e8bc6d697f1c39ea38a36c10d9ac"
+      "tags": [
+        "role:cli",
+        "cli",
+        "debug",
+        "llm"
+      ],
+      "contentHash": "3f69456287cf06e2a1c25f09455951f7b3570e2f2f758cdf00ee470b1a3d0a80",
+      "risks": [
+        "Exits process on failure via process.exit(1)"
+      ],
+      "entrypoints": [
+        "testLlmCommand"
+      ]
+    },
+    {
+      "filePath": "src/commands/update.ts",
+      "language": "TypeScript",
+      "purpose": "Refresh .ai-context incrementally by re-parsing or re-summarizing changed files.",
+      "exports": [
+        "updateCommand"
+      ],
+      "imports": [
+        "commander",
+        "../utils/projectRoot",
+        "./generateUi"
+      ],
+      "functions": [
+        "updateCommand"
+      ],
+      "dependencies": [
+        "commander"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Defines the updateCommand using Commander, delegating the core logic to runGenerateWithUi. Performs incremental updates with UI progress tracking.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "commander",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "../utils/projectRoot",
+          "resolvedPath": "src/utils/projectRoot.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./generateUi",
+          "resolvedPath": "src/commands/generateUi.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:cli",
+        "cli",
+        "update",
+        "commander"
+      ],
+      "contentHash": "8b0bcc9b4b7a1e00753c56ca949947ba1c8a0feada1eee623cdfdf1bf11c0c6f",
+      "entrypoints": [
+        "updateCommand"
+      ]
     },
     {
       "filePath": "src/config/loadConfig.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "Load and merge project configuration files for CodeContext.",
       "exports": [
+        "defaultConfigForEnv",
         "loadProjectConfig"
       ],
       "imports": [
@@ -464,19 +705,22 @@
         "@codecontext/core"
       ],
       "functions": [
+        "defaultConfigForEnv",
+        "hasGeminiKey",
         "loadProjectConfig",
         "deepMerge"
       ],
       "dependencies": [
+        "@codecontext/core",
         "fs",
-        "path",
-        "@codecontext/core"
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 39 lines",
+      "summary": "Provides loadProjectConfig and defaultConfigForEnv to read configuration from disk, apply deep merging, and fallback to Gemini or Ollama depending on environment variables. Reads from the file system using fs.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -495,13 +739,67 @@
           "isDynamic": false
         }
       ],
-      "contentHash": "5826de65134e612e21d1dd67c42d9ee379076c9553dd347263289b08265057d8"
+      "tags": [
+        "role:module",
+        "config",
+        "env",
+        "parser"
+      ],
+      "contentHash": "eb18ab1aab7a45521820f4a1be2b35087e15c39700b89945878de3c012114c17",
+      "risks": [
+        "Catches and suppresses JSON parse errors silently using callbacks"
+      ],
+      "entrypoints": [
+        "defaultConfigForEnv",
+        "loadProjectConfig"
+      ]
+    },
+    {
+      "filePath": "src/graph/graphBuilder.test.ts",
+      "language": "TypeScript",
+      "purpose": "Test dependency graph cycle detection logic.",
+      "exports": [],
+      "imports": [
+        "vitest",
+        "./graphBuilder"
+      ],
+      "functions": [],
+      "dependencies": [
+        "vitest"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Contains unit tests using Vitest for the detectCycles function in graphBuilder, validating cycle detection correctness and handling of deep chains.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "vitest",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "./graphBuilder",
+          "resolvedPath": "src/graph/graphBuilder.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:test",
+        "test",
+        "vitest",
+        "graph"
+      ],
+      "contentHash": "d26a81f1d9451b5074c201013e6f6f9d23b57e2473540cf187fccb9a7c6530a2"
     },
     {
       "filePath": "src/graph/graphBuilder.ts",
       "language": "TypeScript",
-      "purpose": "Build dependency graph from file contexts and resolved import map.",
+      "purpose": "Build dependency graph and detect circular dependencies from file contexts.",
       "exports": [
+        "detectCycles",
         "buildDependencyGraph"
       ],
       "imports": [
@@ -509,6 +807,8 @@
         "../parser/dependencyMapper"
       ],
       "functions": [
+        "stronglyConnected",
+        "cycleThrough",
         "detectCycles",
         "moduleLabelForPath",
         "buildDependencyGraph"
@@ -518,9 +818,10 @@
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 164 lines",
+      "summary": "Implements buildDependencyGraph and detectCycles using iterative Tarjan's algorithm and BFS to construct nodes, edges, and warning lists. Processes data structures entirely in memory.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -530,16 +831,27 @@
         },
         {
           "specifier": "../parser/dependencyMapper",
-          "resolvedPath": null,
-          "isDynamic": false
+          "resolvedPath": "src/parser/dependencyMapper.ts",
+          "isDynamic": false,
+          "isTypeOnly": true
         }
       ],
-      "contentHash": "b44b7de2ea8807dc6a738a0a9d3d96d8d0416131db4874443fbaafbae54445e5"
+      "tags": [
+        "role:module",
+        "graph",
+        "algorithm",
+        "dependencies"
+      ],
+      "contentHash": "9561bfa58cc3ddc84edb17dce577e8316f199030a497740186f513d84af5de57",
+      "entrypoints": [
+        "detectCycles",
+        "buildDependencyGraph"
+      ]
     },
     {
       "filePath": "src/index.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
+      "purpose": "Main CLI entrypoint wiring up all commands for the codecontext package.",
       "exports": [],
       "imports": [
         "commander",
@@ -549,19 +861,20 @@
         "./commands/update",
         "./commands/stats",
         "./commands/dashboard",
-        "./commands/prompt"
+        "./commands/prompt",
+        "./commands/testLlm",
+        "./utils/cliVersion"
       ],
       "functions": [],
       "dependencies": [
         "commander"
       ],
-      "dbAccess": [
-        "raw_sql"
-      ],
+      "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 32 lines",
+      "summary": "Sets up the Commander program instance, registers all subcommands (init, generate, update, query, stats, dashboard, prompt, testLlm), and parses command line arguments. Acts as the main executable script.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -571,77 +884,120 @@
         },
         {
           "specifier": "./commands/init",
-          "resolvedPath": null,
+          "resolvedPath": "src/commands/init.ts",
           "isDynamic": false
         },
         {
           "specifier": "./commands/generate",
-          "resolvedPath": null,
+          "resolvedPath": "src/commands/generate.ts",
           "isDynamic": false
         },
         {
           "specifier": "./commands/query",
-          "resolvedPath": null,
+          "resolvedPath": "src/commands/query.ts",
           "isDynamic": false
         },
         {
           "specifier": "./commands/update",
-          "resolvedPath": null,
+          "resolvedPath": "src/commands/update.ts",
           "isDynamic": false
         },
         {
           "specifier": "./commands/stats",
-          "resolvedPath": null,
+          "resolvedPath": "src/commands/stats.ts",
           "isDynamic": false
         },
         {
           "specifier": "./commands/dashboard",
-          "resolvedPath": null,
+          "resolvedPath": "src/commands/dashboard.ts",
           "isDynamic": false
         },
         {
           "specifier": "./commands/prompt",
-          "resolvedPath": null,
+          "resolvedPath": "src/commands/prompt.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./commands/testLlm",
+          "resolvedPath": "src/commands/testLlm.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./utils/cliVersion",
+          "resolvedPath": "src/utils/cliVersion.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "66f4491e80f622341e2f3f1459d89c0b32375cb527c9c83aabde9a96c74a4c8f"
+      "tags": [
+        "role:cli",
+        "cli",
+        "entrypoint",
+        "commander"
+      ],
+      "contentHash": "799d8e51463bb6c9c765fb0d73346dc14991b8dde8f7b186408f23059a57500d"
     },
     {
       "filePath": "src/parser/astParser.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "Parses project source files into AST contexts, supporting caching and parallel worker threads.",
       "exports": [
+        "PARSER_VERSION",
+        "parseFileContent",
+        "clearParseCache",
+        "ParseResult",
+        "failedContext",
+        "parseProjectFiles",
         "parseFilesAST"
       ],
       "imports": [
         "fs",
+        "os",
         "path",
         "@codecontext/core",
         "../utils/hash",
         "./heuristics",
         "./regexExtract",
-        "./treeSitterOptional"
+        "./treeSitterExtract",
+        "./sourceText",
+        "./fileRole",
+        "./fileScanner",
+        "worker_threads"
       ],
       "functions": [
-        "firstCommentPurpose",
-        "buildImportRecords",
+        "commentStyle",
+        "extract",
+        "parseFileContent",
+        "parseCachePath",
+        "loadParseCache",
+        "clearParseCache",
+        "clone",
+        "failedContext",
+        "parseMany",
+        "parseProjectFiles",
         "parseFilesAST"
       ],
       "dependencies": [
+        "@codecontext/core",
         "fs",
+        "os",
         "path",
-        "@codecontext/core"
+        "worker_threads"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 142 lines",
+      "summary": "Implements functions like parseFileContent, parseProjectFiles, and clearParseCache to extract symbols, language info, and metadata from source files. Performs file I/O, utilizes a local file cache, and coordinates worker threads for parallel parsing.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
           "specifier": "fs",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "os",
           "resolvedPath": null,
           "isDynamic": false
         },
@@ -657,63 +1013,204 @@
         },
         {
           "specifier": "../utils/hash",
-          "resolvedPath": null,
+          "resolvedPath": "src/utils/hash.ts",
           "isDynamic": false
         },
         {
           "specifier": "./heuristics",
-          "resolvedPath": null,
+          "resolvedPath": "src/parser/heuristics.ts",
           "isDynamic": false
         },
         {
           "specifier": "./regexExtract",
+          "resolvedPath": "src/parser/regexExtract.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./treeSitterExtract",
+          "resolvedPath": "src/parser/treeSitterExtract.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./sourceText",
+          "resolvedPath": "src/parser/sourceText.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./fileRole",
+          "resolvedPath": "src/parser/fileRole.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./fileScanner",
+          "resolvedPath": "src/parser/fileScanner.ts",
+          "isDynamic": false,
+          "isTypeOnly": true
+        },
+        {
+          "specifier": "worker_threads",
+          "resolvedPath": null,
+          "isDynamic": true
+        }
+      ],
+      "tags": [
+        "role:module",
+        "parser",
+        "ast",
+        "caching",
+        "workers"
+      ],
+      "contentHash": "2e2a89782f2d94a548b1d17037a853131c14ee9a6501bad9c832730dbdc9232e",
+      "risks": [
+        "Concurrent worker pool termination errors or thread synchronization failures",
+        "File system I/O race conditions during cache read/write"
+      ],
+      "entrypoints": [
+        "PARSER_VERSION",
+        "parseFileContent",
+        "clearParseCache",
+        "parseProjectFiles",
+        "parseFilesAST",
+        "failedContext"
+      ]
+    },
+    {
+      "filePath": "src/parser/dependencyMapper.test.ts",
+      "language": "TypeScript",
+      "purpose": "Tests dependency mapping and resolution across multiple languages and project structures using Vitest.",
+      "exports": [],
+      "imports": [
+        "vitest",
+        "fs",
+        "os",
+        "path",
+        "./fileScanner",
+        "./astParser",
+        "./dependencyMapper"
+      ],
+      "functions": [
+        "write",
+        "resolveAll",
+        "resolvedOf"
+      ],
+      "dependencies": [
+        "fs",
+        "os",
+        "path",
+        "vitest"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Sets up a temporary directory with mock projects for TypeScript, Python, Go, and Dart to test resolution of paths, workspace packages, and extensions via resolveAll and resolvedOf. Performs synchronous and asynchronous file I/O during test setup and teardown.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "vitest",
           "resolvedPath": null,
           "isDynamic": false
         },
         {
-          "specifier": "./treeSitterOptional",
+          "specifier": "fs",
           "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "os",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "./fileScanner",
+          "resolvedPath": "src/parser/fileScanner.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./astParser",
+          "resolvedPath": "src/parser/astParser.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./dependencyMapper",
+          "resolvedPath": "src/parser/dependencyMapper.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "47f1a0470ff23419e0ae77bcc4ce9a149371ce7b845a83198fa84d950fdea2cd"
+      "tags": [
+        "role:test",
+        "test",
+        "dependencies",
+        "resolution",
+        "vitest"
+      ],
+      "contentHash": "34e2c7853324c4c31567960d6e62fc20b989a57647d4ef19cf141c9452a47205"
     },
     {
       "filePath": "src/parser/dependencyMapper.ts",
       "language": "TypeScript",
-      "purpose": "missing",
+      "purpose": "Maps file dependencies across multiple programming languages within a project workspace.",
       "exports": [
+        "ResolvedForFile",
+        "DependencyMap",
+        "ResolveStats",
         "mapDependencies"
       ],
       "imports": [
         "@codecontext/core",
         "fs",
         "path",
-        "tsconfig-paths"
+        "./sourceText",
+        "./regexExtract"
       ],
       "functions": [
-        "probeFile",
-        "resolveRelative",
-        "isBareOrPackage",
+        "parentDir",
+        "readJsonc",
+        "collectStrings",
+        "distToSrc",
+        "ProjectResolver.abs",
+        "ProjectResolver.addWorkspacePackage",
+        "ProjectResolver.addGoModule",
+        "ProjectResolver.addDartPackage",
+        "ProjectResolver.probeJs",
+        "ProjectResolver.loadTsconfig",
+        "ProjectResolver.readTsconfigFile",
+        "ProjectResolver.nearestTsconfig",
+        "ProjectResolver.matchPaths",
+        "ProjectResolver.resolveWorkspace",
+        "ProjectResolver.resolveJs",
+        "ProjectResolver.probePy",
+        "ProjectResolver.isPyPackage",
+        "ProjectResolver.pyRoots",
+        "ProjectResolver.resolvePy",
+        "ProjectResolver.resolveGo",
+        "ProjectResolver.resolveDart",
         "mapDependencies"
       ],
       "dependencies": [
         "@codecontext/core",
         "fs",
-        "path",
-        "tsconfig-paths"
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 164 lines",
+      "summary": "This module uses the ProjectResolver class and the mapDependencies function to resolve local and external imports for TypeScript, JavaScript, Python, Go, and Dart files. It reads configuration files and workspaces from disk to accurately map source files and handle path aliases.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
           "specifier": "@codecontext/core",
           "resolvedPath": null,
-          "isDynamic": false
+          "isDynamic": false,
+          "isTypeOnly": true
         },
         {
           "specifier": "fs",
@@ -726,18 +1223,85 @@
           "isDynamic": false
         },
         {
-          "specifier": "tsconfig-paths",
-          "resolvedPath": null,
+          "specifier": "./sourceText",
+          "resolvedPath": "src/parser/sourceText.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./regexExtract",
+          "resolvedPath": "src/parser/regexExtract.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "1df97852fcf92c3c3796a2839543364725c1e2207f8e52ed1945a5d66c0d12af"
+      "tags": [
+        "role:module",
+        "dependency-injection",
+        "parser",
+        "typescript",
+        "resolution",
+        "static-analysis"
+      ],
+      "contentHash": "8ee0ce13d116f08d40df43381f6e7671e0279627d56c67bce466c31c9f3b2ef3",
+      "risks": [
+        "Synchronous file system operations during resolution may cause performance bottlenecks."
+      ],
+      "entrypoints": [
+        "mapDependencies",
+        "DependencyMap",
+        "ResolvedForFile",
+        "ResolveStats"
+      ]
+    },
+    {
+      "filePath": "src/parser/fileRole.ts",
+      "language": "TypeScript",
+      "purpose": "Classify a file's role and generate its summary purpose using path patterns and metadata.",
+      "exports": [
+        "FileRole",
+        "RoleInput",
+        "detectRole",
+        "describePurpose"
+      ],
+      "imports": [],
+      "functions": [
+        "baseName",
+        "testSubject",
+        "detectRole",
+        "list",
+        "describePurpose"
+      ],
+      "dependencies": [],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "This module provides helper functions like detectRole and describePurpose to classify source files into specific functional roles and derive human-readable purpose strings. It inspects file paths, exports, functions, and framework hints without performing external I/O or network operations.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [],
+      "tags": [
+        "role:module",
+        "parser",
+        "classification",
+        "typescript",
+        "metadata"
+      ],
+      "contentHash": "19f65c5eedb7cc5bb4d1859d42c6b2f0fc3830851a4ed7a5769b1299d6a4d193",
+      "entrypoints": [
+        "detectRole",
+        "describePurpose"
+      ]
     },
     {
       "filePath": "src/parser/fileScanner.ts",
       "language": "TypeScript",
-      "purpose": "Recursively scan directory and return source file paths (absolute).",
+      "purpose": "Recursively scan a project directory to discover valid source files and ignore patterns.",
       "exports": [
+        "ScanOptions",
+        "ScannedFile",
+        "ScanResult",
+        "shouldHardExclude",
+        "scanProject",
         "scanFiles"
       ],
       "imports": [
@@ -746,21 +1310,24 @@
         "ignore"
       ],
       "functions": [
-        "loadGitignoreMatchers",
+        "shouldHardExclude",
+        "readIgnoreFile",
         "isSourceFile",
-        "scanFiles",
-        "walkDir"
+        "ignoredBy",
+        "scanProject",
+        "scanFiles"
       ],
       "dependencies": [
         "fs",
-        "path",
-        "ignore"
+        "ignore",
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 101 lines",
+      "summary": "The module exports scanProject and scanFiles to traverse directory trees while respecting .gitignore, .codecontextignore, and custom inclusion/exclusion rules. It performs synchronous file system I/O using the node:fs and node:path modules and utilizes the ignore library.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -779,65 +1346,174 @@
           "isDynamic": false
         }
       ],
-      "contentHash": "c71ad95dfd8846293dcb4db1477acf5848a62fcb2791b1e576ec2233e2c16165"
+      "tags": [
+        "role:module",
+        "scanner",
+        "filesystem",
+        "ignore",
+        "typescript"
+      ],
+      "contentHash": "2c22e50ff66a4ab4d62ad33ba8b0a2c7f36b99f4b64b8577bf9e9bed09a7ccaf",
+      "risks": [
+        "Synchronous file system operations may block the event loop on very large trees."
+      ],
+      "entrypoints": [
+        "shouldHardExclude",
+        "scanProject",
+        "scanFiles"
+      ]
+    },
+    {
+      "filePath": "src/parser/heuristics.test.ts",
+      "language": "TypeScript",
+      "purpose": "Test suite verifying database access and API usage detection heuristics.",
+      "exports": [],
+      "imports": [
+        "vitest",
+        "./heuristics"
+      ],
+      "functions": [],
+      "dependencies": [
+        "vitest"
+      ],
+      "dbAccess": [
+        "raw_sql"
+      ],
+      "apiUsage": [],
+      "summary": "This test file uses Vitest to validate the behavior of detectDbAccess and detectApiUsage from the heuristics module. It runs assertions against various code snippets and import patterns across multiple languages to ensure robust detection without side effects.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "vitest",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "./heuristics",
+          "resolvedPath": "src/parser/heuristics.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:test",
+        "test",
+        "vitest",
+        "heuristics",
+        "parser"
+      ],
+      "contentHash": "846731dd218aa2df80dcf7dc924bfb0de9936f85d036ddf5a1d9b6444e236ed7"
     },
     {
       "filePath": "src/parser/heuristics.ts",
       "language": "TypeScript",
-      "purpose": "DB / API hints from source text (complements AST where available)",
+      "purpose": "Detects database, API, and framework context from code imports and text patterns.",
       "exports": [
         "detectDbAccess",
-        "detectApiUsage"
+        "detectApiUsage",
+        "detectDartFlutterContext"
       ],
       "imports": [],
       "functions": [
+        "fromImports",
         "detectDbAccess",
-        "detectApiUsage"
+        "detectApiUsage",
+        "detectDartFlutterContext"
       ],
       "dependencies": [],
-      "dbAccess": [
-        "sequelize",
-        "typeorm",
-        "sqlalchemy",
-        "database/sql",
-        "raw_sql"
-      ],
-      "apiUsage": [
-        "express",
-        "fastapi",
-        "flask"
-      ],
-      "summary": "TypeScript file, 42 lines",
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Implements helper mapping functions like fromImports, detectDbAccess, detectApiUsage, and detectDartFlutterContext to analyze code characteristics and framework usage. Performs string matching without making external network or database calls.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [],
-      "contentHash": "642f87922e2391b7cf9a8c6465d14f0bb1344119e0e332c8929608c89b13aa45"
+      "tags": [
+        "role:module",
+        "heuristics",
+        "parser",
+        "detection",
+        "database",
+        "api"
+      ],
+      "contentHash": "6ba99b700a72b2347c98d83a7736376489922df53fae1e79644cadbf63a519b7",
+      "entrypoints": [
+        "detectDbAccess",
+        "detectApiUsage",
+        "detectDartFlutterContext"
+      ]
+    },
+    {
+      "filePath": "src/parser/parseWorker.ts",
+      "language": "TypeScript",
+      "purpose": "Parses project file batches off the main thread using worker threads.",
+      "exports": [
+        "ParseJob"
+      ],
+      "imports": [
+        "worker_threads",
+        "./astParser"
+      ],
+      "functions": [],
+      "dependencies": [
+        "worker_threads"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Listens for incoming ParseJob messages on parentPort, maps over items to parse file content using parseFileContent or catch failures with failedContext, and posts results back. Interacts with worker_threads module for asynchronous multi-threaded processing.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "worker_threads",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "./astParser",
+          "resolvedPath": "src/parser/astParser.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:module",
+        "worker",
+        "threading",
+        "parser",
+        "concurrency"
+      ],
+      "contentHash": "7600f9ede8a96b370938fe377a1530c4054cfa8e0ae48de5498a638648d76fdf",
+      "risks": [
+        "Relies on worker_threads parentPort being defined; improper usage outside worker context causes runtime errors."
+      ],
+      "entrypoints": [
+        "ParseJob"
+      ]
     },
     {
       "filePath": "src/parser/regexExtract.test.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
-      "exports": [
-        "hello"
-      ],
+      "purpose": "Tests regex-based extraction functions for JavaScript, TypeScript, Python, Go, and Dart files.",
+      "exports": [],
       "imports": [
         "vitest",
-        "./regexExtract",
-        "lodash"
+        "./regexExtract"
       ],
-      "functions": [
-        "hello"
-      ],
+      "functions": [],
       "dependencies": [
-        "vitest",
-        "lodash"
+        "vitest"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 15 lines",
+      "summary": "Contains Vitest test suites verifying extractJsTsLike, extractPython, extractGo, and extractDart against various mock source code snippets. Validates accurate collection of imports, exports, functions, and dependencies without side effects.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -847,77 +1523,268 @@
         },
         {
           "specifier": "./regexExtract",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "lodash",
-          "resolvedPath": null,
+          "resolvedPath": "src/parser/regexExtract.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "dc68394e09c322d49a954d3f1856553a79e2f6f432c4ff247daae2f6d05276d6"
+      "tags": [
+        "role:test",
+        "test",
+        "regex",
+        "extraction",
+        "vitest"
+      ],
+      "contentHash": "217b058f885c31af3f99e1a14c5a6716e3df053f28ac970299e98799eb85c06d"
     },
     {
       "filePath": "src/parser/regexExtract.ts",
       "language": "TypeScript",
-      "purpose": "Portable extraction when Tree-sitter is unavailable or as supplement.",
+      "purpose": "Extracts imports, exports, functions, and metadata from source code using regular expressions.",
       "exports": [
-        "extractJsTsLike",
-        "extractPython",
-        "extractGo"
-      ],
-      "imports": [],
-      "functions": [
+        "ImportDetail",
+        "Extracted",
         "npmPackageName",
+        "pythonTopModule",
+        "goModuleKey",
+        "dartDependencyKey",
+        "finalizeExtracted",
         "extractJsTsLike",
         "extractPython",
         "extractGo",
-        "pushImp"
+        "extractDart"
+      ],
+      "imports": [
+        "./sourceText"
+      ],
+      "functions": [
+        "npmPackageName",
+        "pythonTopModule",
+        "goModuleKey",
+        "dartDependencyKey",
+        "dependencyOf",
+        "finalizeExtracted",
+        "views",
+        "allMatches",
+        "extractJsTsLike",
+        "clauseNames",
+        "extractPython",
+        "extractGo",
+        "extractDart"
       ],
       "dependencies": [],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 176 lines",
+      "summary": "This module provides regex-based lexing and extraction utilities for JavaScript, TypeScript, Python, Go, and Dart files. It uses helper functions like npmPackageName, pythonTopModule, goModuleKey, and dartDependencyKey to normalize dependencies, and extractJsTsLike, extractPython, extractGo, and extractDart to perform language-specific parsing on comment-stripped text.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
-      "importRecords": [],
-      "contentHash": "9a5fda9d24153fa84174b9c83642e2b896293ce3b63149dd3520ce544c0541ff"
+      "importRecords": [
+        {
+          "specifier": "./sourceText",
+          "resolvedPath": "src/parser/sourceText.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:module",
+        "parser",
+        "regex",
+        "ast",
+        "extraction",
+        "dependencies"
+      ],
+      "contentHash": "787992e0d22766da057be073bc1681c1697ca752c42c5e9182c573124338dc46",
+      "entrypoints": [
+        "npmPackageName",
+        "pythonTopModule",
+        "goModuleKey",
+        "dartDependencyKey",
+        "finalizeExtracted",
+        "extractJsTsLike",
+        "extractPython",
+        "extractGo"
+      ]
     },
     {
-      "filePath": "src/parser/treeSitterOptional.ts",
+      "filePath": "src/parser/sourceText.test.ts",
       "language": "TypeScript",
-      "purpose": "Optional Tree-sitter parse (native bindings). Validates grammars load; extraction uses regex.",
-      "exports": [
-        "tryParseWithTreeSitter",
-        "tryParsePythonTreeSitter",
-        "tryParseGoTreeSitter"
-      ],
+      "purpose": "Tests source text manipulation utilities including comment stripping and doc comment extraction.",
+      "exports": [],
       "imports": [
-        "tree-sitter",
-        "tree-sitter-typescript",
-        "tree-sitter-python",
-        "tree-sitter-go"
+        "vitest",
+        "./sourceText"
       ],
-      "functions": [
-        "tryParseWithTreeSitter",
-        "tryParsePythonTreeSitter",
-        "tryParseGoTreeSitter"
-      ],
+      "functions": [],
       "dependencies": [
-        "tree-sitter",
-        "tree-sitter-typescript",
-        "tree-sitter-python",
-        "tree-sitter-go"
+        "vitest"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 58 lines",
+      "summary": "Executes Vitest assertions on stripComments and leadingDocComment functions to ensure proper handling of language-specific comments, strings, and module docstrings. Performs pure string transformations with no external I/O or state mutations.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
+        {
+          "specifier": "vitest",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "./sourceText",
+          "resolvedPath": "src/parser/sourceText.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:test",
+        "test",
+        "comments",
+        "parsing",
+        "vitest"
+      ],
+      "contentHash": "57000d61557a93a79eb24a07bbe1afd5c8b6dd826e5ed5c260c30e33f5f6a15e"
+    },
+    {
+      "filePath": "src/parser/sourceText.ts",
+      "language": "TypeScript",
+      "purpose": "Provides lexer-lite helper functions to strip comments and handle brackets in source code text.",
+      "exports": [
+        "CommentStyle",
+        "StripOptions",
+        "stripComments",
+        "braceDepths",
+        "matchBracket",
+        "leadingDocComment"
+      ],
+      "imports": [],
+      "functions": [
+        "isIdentStart",
+        "isIdentPart",
+        "blankRun",
+        "regexAllowedAt",
+        "stripComments",
+        "braceDepths",
+        "matchBracket",
+        "cleanDoc",
+        "leadingDocComment",
+        "truncateSentence"
+      ],
+      "dependencies": [],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Implements functions such as stripComments, braceDepths, matchBracket, and leadingDocComment to analyze and clean various programming language source texts without external I/O.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [],
+      "tags": [
+        "role:module",
+        "parser",
+        "lexer",
+        "comments",
+        "ast"
+      ],
+      "contentHash": "64ae6919e618b99300fd380c65029c2969a39c7f1f1e428807806ccee9a6a4bf",
+      "entrypoints": [
+        "CommentStyle",
+        "StripOptions",
+        "stripComments",
+        "braceDepths",
+        "matchBracket",
+        "leadingDocComment"
+      ]
+    },
+    {
+      "filePath": "src/parser/treeSitterExtract.test.ts",
+      "language": "TypeScript",
+      "purpose": "Contains unit tests verifying tree-sitter extraction logic for TypeScript and JavaScript files.",
+      "exports": [],
+      "imports": [
+        "vitest",
+        "./treeSitterExtract"
+      ],
+      "functions": [],
+      "dependencies": [
+        "vitest"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Uses Vitest to test extractTsJsTree with ES modules, CommonJS constructs, dynamic imports, and JSX components. It conditionally runs tests depending on treeSitterAvailable status.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "vitest",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "./treeSitterExtract",
+          "resolvedPath": "src/parser/treeSitterExtract.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:test",
+        "test",
+        "treesitter",
+        "parser"
+      ],
+      "contentHash": "fe0d5e8e726f2ee2561f92f4e8d05051fcf19587640368e711db80bcd84316d7"
+    },
+    {
+      "filePath": "src/parser/treeSitterExtract.ts",
+      "language": "TypeScript",
+      "purpose": "Extracts TS/JS AST using tree-sitter bindings for optional structural analysis.",
+      "exports": [
+        "treeSitterAvailable",
+        "extractTsJsTree"
+      ],
+      "imports": [
+        "./regexExtract",
+        "tree-sitter",
+        "tree-sitter-typescript"
+      ],
+      "functions": [
+        "load",
+        "parserFor",
+        "queryFor",
+        "parse",
+        "blankComments",
+        "treeSitterAvailable",
+        "unquote",
+        "stripQuotes",
+        "hasError",
+        "field",
+        "isFunctionValue",
+        "classMembers",
+        "visitDeclaration",
+        "exportClauseNames",
+        "extractTsJsTree"
+      ],
+      "dependencies": [
+        "tree-sitter",
+        "tree-sitter-typescript"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "This module provides tree-sitter parsing capabilities for TypeScript and JavaScript files, including comment stripping, query matching, and AST-based extraction. It safely falls back to null if native bindings or grammars are missing, avoiding fatal runtime errors. Global state is used to cache loaded parsers and queries.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "./regexExtract",
+          "resolvedPath": "src/parser/regexExtract.ts",
+          "isDynamic": false
+        },
         {
           "specifier": "tree-sitter",
           "resolvedPath": null,
@@ -927,51 +1794,66 @@
           "specifier": "tree-sitter-typescript",
           "resolvedPath": null,
           "isDynamic": false
-        },
-        {
-          "specifier": "tree-sitter-python",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "tree-sitter-go",
-          "resolvedPath": null,
-          "isDynamic": false
         }
       ],
-      "contentHash": "b5383c25d9fe083ec9ab8fb53ea64e1c3b17ebcf6332c934f83056fa50b33070"
+      "tags": [
+        "role:module",
+        "typescript",
+        "parser",
+        "tree-sitter",
+        "ast",
+        "extraction"
+      ],
+      "contentHash": "7ad7ebffe69a118c066ad3cb4d26f681f66e0bd1df28351651d9434314484d47",
+      "risks": [
+        "Uses dynamic require statements for native modules which can fail depending on the environment.",
+        "Maintains mutable global parser and query caches."
+      ],
+      "entrypoints": [
+        "treeSitterAvailable",
+        "extractTsJsTree"
+      ]
     },
     {
       "filePath": "src/pipeline/runGenerate.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "Orchestrates the end-to-end pipeline for scanning, parsing, analyzing, and summarizing a codebase.",
       "exports": [
+        "Phase",
+        "ProgressDetail",
+        "CostEstimate",
+        "RunGenerateOptions",
+        "GenerateResult",
         "runGenerate"
       ],
       "imports": [
         "fs",
         "path",
+        "@codecontext/core",
         "../parser/fileScanner",
         "../parser/astParser",
         "../parser/dependencyMapper",
         "../graph/graphBuilder",
         "../writer/contextWriter",
+        "../writer/contextMarkdown",
         "../config/loadConfig",
         "../summarizer/llmSummarizer"
       ],
       "functions": [
-        "runGenerate",
-        "readContent"
+        "countBy",
+        "runGenerate"
       ],
       "dependencies": [
+        "@codecontext/core",
         "fs",
         "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 86 lines",
+      "summary": "The runGenerate function coordinates project scanning, AST parsing, dependency mapping, graph construction, and LLM-based summarization. It manages state across phases, handles configuration loading, and writes the final context output to the filesystem. It interacts with the filesystem, network (for LLM APIs), and global cache state.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -981,136 +1863,463 @@
         },
         {
           "specifier": "path",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../parser/fileScanner",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../parser/astParser",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../parser/dependencyMapper",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../graph/graphBuilder",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../writer/contextWriter",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../config/loadConfig",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "../summarizer/llmSummarizer",
-          "resolvedPath": null,
-          "isDynamic": false
-        }
-      ],
-      "contentHash": "b4626245ee93ff839be201d6a75a3edb39365b9c9cc79963fcfe5a5227e37155"
-    },
-    {
-      "filePath": "src/summarizer/llmSummarizer.ts",
-      "language": "TypeScript",
-      "purpose": "Rough USD estimate (order-of-magnitude; update with current pricing).",
-      "exports": [
-        "estimateCostUsd",
-        "summarizeFileContext",
-        "summarizeFiles"
-      ],
-      "imports": [
-        "@anthropic-ai/sdk",
-        "openai",
-        "fs",
-        "path",
-        "zod",
-        "@codecontext/core",
-        "../utils/hash"
-      ],
-      "functions": [
-        "loadCache",
-        "saveCache",
-        "cacheKey",
-        "estimateCostUsd",
-        "callAnthropic",
-        "callOpenAI",
-        "buildUserPayload",
-        "parseJsonLoose",
-        "summarizeFileContext",
-        "summarizeFiles"
-      ],
-      "dependencies": [
-        "@anthropic-ai/sdk",
-        "openai",
-        "fs",
-        "path",
-        "zod",
-        "@codecontext/core"
-      ],
-      "dbAccess": [
-        "raw_sql"
-      ],
-      "apiUsage": [],
-      "summary": "TypeScript file, 281 lines",
-      "diagnostics": [
-        "tree-sitter:typescript:ok"
-      ],
-      "importRecords": [
-        {
-          "specifier": "@anthropic-ai/sdk",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "openai",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "fs",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "path",
-          "resolvedPath": null,
-          "isDynamic": false
-        },
-        {
-          "specifier": "zod",
           "resolvedPath": null,
           "isDynamic": false
         },
         {
           "specifier": "@codecontext/core",
           "resolvedPath": null,
+          "isDynamic": false,
+          "isTypeOnly": true
+        },
+        {
+          "specifier": "../parser/fileScanner",
+          "resolvedPath": "src/parser/fileScanner.ts",
           "isDynamic": false
         },
         {
-          "specifier": "../utils/hash",
-          "resolvedPath": null,
+          "specifier": "../parser/astParser",
+          "resolvedPath": "src/parser/astParser.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../parser/dependencyMapper",
+          "resolvedPath": "src/parser/dependencyMapper.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../graph/graphBuilder",
+          "resolvedPath": "src/graph/graphBuilder.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../writer/contextWriter",
+          "resolvedPath": "src/writer/contextWriter.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../writer/contextMarkdown",
+          "resolvedPath": "src/writer/contextMarkdown.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../config/loadConfig",
+          "resolvedPath": "src/config/loadConfig.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../summarizer/llmSummarizer",
+          "resolvedPath": "src/summarizer/llmSummarizer.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "da2cdfec406ea0feebae1c979f2b3e475070ff994345d309a0476dfca147ac34"
+      "tags": [
+        "role:module",
+        "pipeline",
+        "orchestration",
+        "llm",
+        "analysis"
+      ],
+      "contentHash": "e4cc4ac1842b61b02577ec4a0b95c30835e572dddc4008b50783b74b2a242a00",
+      "risks": [
+        "High risk of side effects due to filesystem writes and network API calls.",
+        "Concurrency management during LLM processing requires careful handling of rate limits and costs."
+      ],
+      "entrypoints": [
+        "runGenerate"
+      ]
+    },
+    {
+      "filePath": "src/regressions.test.ts",
+      "language": "TypeScript",
+      "purpose": "Contains regression tests for parser robustness, import resolution, and LLM summarization logic.",
+      "exports": [],
+      "imports": [
+        "vitest",
+        "fs",
+        "os",
+        "path",
+        "./parser/astParser",
+        "./parser/treeSitterExtract",
+        "./parser/regexExtract",
+        "./parser/sourceText",
+        "./parser/fileScanner",
+        "./parser/dependencyMapper",
+        "./summarizer/llmSummarizer",
+        "./utils/ui",
+        "@codecontext/core"
+      ],
+      "functions": [
+        "tmpProject",
+        "resolveIn"
+      ],
+      "dependencies": [
+        "@codecontext/core",
+        "fs",
+        "os",
+        "path",
+        "vitest"
+      ],
+      "dbAccess": [
+        "prisma"
+      ],
+      "apiUsage": [],
+      "summary": "This test suite validates edge cases in AST parsing, dependency resolution, and LLM interaction, including handling of malformed code and complex gitignore scenarios. It uses temporary directories for filesystem-based integration tests and mocks global fetch to simulate LLM API behavior. It relies on vitest for test execution and cleanup.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "vitest",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "fs",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "os",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "./parser/astParser",
+          "resolvedPath": "src/parser/astParser.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./parser/treeSitterExtract",
+          "resolvedPath": "src/parser/treeSitterExtract.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./parser/regexExtract",
+          "resolvedPath": "src/parser/regexExtract.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./parser/sourceText",
+          "resolvedPath": "src/parser/sourceText.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./parser/fileScanner",
+          "resolvedPath": "src/parser/fileScanner.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./parser/dependencyMapper",
+          "resolvedPath": "src/parser/dependencyMapper.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./summarizer/llmSummarizer",
+          "resolvedPath": "src/summarizer/llmSummarizer.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./utils/ui",
+          "resolvedPath": "src/utils/ui.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "@codecontext/core",
+          "resolvedPath": null,
+          "isDynamic": false,
+          "isTypeOnly": true
+        }
+      ],
+      "tags": [
+        "role:test",
+        "testing",
+        "regression",
+        "parser",
+        "mocking"
+      ],
+      "contentHash": "3df54e2af86a97baa90be70c8e267e6e82d8491dfd9c76ba058d7256afca457c",
+      "risks": [
+        "Tests perform filesystem operations in temporary directories which must be cleaned up properly.",
+        "Global state (process.env, fetch) is mutated and requires careful resetting."
+      ]
+    },
+    {
+      "filePath": "src/summarizer/llmSummarizer.test.ts",
+      "language": "TypeScript",
+      "purpose": "Tests the LLM-based file summarization logic, including batching, prompt construction, and error handling.",
+      "exports": [],
+      "imports": [
+        "vitest",
+        "fs",
+        "os",
+        "path",
+        "@codecontext/core",
+        "./llmSummarizer"
+      ],
+      "functions": [
+        "fc"
+      ],
+      "dependencies": [
+        "@codecontext/core",
+        "fs",
+        "os",
+        "path",
+        "vitest"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "This test suite validates the summarization pipeline using vitest, mocking network requests to Gemini. It covers batching strategies, model fallback logic, and JSON parsing of LLM responses.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "vitest",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "fs",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "os",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "@codecontext/core",
+          "resolvedPath": null,
+          "isDynamic": false,
+          "isTypeOnly": true
+        },
+        {
+          "specifier": "./llmSummarizer",
+          "resolvedPath": "src/summarizer/llmSummarizer.ts",
+          "isDynamic": false
+        }
+      ],
+      "tags": [
+        "role:test",
+        "test",
+        "llm",
+        "summarization",
+        "vitest"
+      ],
+      "contentHash": "3f8b36247b46fc3c913c2ca48fef70162c6de041627c2bcb0d22fafd30e6311d",
+      "risks": [
+        "Relies on mocked network responses which may drift from real API behavior.",
+        "Tests involve complex state management for API keys and temporary file systems."
+      ]
+    },
+    {
+      "filePath": "src/summarizer/llmSummarizer.ts",
+      "language": "TypeScript",
+      "purpose": "Implements LLM-based file summarization using multiple providers and caching.",
+      "exports": [
+        "Provider",
+        "priceFor",
+        "SummarizeOptions",
+        "TokenUsage",
+        "SummarizeStats",
+        "mergeDiagnostics",
+        "clearSummaryCache",
+        "resolveProvider",
+        "resolveModel",
+        "apiKeyEnvVar",
+        "resolveApiKey",
+        "OllamaProbe",
+        "modelInstalled",
+        "probeOllama",
+        "checkOllamaReachable",
+        "buildExcerpt",
+        "buildPrompt",
+        "buildBatchPrompt",
+        "extractOllamaResponseText",
+        "stripJsonFences",
+        "ParsedSummary",
+        "parseSummaryJson",
+        "parseBatchJson",
+        "geminiThinkingConfig",
+        "summarizeFileContext",
+        "isTrivialForLlm",
+        "planBatches",
+        "SummaryPlan",
+        "planSummaries",
+        "costOf",
+        "summarizeFiles",
+        "estimateCostUsd",
+        "estimateCostFromChars",
+        "testOllamaOnFirstFile"
+      ],
+      "imports": [
+        "fs",
+        "path",
+        "@codecontext/core",
+        "../utils/hash",
+        "@anthropic-ai/sdk",
+        "openai",
+        "../parser/fileScanner",
+        "../parser/astParser"
+      ],
+      "functions": [
+        "priceFor",
+        "mergeDiagnostics",
+        "cachePath",
+        "loadCache",
+        "saveCache",
+        "clearSummaryCache",
+        "resolveProvider",
+        "resolveModel",
+        "apiKeyEnvVar",
+        "resolveApiKey",
+        "cacheKey",
+        "getJson",
+        "versionAtLeast",
+        "modelInstalled",
+        "probeOllama",
+        "checkOllamaReachable",
+        "buildExcerpt",
+        "listForPrompt",
+        "fileBlock",
+        "buildPrompt",
+        "buildBatchPrompt",
+        "extractOllamaResponseText",
+        "stripJsonFences",
+        "asStringArray",
+        "clean",
+        "looseJson",
+        "toSummary",
+        "parseSummaryJson",
+        "parseBatchJson",
+        "sleep",
+        "callOllama",
+        "sdkError",
+        "callAnthropic",
+        "callOpenAI",
+        "geminiThinkingConfig",
+        "currentThinkingStep",
+        "stepDownThinking",
+        "retryDelayMs",
+        "callGemini",
+        "applySummary",
+        "track",
+        "callCloud",
+        "newUsage",
+        "contextFor",
+        "inputBudget",
+        "summarizeOne",
+        "summarizeFileContext",
+        "mapWithConcurrency",
+        "isTrivialForLlm",
+        "planBatches",
+        "batchSettings",
+        "planSummaries",
+        "costOf",
+        "summarizeFiles",
+        "estimateCostUsd",
+        "estimateCostFromChars",
+        "testOllamaOnFirstFile"
+      ],
+      "dependencies": [
+        "@anthropic-ai/sdk",
+        "@codecontext/core",
+        "fs",
+        "openai",
+        "path"
+      ],
+      "dbAccess": [],
+      "apiUsage": [
+        "llm:anthropic",
+        "llm:openai"
+      ],
+      "summary": "This module provides configuration, caching, prompting, and invocation logic for summarizing codebases using Ollama, Anthropic, OpenAI, or Gemini. It handles token usage tracking, batch planning, failover mechanisms, and network calls to LLM APIs with local disk caching.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "fs",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "path",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
+          "specifier": "@codecontext/core",
+          "resolvedPath": null,
+          "isDynamic": false,
+          "isTypeOnly": true
+        },
+        {
+          "specifier": "../utils/hash",
+          "resolvedPath": "src/utils/hash.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "@anthropic-ai/sdk",
+          "resolvedPath": null,
+          "isDynamic": true
+        },
+        {
+          "specifier": "openai",
+          "resolvedPath": null,
+          "isDynamic": true
+        },
+        {
+          "specifier": "../parser/fileScanner",
+          "resolvedPath": "src/parser/fileScanner.ts",
+          "isDynamic": true
+        },
+        {
+          "specifier": "../parser/astParser",
+          "resolvedPath": "src/parser/astParser.ts",
+          "isDynamic": true
+        }
+      ],
+      "tags": [
+        "role:module",
+        "llm",
+        "summarizer",
+        "cache",
+        "ai",
+        "provider"
+      ],
+      "contentHash": "485f84c2d622ba3ae5793589c6c91d2a39cd4fa05d5d962ec3d16ec14bcf17ea",
+      "risks": [
+        "Relies on external network APIs and local file system operations.",
+        "API keys may be exposed if improperly passed or environment variables are mishandled."
+      ],
+      "entrypoints": [
+        "summarizeFileContext",
+        "summarizeFiles",
+        "clearSummaryCache",
+        "resolveProvider",
+        "resolveModel"
+      ]
     },
     {
       "filePath": "src/utils/cliVersion.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "Retrieves the current version of the CLI from the package.json file.",
       "exports": [
         "getCliVersion"
       ],
@@ -1126,12 +2335,11 @@
         "path"
       ],
       "dbAccess": [],
-      "apiUsage": [
-        "next_route"
-      ],
-      "summary": "TypeScript file, 13 lines",
+      "apiUsage": [],
+      "summary": "The getCliVersion function reads and parses the project's package.json to extract the version string. It caches the result after the first successful read to avoid redundant I/O.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -1145,12 +2353,23 @@
           "isDynamic": false
         }
       ],
-      "contentHash": "515eca47f4fe21a10185b6b1b4900ab3accd4b3de63e894daa1fd49a443813a3"
+      "tags": [
+        "role:util",
+        "util",
+        "versioning"
+      ],
+      "contentHash": "510cf6ae23722f4ad7a819659e9399c33300425cf159d4ec7bb17a2f9c074ec4",
+      "risks": [
+        "Assumes a specific directory structure relative to the source files."
+      ],
+      "entrypoints": [
+        "getCliVersion"
+      ]
     },
     {
       "filePath": "src/utils/hash.ts",
       "language": "TypeScript",
-      "purpose": "Source file (2 exports)",
+      "purpose": "Provides utility functions for generating consistent file hashes and slugs.",
       "exports": [
         "sha256Hex",
         "fileJsonSlug"
@@ -1165,13 +2384,12 @@
       "dependencies": [
         "crypto"
       ],
-      "dbAccess": [
-        "raw_sql"
-      ],
+      "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 12 lines",
+      "summary": "Exports sha256Hex for cryptographic hashing and fileJsonSlug for creating filesystem-safe identifiers based on file paths. These are used to uniquely identify files in the context cache.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -1180,44 +2398,190 @@
           "isDynamic": false
         }
       ],
-      "contentHash": "1790073075bc3713fe4972602db8b8a4221168e9d49d8f1c0868f5eb5c4e14a4"
+      "tags": [
+        "role:util",
+        "util",
+        "crypto",
+        "hashing"
+      ],
+      "contentHash": "1790073075bc3713fe4972602db8b8a4221168e9d49d8f1c0868f5eb5c4e14a4",
+      "entrypoints": [
+        "sha256Hex",
+        "fileJsonSlug"
+      ]
     },
     {
-      "filePath": "src/utils/spinner.ts",
+      "filePath": "src/utils/projectRoot.ts",
       "language": "TypeScript",
-      "purpose": "Source file (1 exports)",
+      "purpose": "Resolves the project root directory from CLI arguments or the current working directory.",
       "exports": [
-        "createSpinner"
+        "projectDirOption",
+        "resolveProjectRoot"
       ],
       "imports": [
-        "ora"
+        "path"
       ],
       "functions": [
-        "createSpinner"
+        "projectDirOption",
+        "resolveProjectRoot"
       ],
       "dependencies": [
-        "ora"
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 10 lines",
+      "summary": "Provides projectDirOption to extract path arguments and resolveProjectRoot to determine the absolute path of the project. It prioritizes explicit flags over the current working directory.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
-          "specifier": "ora",
+          "specifier": "path",
           "resolvedPath": null,
           "isDynamic": false
         }
       ],
-      "contentHash": "f973073e6e67e21971e8ced392d16effcb6b7bbe8731355e0f4d524b40fc4d54"
+      "tags": [
+        "role:util",
+        "util",
+        "path"
+      ],
+      "contentHash": "924ee518e938e3501d3bd70921a477fb6ad27f50c392b9c2d87e1a767807d382",
+      "entrypoints": [
+        "projectDirOption",
+        "resolveProjectRoot"
+      ]
+    },
+    {
+      "filePath": "src/utils/ui.ts",
+      "language": "TypeScript",
+      "purpose": "Provides a lightweight terminal UI for progress tracking and formatted console output.",
+      "exports": [
+        "c",
+        "sym",
+        "formatMs",
+        "formatCount",
+        "formatBytes",
+        "formatTokens",
+        "bar",
+        "Progress",
+        "createProgress"
+      ],
+      "imports": [],
+      "functions": [
+        "colorEnabled",
+        "wrap",
+        "formatMs",
+        "formatCount",
+        "formatBytes",
+        "formatTokens",
+        "bar",
+        "createProgress"
+      ],
+      "dependencies": [],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "Contains color-coded logging helpers, progress bar rendering, and a spinner-based progress indicator. It handles TTY detection to toggle between animated and plain text output.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [],
+      "tags": [
+        "role:util",
+        "util",
+        "ui",
+        "terminal"
+      ],
+      "contentHash": "f477adcb3f7e43066b1f26322d4183dde2cae2f6bcdfa4eed8bda320719b6d91",
+      "risks": [
+        "Directly interacts with process.stderr and process.exit, which may interfere with other CLI logic."
+      ],
+      "entrypoints": [
+        "c",
+        "sym",
+        "formatMs",
+        "formatCount",
+        "formatBytes",
+        "formatTokens",
+        "bar",
+        "createProgress"
+      ]
+    },
+    {
+      "filePath": "src/writer/contextMarkdown.ts",
+      "language": "TypeScript",
+      "purpose": "Generates structured Markdown documentation and summaries for project codebases based on parsed file context.",
+      "exports": [
+        "buildFileSummaryFromContext",
+        "fileImportFanIn",
+        "buildContextMd",
+        "buildClaudeMemoryMd"
+      ],
+      "imports": [
+        "@codecontext/core"
+      ],
+      "functions": [
+        "code",
+        "roleOf",
+        "buildFileSummaryFromContext",
+        "plural",
+        "looksLikeFileSegment",
+        "moduleKeyForPath",
+        "moduleDescription",
+        "buildTwoLevelTree",
+        "fileImportFanIn",
+        "scoreKeyFile",
+        "rankKeyFiles",
+        "countLabels",
+        "findEntrypoints",
+        "buildContextMd",
+        "inferProjectPurpose",
+        "buildClaudeMemoryMd"
+      ],
+      "dependencies": [
+        "@codecontext/core"
+      ],
+      "dbAccess": [],
+      "apiUsage": [],
+      "summary": "This module provides utilities to generate project summaries, file-level descriptions, and dependency analysis in Markdown format. It includes functions like buildContextMd and buildClaudeMemoryMd to aggregate project metadata, and fileImportFanIn to calculate import frequency for ranking key files.",
+      "diagnostics": [
+        "parser:tree-sitter",
+        "llm:gemini"
+      ],
+      "importRecords": [
+        {
+          "specifier": "@codecontext/core",
+          "resolvedPath": null,
+          "isDynamic": false,
+          "isTypeOnly": true
+        }
+      ],
+      "tags": [
+        "role:module",
+        "documentation",
+        "analysis",
+        "markdown",
+        "codebase-indexing"
+      ],
+      "contentHash": "e68b79c3b15601ce47cd680222d04ee312714e8ab06501309b99f5742c84a9eb",
+      "risks": [
+        "Relies on heuristic-based parsing which may produce inaccurate summaries for complex or non-standard code structures."
+      ],
+      "entrypoints": [
+        "buildFileSummaryFromContext",
+        "fileImportFanIn",
+        "buildContextMd",
+        "buildClaudeMemoryMd"
+      ]
     },
     {
       "filePath": "src/writer/contextWriter.ts",
       "language": "TypeScript",
-      "purpose": "Write generated context to .ai-context/ folder",
+      "purpose": "Writes the generated project context and metadata files to the .ai-context directory.",
       "exports": [
+        "WriteResult",
         "writeContext"
       ],
       "imports": [
@@ -1225,24 +2589,26 @@
         "path",
         "@codecontext/core",
         "../utils/hash",
-        "../utils/cliVersion"
+        "../utils/cliVersion",
+        "./contextMarkdown",
+        "../parser/astParser"
       ],
       "functions": [
-        "buildContextMd",
         "buildCursorRulesFragment",
-        "buildClaudeMemoryMd",
+        "writeIfChanged",
         "writeContext"
       ],
       "dependencies": [
+        "@codecontext/core",
         "fs",
-        "path",
-        "@codecontext/core"
+        "path"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 143 lines",
+      "summary": "The writeContext function orchestrates the creation of JSON manifests, markdown documentation, and cursor rules. It uses atomic-like writes to update only changed files and cleans up stale entries.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -1262,40 +2628,71 @@
         },
         {
           "specifier": "../utils/hash",
-          "resolvedPath": null,
+          "resolvedPath": "src/utils/hash.ts",
           "isDynamic": false
         },
         {
           "specifier": "../utils/cliVersion",
-          "resolvedPath": null,
+          "resolvedPath": "src/utils/cliVersion.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "./contextMarkdown",
+          "resolvedPath": "src/writer/contextMarkdown.ts",
+          "isDynamic": false
+        },
+        {
+          "specifier": "../parser/astParser",
+          "resolvedPath": "src/parser/astParser.ts",
           "isDynamic": false
         }
       ],
-      "contentHash": "e376c20c7c3d4768d50c64f70a50516eb0d7978a3330f822fed54a17c00a3064"
+      "tags": [
+        "role:module",
+        "writer",
+        "io",
+        "context"
+      ],
+      "contentHash": "6a3de98c7e51e34470a7efe7fd5bff59d98dbdef018d619d3a4ae726b2d61e25",
+      "risks": [
+        "Performs filesystem operations that could fail if permissions are restricted.",
+        "Depends on external modules for markdown generation and schema definitions."
+      ],
+      "entrypoints": [
+        "writeContext"
+      ]
     },
     {
       "filePath": "test/integration/generate.test.ts",
       "language": "TypeScript",
-      "purpose": "Source file (0 exports)",
+      "purpose": "Integration tests for the codecontext CLI generate, update, and query commands.",
       "exports": [],
       "imports": [
         "vitest",
         "child_process",
         "fs",
-        "path"
+        "os",
+        "path",
+        "@codecontext/core"
       ],
-      "functions": [],
+      "functions": [
+        "cli",
+        "readIndex"
+      ],
       "dependencies": [
-        "vitest",
+        "@codecontext/core",
         "child_process",
         "fs",
-        "path"
+        "os",
+        "path",
+        "vitest"
       ],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "TypeScript file, 42 lines",
+      "summary": "Implements Vitest integration tests using helper functions cli and readIndex to execute CLI processes and read project index state. Performs extensive file system I/O including temporary directory creation, process execution via child_process, and JSON parsing of context files.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
       "importRecords": [
         {
@@ -1314,44 +2711,66 @@
           "isDynamic": false
         },
         {
+          "specifier": "os",
+          "resolvedPath": null,
+          "isDynamic": false
+        },
+        {
           "specifier": "path",
           "resolvedPath": null,
           "isDynamic": false
+        },
+        {
+          "specifier": "@codecontext/core",
+          "resolvedPath": null,
+          "isDynamic": false,
+          "isTypeOnly": true
         }
       ],
-      "contentHash": "21a9f1463bea74c870bff217c1e17653bddda04cd773ac2c678180dc58a32dfb"
+      "tags": [
+        "role:test",
+        "testing",
+        "cli",
+        "integration",
+        "vitest"
+      ],
+      "contentHash": "f686673faf3434b311f793cfc60ccda78d032070ebcbdc5937c1d88232f92f3f",
+      "risks": [
+        "Executes synchronous child processes which can be slow and block the event loop.",
+        "Performs heavy filesystem I/O in temporary directories."
+      ]
     },
     {
       "filePath": "vitest.config.cjs",
       "language": "JavaScript",
-      "purpose": "@type {import('vitest/config').UserConfig}",
-      "exports": [],
-      "imports": [
-        "vitest/config"
+      "purpose": "Configures Vitest test runner settings for the project.",
+      "exports": [
+        "root",
+        "test"
       ],
+      "imports": [],
       "functions": [],
-      "dependencies": [
-        "vitest"
-      ],
+      "dependencies": [],
       "dbAccess": [],
       "apiUsage": [],
-      "summary": "JavaScript file, 9 lines",
+      "summary": "Exports a CommonJS configuration object specifying the test root directory and defining the test environment as Node with inclusion patterns for test files. Performs no I/O or side effects.",
       "diagnostics": [
-        "tree-sitter:typescript:ok"
+        "parser:tree-sitter",
+        "llm:gemini"
       ],
-      "importRecords": [
-        {
-          "specifier": "vitest/config",
-          "resolvedPath": null,
-          "isDynamic": true
-        }
+      "importRecords": [],
+      "tags": [
+        "role:config",
+        "config",
+        "vitest",
+        "testing"
       ],
       "contentHash": "73e9e2effde0f0ebe8704fcdc610e6cc8d0e2737271581008da70a832900aeb0"
     }
   ],
   "graph": {
     "version": "1",
-    "generatedAt": "2026-04-18T19:23:01.288Z",
+    "generatedAt": "2026-11-26T03:59:37.610Z",
     "nodes": [
       {
         "id": "fixtures_minimal_src_bar_ts",
@@ -1359,27 +2778,7 @@
         "label": "fixtures/minimal/src/bar.ts",
         "filePath": "fixtures/minimal/src/bar.ts",
         "metadata": {
-          "file": {
-            "filePath": "fixtures/minimal/src/bar.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "bar"
-            ],
-            "imports": [],
-            "functions": [
-              "bar"
-            ],
-            "dependencies": [],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 4 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [],
-            "contentHash": "8a58a602dbe9b39f0e72f0c5b942ff9feacbc3718bd5e8b189c712a7e6f8c061"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1388,35 +2787,7 @@
         "label": "fixtures/minimal/src/foo.ts",
         "filePath": "fixtures/minimal/src/foo.ts",
         "metadata": {
-          "file": {
-            "filePath": "fixtures/minimal/src/foo.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "foo"
-            ],
-            "imports": [
-              "./bar"
-            ],
-            "functions": [
-              "foo"
-            ],
-            "dependencies": [],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 6 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "./bar",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "e3e676c9a1e3852a8228d7a111b21ed58269538b915a3995d7ba9aa02cbed6fd"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1425,65 +2796,7 @@
         "label": "src/commands/dashboard.ts",
         "filePath": "src/commands/dashboard.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/commands/dashboard.ts",
-            "language": "TypeScript",
-            "purpose": "ignore",
-            "exports": [],
-            "imports": [
-              "commander",
-              "chalk",
-              "child_process",
-              "fs",
-              "path"
-            ],
-            "functions": [
-              "findWorkspaceRoot",
-              "resolveDashboardDir",
-              "openUrl"
-            ],
-            "dependencies": [
-              "commander",
-              "chalk",
-              "child_process",
-              "fs",
-              "path"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 90 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "chalk",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "child_process",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "1f5db0ca22e85e1e7860bd00f6e1aa1cc8bb1fc50182b98c547dbe58fa26b7df"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1492,59 +2805,16 @@
         "label": "src/commands/generate.ts",
         "filePath": "src/commands/generate.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/commands/generate.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "commander",
-              "chalk",
-              "path",
-              "../utils/spinner",
-              "../pipeline/runGenerate"
-            ],
-            "functions": [],
-            "dependencies": [
-              "commander",
-              "chalk",
-              "path"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 65 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "chalk",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../utils/spinner",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../pipeline/runGenerate",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "f9d5e8892b28d723cf4c7c4c7954e71310f78efed061ab61da3ef035357625c5"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_commands_generateui_ts",
+        "type": "file",
+        "label": "src/commands/generateUi.ts",
+        "filePath": "src/commands/generateUi.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -1553,67 +2823,7 @@
         "label": "src/commands/init.ts",
         "filePath": "src/commands/init.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/commands/init.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "commander",
-              "chalk",
-              "../utils/spinner",
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "functions": [],
-            "dependencies": [
-              "commander",
-              "chalk",
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 64 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "chalk",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../utils/spinner",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "5e68debf7b2542b9943d4afe461255db089b25c3d57731b056ac1f907172f199"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1622,33 +2832,7 @@
         "label": "src/commands/prompt.ts",
         "filePath": "src/commands/prompt.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/commands/prompt.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "commander"
-            ],
-            "functions": [],
-            "dependencies": [
-              "commander"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 10 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "e894c3ce0b2032c3e82b0b4bd243d85f7054a35017381c6886b55e9f474ce954"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1657,61 +2841,7 @@
         "label": "src/commands/query.ts",
         "filePath": "src/commands/query.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/commands/query.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "commander",
-              "chalk",
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "functions": [],
-            "dependencies": [
-              "commander",
-              "chalk",
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 45 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "chalk",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "bd3420732137576ef08353d23f67a33913b7c4c65d76edb3e7bfaf2bb273761a"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1720,67 +2850,16 @@
         "label": "src/commands/stats.ts",
         "filePath": "src/commands/stats.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/commands/stats.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "commander",
-              "chalk",
-              "fs",
-              "path",
-              "@codecontext/core",
-              "../summarizer/llmSummarizer"
-            ],
-            "functions": [],
-            "dependencies": [
-              "commander",
-              "chalk",
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 35 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "chalk",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../summarizer/llmSummarizer",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "fbb5158c28c55a7fe9970c96ffec5bb14ec8083c401626c3501a799ff65fcefb"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_commands_testllm_ts",
+        "type": "file",
+        "label": "src/commands/testLlm.ts",
+        "filePath": "src/commands/testLlm.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -1789,61 +2868,7 @@
         "label": "src/commands/update.ts",
         "filePath": "src/commands/update.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/commands/update.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "commander",
-              "chalk",
-              "path",
-              "../utils/spinner",
-              "../pipeline/runGenerate"
-            ],
-            "functions": [],
-            "dependencies": [
-              "commander",
-              "chalk",
-              "path"
-            ],
-            "dbAccess": [
-              "raw_sql"
-            ],
-            "apiUsage": [],
-            "summary": "TypeScript file, 34 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "chalk",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../utils/spinner",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../pipeline/runGenerate",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "7c3be9cf14c423a26f7225dbb0a427c68bd3e8bc6d697f1c39ea38a36c10d9ac"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1852,52 +2877,16 @@
         "label": "src/config/loadConfig.ts",
         "filePath": "src/config/loadConfig.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/config/loadConfig.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "loadProjectConfig"
-            ],
-            "imports": [
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "functions": [
-              "loadProjectConfig",
-              "deepMerge"
-            ],
-            "dependencies": [
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 39 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "5826de65134e612e21d1dd67c42d9ee379076c9553dd347263289b08265057d8"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_graph_graphbuilder_test_ts",
+        "type": "file",
+        "label": "src/graph/graphBuilder.test.ts",
+        "filePath": "src/graph/graphBuilder.test.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -1906,45 +2895,7 @@
         "label": "src/graph/graphBuilder.ts",
         "filePath": "src/graph/graphBuilder.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/graph/graphBuilder.ts",
-            "language": "TypeScript",
-            "purpose": "Build dependency graph from file contexts and resolved import map.",
-            "exports": [
-              "buildDependencyGraph"
-            ],
-            "imports": [
-              "@codecontext/core",
-              "../parser/dependencyMapper"
-            ],
-            "functions": [
-              "detectCycles",
-              "moduleLabelForPath",
-              "buildDependencyGraph"
-            ],
-            "dependencies": [
-              "@codecontext/core"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 164 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../parser/dependencyMapper",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "b44b7de2ea8807dc6a738a0a9d3d96d8d0416131db4874443fbaafbae54445e5"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -1953,77 +2904,7 @@
         "label": "src/index.ts",
         "filePath": "src/index.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/index.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "commander",
-              "./commands/init",
-              "./commands/generate",
-              "./commands/query",
-              "./commands/update",
-              "./commands/stats",
-              "./commands/dashboard",
-              "./commands/prompt"
-            ],
-            "functions": [],
-            "dependencies": [
-              "commander"
-            ],
-            "dbAccess": [
-              "raw_sql"
-            ],
-            "apiUsage": [],
-            "summary": "TypeScript file, 32 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "commander",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./commands/init",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./commands/generate",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./commands/query",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./commands/update",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./commands/stats",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./commands/dashboard",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./commands/prompt",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "66f4491e80f622341e2f3f1459d89c0b32375cb527c9c83aabde9a96c74a4c8f"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -2032,77 +2913,16 @@
         "label": "src/parser/astParser.ts",
         "filePath": "src/parser/astParser.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/parser/astParser.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "parseFilesAST"
-            ],
-            "imports": [
-              "fs",
-              "path",
-              "@codecontext/core",
-              "../utils/hash",
-              "./heuristics",
-              "./regexExtract",
-              "./treeSitterOptional"
-            ],
-            "functions": [
-              "firstCommentPurpose",
-              "buildImportRecords",
-              "parseFilesAST"
-            ],
-            "dependencies": [
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 142 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../utils/hash",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./heuristics",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./regexExtract",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./treeSitterOptional",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "47f1a0470ff23419e0ae77bcc4ce9a149371ce7b845a83198fa84d950fdea2cd"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_parser_dependencymapper_test_ts",
+        "type": "file",
+        "label": "src/parser/dependencyMapper.test.ts",
+        "filePath": "src/parser/dependencyMapper.test.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -2111,61 +2931,16 @@
         "label": "src/parser/dependencyMapper.ts",
         "filePath": "src/parser/dependencyMapper.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/parser/dependencyMapper.ts",
-            "language": "TypeScript",
-            "purpose": "missing",
-            "exports": [
-              "mapDependencies"
-            ],
-            "imports": [
-              "@codecontext/core",
-              "fs",
-              "path",
-              "tsconfig-paths"
-            ],
-            "functions": [
-              "probeFile",
-              "resolveRelative",
-              "isBareOrPackage",
-              "mapDependencies"
-            ],
-            "dependencies": [
-              "@codecontext/core",
-              "fs",
-              "path",
-              "tsconfig-paths"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 164 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "tsconfig-paths",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "1df97852fcf92c3c3796a2839543364725c1e2207f8e52ed1945a5d66c0d12af"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_parser_filerole_ts",
+        "type": "file",
+        "label": "src/parser/fileRole.ts",
+        "filePath": "src/parser/fileRole.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -2174,54 +2949,16 @@
         "label": "src/parser/fileScanner.ts",
         "filePath": "src/parser/fileScanner.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/parser/fileScanner.ts",
-            "language": "TypeScript",
-            "purpose": "Recursively scan directory and return source file paths (absolute).",
-            "exports": [
-              "scanFiles"
-            ],
-            "imports": [
-              "fs",
-              "path",
-              "ignore"
-            ],
-            "functions": [
-              "loadGitignoreMatchers",
-              "isSourceFile",
-              "scanFiles",
-              "walkDir"
-            ],
-            "dependencies": [
-              "fs",
-              "path",
-              "ignore"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 101 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "ignore",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "c71ad95dfd8846293dcb4db1477acf5848a62fcb2791b1e576ec2233e2c16165"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_parser_heuristics_test_ts",
+        "type": "file",
+        "label": "src/parser/heuristics.test.ts",
+        "filePath": "src/parser/heuristics.test.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -2230,39 +2967,16 @@
         "label": "src/parser/heuristics.ts",
         "filePath": "src/parser/heuristics.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/parser/heuristics.ts",
-            "language": "TypeScript",
-            "purpose": "DB / API hints from source text (complements AST where available)",
-            "exports": [
-              "detectDbAccess",
-              "detectApiUsage"
-            ],
-            "imports": [],
-            "functions": [
-              "detectDbAccess",
-              "detectApiUsage"
-            ],
-            "dependencies": [],
-            "dbAccess": [
-              "sequelize",
-              "typeorm",
-              "sqlalchemy",
-              "database/sql",
-              "raw_sql"
-            ],
-            "apiUsage": [
-              "express",
-              "fastapi",
-              "flask"
-            ],
-            "summary": "TypeScript file, 42 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [],
-            "contentHash": "642f87922e2391b7cf9a8c6465d14f0bb1344119e0e332c8929608c89b13aa45"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_parser_parseworker_ts",
+        "type": "file",
+        "label": "src/parser/parseWorker.ts",
+        "filePath": "src/parser/parseWorker.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -2271,50 +2985,7 @@
         "label": "src/parser/regexExtract.test.ts",
         "filePath": "src/parser/regexExtract.test.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/parser/regexExtract.test.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "hello"
-            ],
-            "imports": [
-              "vitest",
-              "./regexExtract",
-              "lodash"
-            ],
-            "functions": [
-              "hello"
-            ],
-            "dependencies": [
-              "vitest",
-              "lodash"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 15 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "vitest",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "./regexExtract",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "lodash",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "dc68394e09c322d49a954d3f1856553a79e2f6f432c4ff247daae2f6d05276d6"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -2323,97 +2994,43 @@
         "label": "src/parser/regexExtract.ts",
         "filePath": "src/parser/regexExtract.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/parser/regexExtract.ts",
-            "language": "TypeScript",
-            "purpose": "Portable extraction when Tree-sitter is unavailable or as supplement.",
-            "exports": [
-              "extractJsTsLike",
-              "extractPython",
-              "extractGo"
-            ],
-            "imports": [],
-            "functions": [
-              "npmPackageName",
-              "extractJsTsLike",
-              "extractPython",
-              "extractGo",
-              "pushImp"
-            ],
-            "dependencies": [],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 176 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [],
-            "contentHash": "9a5fda9d24153fa84174b9c83642e2b896293ce3b63149dd3520ce544c0541ff"
-          }
+          "language": "TypeScript"
         }
       },
       {
-        "id": "src_parser_treesitteroptional_ts",
+        "id": "src_parser_sourcetext_test_ts",
         "type": "file",
-        "label": "src/parser/treeSitterOptional.ts",
-        "filePath": "src/parser/treeSitterOptional.ts",
+        "label": "src/parser/sourceText.test.ts",
+        "filePath": "src/parser/sourceText.test.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/parser/treeSitterOptional.ts",
-            "language": "TypeScript",
-            "purpose": "Optional Tree-sitter parse (native bindings). Validates grammars load; extraction uses regex.",
-            "exports": [
-              "tryParseWithTreeSitter",
-              "tryParsePythonTreeSitter",
-              "tryParseGoTreeSitter"
-            ],
-            "imports": [
-              "tree-sitter",
-              "tree-sitter-typescript",
-              "tree-sitter-python",
-              "tree-sitter-go"
-            ],
-            "functions": [
-              "tryParseWithTreeSitter",
-              "tryParsePythonTreeSitter",
-              "tryParseGoTreeSitter"
-            ],
-            "dependencies": [
-              "tree-sitter",
-              "tree-sitter-typescript",
-              "tree-sitter-python",
-              "tree-sitter-go"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 58 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "tree-sitter",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "tree-sitter-typescript",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "tree-sitter-python",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "tree-sitter-go",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "b5383c25d9fe083ec9ab8fb53ea64e1c3b17ebcf6332c934f83056fa50b33070"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_parser_sourcetext_ts",
+        "type": "file",
+        "label": "src/parser/sourceText.ts",
+        "filePath": "src/parser/sourceText.ts",
+        "metadata": {
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_parser_treesitterextract_test_ts",
+        "type": "file",
+        "label": "src/parser/treeSitterExtract.test.ts",
+        "filePath": "src/parser/treeSitterExtract.test.ts",
+        "metadata": {
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_parser_treesitterextract_ts",
+        "type": "file",
+        "label": "src/parser/treeSitterExtract.ts",
+        "filePath": "src/parser/treeSitterExtract.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -2422,87 +3039,25 @@
         "label": "src/pipeline/runGenerate.ts",
         "filePath": "src/pipeline/runGenerate.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/pipeline/runGenerate.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "runGenerate"
-            ],
-            "imports": [
-              "fs",
-              "path",
-              "../parser/fileScanner",
-              "../parser/astParser",
-              "../parser/dependencyMapper",
-              "../graph/graphBuilder",
-              "../writer/contextWriter",
-              "../config/loadConfig",
-              "../summarizer/llmSummarizer"
-            ],
-            "functions": [
-              "runGenerate",
-              "readContent"
-            ],
-            "dependencies": [
-              "fs",
-              "path"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 86 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../parser/fileScanner",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../parser/astParser",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../parser/dependencyMapper",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../graph/graphBuilder",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../writer/contextWriter",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../config/loadConfig",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../summarizer/llmSummarizer",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "b4626245ee93ff839be201d6a75a3edb39365b9c9cc79963fcfe5a5227e37155"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_regressions_test_ts",
+        "type": "file",
+        "label": "src/regressions.test.ts",
+        "filePath": "src/regressions.test.ts",
+        "metadata": {
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_summarizer_llmsummarizer_test_ts",
+        "type": "file",
+        "label": "src/summarizer/llmSummarizer.test.ts",
+        "filePath": "src/summarizer/llmSummarizer.test.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -2511,91 +3066,7 @@
         "label": "src/summarizer/llmSummarizer.ts",
         "filePath": "src/summarizer/llmSummarizer.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/summarizer/llmSummarizer.ts",
-            "language": "TypeScript",
-            "purpose": "Rough USD estimate (order-of-magnitude; update with current pricing).",
-            "exports": [
-              "estimateCostUsd",
-              "summarizeFileContext",
-              "summarizeFiles"
-            ],
-            "imports": [
-              "@anthropic-ai/sdk",
-              "openai",
-              "fs",
-              "path",
-              "zod",
-              "@codecontext/core",
-              "../utils/hash"
-            ],
-            "functions": [
-              "loadCache",
-              "saveCache",
-              "cacheKey",
-              "estimateCostUsd",
-              "callAnthropic",
-              "callOpenAI",
-              "buildUserPayload",
-              "parseJsonLoose",
-              "summarizeFileContext",
-              "summarizeFiles"
-            ],
-            "dependencies": [
-              "@anthropic-ai/sdk",
-              "openai",
-              "fs",
-              "path",
-              "zod",
-              "@codecontext/core"
-            ],
-            "dbAccess": [
-              "raw_sql"
-            ],
-            "apiUsage": [],
-            "summary": "TypeScript file, 281 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "@anthropic-ai/sdk",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "openai",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "zod",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../utils/hash",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "da2cdfec406ea0feebae1c979f2b3e475070ff994345d309a0476dfca147ac34"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -2604,46 +3075,7 @@
         "label": "src/utils/cliVersion.ts",
         "filePath": "src/utils/cliVersion.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/utils/cliVersion.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "getCliVersion"
-            ],
-            "imports": [
-              "fs",
-              "path"
-            ],
-            "functions": [
-              "getCliVersion"
-            ],
-            "dependencies": [
-              "fs",
-              "path"
-            ],
-            "dbAccess": [],
-            "apiUsage": [
-              "next_route"
-            ],
-            "summary": "TypeScript file, 13 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "515eca47f4fe21a10185b6b1b4900ab3accd4b3de63e894daa1fd49a443813a3"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -2652,80 +3084,34 @@
         "label": "src/utils/hash.ts",
         "filePath": "src/utils/hash.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/utils/hash.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (2 exports)",
-            "exports": [
-              "sha256Hex",
-              "fileJsonSlug"
-            ],
-            "imports": [
-              "crypto"
-            ],
-            "functions": [
-              "sha256Hex",
-              "fileJsonSlug"
-            ],
-            "dependencies": [
-              "crypto"
-            ],
-            "dbAccess": [
-              "raw_sql"
-            ],
-            "apiUsage": [],
-            "summary": "TypeScript file, 12 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "crypto",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "1790073075bc3713fe4972602db8b8a4221168e9d49d8f1c0868f5eb5c4e14a4"
-          }
+          "language": "TypeScript"
         }
       },
       {
-        "id": "src_utils_spinner_ts",
+        "id": "src_utils_projectroot_ts",
         "type": "file",
-        "label": "src/utils/spinner.ts",
-        "filePath": "src/utils/spinner.ts",
+        "label": "src/utils/projectRoot.ts",
+        "filePath": "src/utils/projectRoot.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/utils/spinner.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (1 exports)",
-            "exports": [
-              "createSpinner"
-            ],
-            "imports": [
-              "ora"
-            ],
-            "functions": [
-              "createSpinner"
-            ],
-            "dependencies": [
-              "ora"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 10 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "ora",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "f973073e6e67e21971e8ced392d16effcb6b7bbe8731355e0f4d524b40fc4d54"
-          }
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_utils_ui_ts",
+        "type": "file",
+        "label": "src/utils/ui.ts",
+        "filePath": "src/utils/ui.ts",
+        "metadata": {
+          "language": "TypeScript"
+        }
+      },
+      {
+        "id": "src_writer_contextmarkdown_ts",
+        "type": "file",
+        "label": "src/writer/contextMarkdown.ts",
+        "filePath": "src/writer/contextMarkdown.ts",
+        "metadata": {
+          "language": "TypeScript"
         }
       },
       {
@@ -2734,66 +3120,7 @@
         "label": "src/writer/contextWriter.ts",
         "filePath": "src/writer/contextWriter.ts",
         "metadata": {
-          "file": {
-            "filePath": "src/writer/contextWriter.ts",
-            "language": "TypeScript",
-            "purpose": "Write generated context to .ai-context/ folder",
-            "exports": [
-              "writeContext"
-            ],
-            "imports": [
-              "fs",
-              "path",
-              "@codecontext/core",
-              "../utils/hash",
-              "../utils/cliVersion"
-            ],
-            "functions": [
-              "buildContextMd",
-              "buildCursorRulesFragment",
-              "buildClaudeMemoryMd",
-              "writeContext"
-            ],
-            "dependencies": [
-              "fs",
-              "path",
-              "@codecontext/core"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 143 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "@codecontext/core",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../utils/hash",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "../utils/cliVersion",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "e376c20c7c3d4768d50c64f70a50516eb0d7978a3330f822fed54a17c00a3064"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -2802,54 +3129,7 @@
         "label": "test/integration/generate.test.ts",
         "filePath": "test/integration/generate.test.ts",
         "metadata": {
-          "file": {
-            "filePath": "test/integration/generate.test.ts",
-            "language": "TypeScript",
-            "purpose": "Source file (0 exports)",
-            "exports": [],
-            "imports": [
-              "vitest",
-              "child_process",
-              "fs",
-              "path"
-            ],
-            "functions": [],
-            "dependencies": [
-              "vitest",
-              "child_process",
-              "fs",
-              "path"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "TypeScript file, 42 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "vitest",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "child_process",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "fs",
-                "resolvedPath": null,
-                "isDynamic": false
-              },
-              {
-                "specifier": "path",
-                "resolvedPath": null,
-                "isDynamic": false
-              }
-            ],
-            "contentHash": "21a9f1463bea74c870bff217c1e17653bddda04cd773ac2c678180dc58a32dfb"
-          }
+          "language": "TypeScript"
         }
       },
       {
@@ -2858,33 +3138,7 @@
         "label": "vitest.config.cjs",
         "filePath": "vitest.config.cjs",
         "metadata": {
-          "file": {
-            "filePath": "vitest.config.cjs",
-            "language": "JavaScript",
-            "purpose": "@type {import('vitest/config').UserConfig}",
-            "exports": [],
-            "imports": [
-              "vitest/config"
-            ],
-            "functions": [],
-            "dependencies": [
-              "vitest"
-            ],
-            "dbAccess": [],
-            "apiUsage": [],
-            "summary": "JavaScript file, 9 lines",
-            "diagnostics": [
-              "tree-sitter:typescript:ok"
-            ],
-            "importRecords": [
-              {
-                "specifier": "vitest/config",
-                "resolvedPath": null,
-                "isDynamic": true
-              }
-            ],
-            "contentHash": "73e9e2effde0f0ebe8704fcdc610e6cc8d0e2737271581008da70a832900aeb0"
-          }
+          "language": "JavaScript"
         }
       },
       {
@@ -2896,67 +3150,27 @@
         }
       },
       {
-        "id": "db_sequelize",
+        "id": "db_prisma",
         "type": "db",
-        "label": "sequelize",
+        "label": "prisma",
         "metadata": {
-          "dbHint": "sequelize"
+          "dbHint": "prisma"
         }
       },
       {
-        "id": "db_typeorm",
-        "type": "db",
-        "label": "typeorm",
-        "metadata": {
-          "dbHint": "typeorm"
-        }
-      },
-      {
-        "id": "db_sqlalchemy",
-        "type": "db",
-        "label": "sqlalchemy",
-        "metadata": {
-          "dbHint": "sqlalchemy"
-        }
-      },
-      {
-        "id": "db_database_sql",
-        "type": "db",
-        "label": "database/sql",
-        "metadata": {
-          "dbHint": "database/sql"
-        }
-      },
-      {
-        "id": "api_express",
+        "id": "api_llm_anthropic",
         "type": "api",
-        "label": "express",
+        "label": "llm:anthropic",
         "metadata": {
-          "apiPath": "express"
+          "apiPath": "llm:anthropic"
         }
       },
       {
-        "id": "api_fastapi",
+        "id": "api_llm_openai",
         "type": "api",
-        "label": "fastapi",
+        "label": "llm:openai",
         "metadata": {
-          "apiPath": "fastapi"
-        }
-      },
-      {
-        "id": "api_flask",
-        "type": "api",
-        "label": "flask",
-        "metadata": {
-          "apiPath": "flask"
-        }
-      },
-      {
-        "id": "api_next_route",
-        "type": "api",
-        "label": "next_route",
-        "metadata": {
-          "apiPath": "next_route"
+          "apiPath": "llm:openai"
         }
       }
     ],
@@ -2967,33 +3181,108 @@
         "relation": "imports"
       },
       {
-        "source": "src_commands_generate_ts",
-        "target": "src_utils_spinner_ts",
+        "source": "src_commands_dashboard_ts",
+        "target": "src_utils_projectroot_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_dashboard_ts",
+        "target": "src_utils_ui_ts",
         "relation": "imports"
       },
       {
         "source": "src_commands_generate_ts",
+        "target": "src_utils_projectroot_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_generate_ts",
+        "target": "src_commands_generateui_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_generateui_ts",
         "target": "src_pipeline_rungenerate_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_generateui_ts",
+        "target": "src_utils_ui_ts",
         "relation": "imports"
       },
       {
         "source": "src_commands_init_ts",
-        "target": "src_utils_spinner_ts",
+        "target": "src_config_loadconfig_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_init_ts",
+        "target": "src_utils_projectroot_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_init_ts",
+        "target": "src_utils_ui_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_query_ts",
+        "target": "src_utils_projectroot_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_query_ts",
+        "target": "src_utils_ui_ts",
         "relation": "imports"
       },
       {
         "source": "src_commands_stats_ts",
+        "target": "src_utils_projectroot_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_stats_ts",
+        "target": "src_utils_ui_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_stats_ts",
+        "target": "src_commands_query_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_testllm_ts",
+        "target": "src_config_loadconfig_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_testllm_ts",
         "target": "src_summarizer_llmsummarizer_ts",
         "relation": "imports"
       },
       {
-        "source": "src_commands_update_ts",
-        "target": "src_utils_spinner_ts",
+        "source": "src_commands_testllm_ts",
+        "target": "src_utils_projectroot_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_testllm_ts",
+        "target": "src_utils_ui_ts",
         "relation": "imports"
       },
       {
         "source": "src_commands_update_ts",
-        "target": "src_pipeline_rungenerate_ts",
+        "target": "src_utils_projectroot_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_commands_update_ts",
+        "target": "src_commands_generateui_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_graph_graphbuilder_test_ts",
+        "target": "src_graph_graphbuilder_ts",
         "relation": "imports"
       },
       {
@@ -3037,6 +3326,16 @@
         "relation": "imports"
       },
       {
+        "source": "src_index_ts",
+        "target": "src_commands_testllm_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_index_ts",
+        "target": "src_utils_cliversion_ts",
+        "relation": "imports"
+      },
+      {
         "source": "src_parser_astparser_ts",
         "target": "src_utils_hash_ts",
         "relation": "imports"
@@ -3053,11 +3352,81 @@
       },
       {
         "source": "src_parser_astparser_ts",
-        "target": "src_parser_treesitteroptional_ts",
+        "target": "src_parser_treesitterextract_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_astparser_ts",
+        "target": "src_parser_sourcetext_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_astparser_ts",
+        "target": "src_parser_filerole_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_astparser_ts",
+        "target": "src_parser_filescanner_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_dependencymapper_test_ts",
+        "target": "src_parser_filescanner_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_dependencymapper_test_ts",
+        "target": "src_parser_astparser_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_dependencymapper_test_ts",
+        "target": "src_parser_dependencymapper_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_dependencymapper_ts",
+        "target": "src_parser_sourcetext_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_dependencymapper_ts",
+        "target": "src_parser_regexextract_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_heuristics_test_ts",
+        "target": "src_parser_heuristics_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_parseworker_ts",
+        "target": "src_parser_astparser_ts",
         "relation": "imports"
       },
       {
         "source": "src_parser_regexextract_test_ts",
+        "target": "src_parser_regexextract_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_regexextract_ts",
+        "target": "src_parser_sourcetext_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_sourcetext_test_ts",
+        "target": "src_parser_sourcetext_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_treesitterextract_test_ts",
+        "target": "src_parser_treesitterextract_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_treesitterextract_ts",
         "target": "src_parser_regexextract_ts",
         "relation": "imports"
       },
@@ -3088,6 +3457,11 @@
       },
       {
         "source": "src_pipeline_rungenerate_ts",
+        "target": "src_writer_contextmarkdown_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_pipeline_rungenerate_ts",
         "target": "src_config_loadconfig_ts",
         "relation": "imports"
       },
@@ -3097,8 +3471,63 @@
         "relation": "imports"
       },
       {
+        "source": "src_regressions_test_ts",
+        "target": "src_parser_astparser_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_regressions_test_ts",
+        "target": "src_parser_treesitterextract_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_regressions_test_ts",
+        "target": "src_parser_regexextract_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_regressions_test_ts",
+        "target": "src_parser_sourcetext_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_regressions_test_ts",
+        "target": "src_parser_filescanner_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_regressions_test_ts",
+        "target": "src_parser_dependencymapper_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_regressions_test_ts",
+        "target": "src_summarizer_llmsummarizer_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_regressions_test_ts",
+        "target": "src_utils_ui_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_summarizer_llmsummarizer_test_ts",
+        "target": "src_summarizer_llmsummarizer_ts",
+        "relation": "imports"
+      },
+      {
         "source": "src_summarizer_llmsummarizer_ts",
         "target": "src_utils_hash_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_summarizer_llmsummarizer_ts",
+        "target": "src_parser_filescanner_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_summarizer_llmsummarizer_ts",
+        "target": "src_parser_astparser_ts",
         "relation": "imports"
       },
       {
@@ -3112,72 +3541,50 @@
         "relation": "imports"
       },
       {
-        "source": "src_commands_update_ts",
+        "source": "src_writer_contextwriter_ts",
+        "target": "src_writer_contextmarkdown_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_writer_contextwriter_ts",
+        "target": "src_parser_astparser_ts",
+        "relation": "imports"
+      },
+      {
+        "source": "src_parser_heuristics_test_ts",
         "target": "db_raw_sql",
         "relation": "reads_from"
       },
       {
-        "source": "src_index_ts",
-        "target": "db_raw_sql",
+        "source": "src_regressions_test_ts",
+        "target": "db_prisma",
         "relation": "reads_from"
       },
       {
-        "source": "src_parser_heuristics_ts",
-        "target": "db_sequelize",
-        "relation": "reads_from"
-      },
-      {
-        "source": "src_parser_heuristics_ts",
-        "target": "db_typeorm",
-        "relation": "reads_from"
-      },
-      {
-        "source": "src_parser_heuristics_ts",
-        "target": "db_sqlalchemy",
-        "relation": "reads_from"
-      },
-      {
-        "source": "src_parser_heuristics_ts",
-        "target": "db_database_sql",
-        "relation": "reads_from"
-      },
-      {
-        "source": "src_parser_heuristics_ts",
-        "target": "db_raw_sql",
-        "relation": "reads_from"
-      },
-      {
-        "source": "src_parser_heuristics_ts",
-        "target": "api_express",
-        "relation": "calls"
-      },
-      {
-        "source": "src_parser_heuristics_ts",
-        "target": "api_fastapi",
-        "relation": "calls"
-      },
-      {
-        "source": "src_parser_heuristics_ts",
-        "target": "api_flask",
+        "source": "src_summarizer_llmsummarizer_ts",
+        "target": "api_llm_anthropic",
         "relation": "calls"
       },
       {
         "source": "src_summarizer_llmsummarizer_ts",
-        "target": "db_raw_sql",
-        "relation": "reads_from"
-      },
-      {
-        "source": "src_utils_cliversion_ts",
-        "target": "api_next_route",
+        "target": "api_llm_openai",
         "relation": "calls"
-      },
-      {
-        "source": "src_utils_hash_ts",
-        "target": "db_raw_sql",
-        "relation": "reads_from"
       }
     ],
     "circularDependencyWarnings": []
   },
-  "warnings": []
+  "warnings": [],
+  "stats": {
+    "sourceBytes": 254828,
+    "localImports": 75,
+    "resolvedImports": 75,
+    "summaries": {
+      "llm": 39,
+      "cached": 0,
+      "heuristic": 2,
+      "failed": 0,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+    }
+  }
 }

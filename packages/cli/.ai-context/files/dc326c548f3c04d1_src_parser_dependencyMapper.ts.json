@@ -1,39 +1,62 @@
 {
   "filePath": "src/parser/dependencyMapper.ts",
   "language": "TypeScript",
-  "purpose": "missing",
+  "purpose": "Maps file dependencies across multiple programming languages within a project workspace.",
   "exports": [
+    "ResolvedForFile",
+    "DependencyMap",
+    "ResolveStats",
     "mapDependencies"
   ],
   "imports": [
     "@codecontext/core",
     "fs",
     "path",
-    "tsconfig-paths"
+    "./sourceText",
+    "./regexExtract"
   ],
   "functions": [
-    "probeFile",
-    "resolveRelative",
-    "isBareOrPackage",
+    "parentDir",
+    "readJsonc",
+    "collectStrings",
+    "distToSrc",
+    "ProjectResolver.abs",
+    "ProjectResolver.addWorkspacePackage",
+    "ProjectResolver.addGoModule",
+    "ProjectResolver.addDartPackage",
+    "ProjectResolver.probeJs",
+    "ProjectResolver.loadTsconfig",
+    "ProjectResolver.readTsconfigFile",
+    "ProjectResolver.nearestTsconfig",
+    "ProjectResolver.matchPaths",
+    "ProjectResolver.resolveWorkspace",
+    "ProjectResolver.resolveJs",
+    "ProjectResolver.probePy",
+    "ProjectResolver.isPyPackage",
+    "ProjectResolver.pyRoots",
+    "ProjectResolver.resolvePy",
+    "ProjectResolver.resolveGo",
+    "ProjectResolver.resolveDart",
     "mapDependencies"
   ],
   "dependencies": [
     "@codecontext/core",
     "fs",
-    "path",
-    "tsconfig-paths"
+    "path"
   ],
   "dbAccess": [],
   "apiUsage": [],
-  "summary": "TypeScript file, 164 lines",
+  "summary": "This module uses the ProjectResolver class and the mapDependencies function to resolve local and external imports for TypeScript, JavaScript, Python, Go, and Dart files. It reads configuration files and workspaces from disk to accurately map source files and handle path aliases.",
   "diagnostics": [
-    "tree-sitter:typescript:ok"
+    "parser:tree-sitter",
+    "llm:gemini"
   ],
   "importRecords": [
     {
       "specifier": "@codecontext/core",
       "resolvedPath": null,
-      "isDynamic": false
+      "isDynamic": false,
+      "isTypeOnly": true
     },
     {
       "specifier": "fs",
@@ -46,10 +69,32 @@
       "isDynamic": false
     },
     {
-      "specifier": "tsconfig-paths",
-      "resolvedPath": null,
+      "specifier": "./sourceText",
+      "resolvedPath": "src/parser/sourceText.ts",
+      "isDynamic": false
+    },
+    {
+      "specifier": "./regexExtract",
+      "resolvedPath": "src/parser/regexExtract.ts",
       "isDynamic": false
     }
   ],
-  "contentHash": "1df97852fcf92c3c3796a2839543364725c1e2207f8e52ed1945a5d66c0d12af"
+  "tags": [
+    "role:module",
+    "dependency-injection",
+    "parser",
+    "typescript",
+    "resolution",
+    "static-analysis"
+  ],
+  "contentHash": "8ee0ce13d116f08d40df43381f6e7671e0279627d56c67bce466c31c9f3b2ef3",
+  "risks": [
+    "Synchronous file system operations during resolution may cause performance bottlenecks."
+  ],
+  "entrypoints": [
+    "mapDependencies",
+    "DependencyMap",
+    "ResolvedForFile",
+    "ResolveStats"
+  ]
 }
